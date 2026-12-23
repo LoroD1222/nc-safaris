@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "visual:audit": "npm --prefix nc-audit run visual:audit",
     "visual:compare": "npm --prefix nc-audit run visual:compare",
+    "migration:audit": "node nc-audit/migration.mjs",
     "functional:audit": "npm --prefix nc-audit run functional:audit",
     "controls:audit": "node nc-audit/controls.mjs",
     "audit:report": "node nc-audit/report.mjs",

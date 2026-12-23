@@ -1,0 +1,388 @@
+[
+  {
+    "id": 0,
+    "alt": "NC Safaris team with two vehicles",
+    "source": "https://ncsafaris.com/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2024-12-02-at-9.04.01-PM-1-qzyh9yfifi2kd965frcd8t9nij37hng8ggmeu2elio.jpeg",
+    "width": 700,
+    "height": 600,
+    "sha256": "01d0f31daf6af8ce67096086c8e94001eb7b247acf2fec0a3cd68fabca2a235a"
+  },
+  {
+    "id": 1,
+    "alt": "Wildebeest charging through water",
+    "source": "https://ncsafaris.com/wp-content/uploads/elementor/thumbs/wildebeest-running-in-river-in-the-serengeti-tanz-2023-11-27-05-19-56-utc-scaled-qzyhljrr2dkkq3uqi157nnf85lbafztwegihgps4oo.jpg",
+    "width": 400,
+    "height": 300,
+    "sha256": "18a02b48042ffd63cb17def00b195dca8aac02a12fef0d6b645ee82c0b61f1f8"
+  },
+  {
+    "id": 2,
+    "alt": "Leopard showing its teeth",
+    "source": "https://ncsafaris.com/wp-content/uploads/elementor/thumbs/a-large-leopard-standing-in-the-middle-of-the-fiel-2023-11-27-05-09-29-utc-qzykzqsfj0ui16cwyun7stcg8v133gxp79mvfolnso.jpg",
+    "width": 400,
+    "height": 300,
+    "sha256": "9b46cdbd7fb6534f77e2e7c965f106a31a7eb21c98f8d65f16961034993411a5"
+  },
+  {
+    "id": 3,
+    "alt": "Lion cubs in golden grass",
+    "source": "https://ncsafaris.com/wp-content/uploads/elementor/thumbs/a-beautiful-and-breathtaking-wildlife-in-the-world-2024-02-29-21-45-27-utc-scaled-qzyh58amex8d5tk2sh7dv9o4vrqvt61ntos0irz6pk.jpg",
+    "width": 400,
+    "height": 300,
+    "sha256": "3a9a15f001667c2d04f01aa78fc22bba7f37bc24b94b81ba51e38651a884ccd0"
+  },
+  {
+    "id": 4,
+    "alt": "Guests in a safari vehicle",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/WhatsApp-Image-2024-11-26-at-10.17.07-AM-1-1024x768.jpeg",
+    "width": 1024,
+    "height": 768,
+    "sha256": "67243b58d00d646f41739ed8a5388ae714d4049a117c197aed17197e45211877"
+  },
+  {
+    "id": 5,
+    "alt": "Zebras drinking at the water’s edge",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/zebras-drinking-water-in-a-river-in-the-savannah-2023-11-27-04-55-55-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "ac884d98041023125e150fdf3af65b6d923708384e37656c02a13204a25499f2",
+    "image": "24886dd6387757d1.webp"
+  },
+  {
+    "id": 6,
+    "alt": "Warthogs in a clearing",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/two-wild-warthogs-in-africa-2023-11-27-05-08-16-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "2767d310df1ef26e8dd7d1de07e7ea06364a498dc6c3a7aa824dc2b73af20ca0",
+    "image": "f3223531b82c109e.webp"
+  },
+  {
+    "id": 7,
+    "alt": "Elephants sheltering under an acacia",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/beautiful-shot-of-african-bush-elephants-loxodont-2023-11-27-05-17-39-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "a39bd60108c023c09fd68ff547bb2ea3360eaa6fec1ac39648f7402cc9fa0d80",
+    "image": "20722db8c7ca4c89.webp"
+  },
+  {
+    "id": 8,
+    "alt": "Giraffe at a waterhole",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/happy-mother-and-daughter-camping-in-nature-2023-11-27-04-54-43-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "8908d0fe61e319cf59863ca32a3a498299fa76df6adc7c6ff6e2dde242944266",
+    "image": "bb8f6557833eb942.webp"
+  },
+  {
+    "id": 9,
+    "alt": "Man holding honeycomb",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/Hadza2-1024x769.jpg",
+    "width": 1024,
+    "height": 769,
+    "sha256": "ed05ebab573729ff47cfc4d006fa030a5d04b4c5dff39f18ae39ed3af7ef8c7e"
+  },
+  {
+    "id": 10,
+    "alt": "Archer drawing a bow",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/Hadza6-1024x682.jpg",
+    "width": 1024,
+    "height": 682,
+    "sha256": "040b5988d8d68874adbf037f6c1efcc0f2841bdb4a80a3fb1ec0ec51060f3be9"
+  },
+  {
+    "id": 11,
+    "alt": "Cheetah by an NC Safaris vehicle",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/IMG_7930-1024x683.jpeg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "26f2e930d3972568681a754aafa35315a7f3baf866e516ea9ccb96ae0c9c273b",
+    "image": "6b42dbfeb8a611cd.webp"
+  },
+  {
+    "id": 12,
+    "alt": "Lions in the grass",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/lion-in-the-grass-of-masai-mara-kenya-2023-11-27-05-06-22-utc-1024x681.jpg",
+    "width": 1024,
+    "height": 681,
+    "sha256": "e1c463bd128dad0b01f368239177b234627684a49c153bd5134377752ce11ec5"
+  },
+  {
+    "id": 13,
+    "alt": "Two cheetahs on a rocky outcrop",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/two-cheetah-acinonyx-jubatus-stand-together-on-a-2023-11-27-05-36-32-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "11a81fee2cc67dc0acb294e3e72a853468f24ce12f048b992cd848822eeb5d0a",
+    "image": "584df4e109b647a0.webp"
+  },
+  {
+    "id": 14,
+    "alt": "Zebras in Ngorongoro",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/zebras-in-ngorongoro-2023-11-27-05-26-38-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "460ad2c16d1c59583f17374216ce2b840f782993aeabbd092f1398fa73710a21",
+    "image": "0bc71e6b5ff76321.webp"
+  },
+  {
+    "id": 15,
+    "alt": "Dirt road overlooking a lake",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/closeup-shot-of-a-mountain-road-in-the-cloudy-crat-2023-11-27-05-33-29-utc-1024x682.jpeg",
+    "width": 1024,
+    "height": 682,
+    "sha256": "3e60986c889155866cc790bfd47032be682dad4ca9125dedd5e5482269828a01",
+    "image": "f3591f6cf5f75b91.webp"
+  },
+  {
+    "id": 16,
+    "alt": "Spotted hyena in tall grass",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/hyena-in-serengeti-national-park-tanzania-africa-2023-11-27-05-00-15-utc-1024x678.jpg",
+    "width": 1024,
+    "height": 678,
+    "sha256": "dc036c50ec05d1d28a58adb6d7141f5f30131bd43e489da6d1608443674cce06",
+    "image": "0c95edf83c10eae4.webp"
+  },
+  {
+    "id": 17,
+    "alt": "Elephants on the plains under a streaked sky",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/elephant-in-the-african-savanna-at-sunset-2023-11-27-05-27-48-utc-1024x682.jpg",
+    "width": 1024,
+    "height": 682,
+    "sha256": "0e0faa32db466ffdfd5ce6321ec821a2c5c2a552c86a4708b71227da41cbbe8f",
+    "image": "e39ed1930ccf4e83.webp"
+  },
+  {
+    "id": 18,
+    "alt": "Cheetah beside a vehicle",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/IMG_7919-1024x683.jpeg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "426cfea3e092691c08c1e1f6417b600ba271516957e3f4654487026d42d830ea"
+  },
+  {
+    "id": 19,
+    "alt": "Elephants in dense vegetation",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/best-wildlife-experiences-in-the-world-2023-11-27-05-21-00-utc-1024x525.jpg",
+    "width": 1024,
+    "height": 525,
+    "sha256": "3ba932175872245c9d8b340ac142c688ec4a4d1ef09b7612fac0324d63beb536",
+    "image": "36d90f8e2df347e3.webp"
+  },
+  {
+    "id": 20,
+    "alt": "Zebra surrounded by birds in flight",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/a-zebra-amidst-a-flurry-of-birds-taking-flight-ove-2024-07-03-23-04-08-utc-1024x681.jpg",
+    "width": 1024,
+    "height": 681,
+    "sha256": "8996e83add718fceb00534875f8262df07fc09c1e2f5a4d4ff76c7ab355fb42a",
+    "image": "18f0f503b0f348f1.webp"
+  },
+  {
+    "id": 21,
+    "alt": "Rhinoceros on grassland",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/a-white-rhinoceros-ceratotherium-simum-grazes-on-2023-11-27-05-31-34-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "47fb9cfcbde424fa0545a1ec1ef6d0dfa1046f58ac2a45c6d4b5121a567e2dc2"
+  },
+  {
+    "id": 22,
+    "alt": "Elephants in a broad valley",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/elephants-gracefully-stride-through-a-vibrant-ver-2024-01-19-21-10-13-utc-1-1024x576.jpg",
+    "width": 1024,
+    "height": 576,
+    "sha256": "e14989e1cb89e1c3bf7afb0dbde900ae7d8e3866b73ad72b9e3d95198547daee",
+    "image": "c3f04c1db4af045d.webp"
+  },
+  {
+    "id": 23,
+    "alt": "Lion on a branch",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/Rwanda-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "196ec4324a4709a4d1ff0423b2d4e475fdaeb0c92a89fb1de81a5df0ec0146b1"
+  },
+  {
+    "id": 24,
+    "alt": "Lioness under a tree",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/08/african-lion-in-the-park-south-africa-2023-11-27-05-32-00-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "a30365b16a8c39005af19f4b1b80e53d0fa08333dec46329847c8239ef0e8781",
+    "alsoLinkedAs": "https://ncsafaris.com/wp-content/uploads/2024/11/african-lion-in-the-park-south-africa-2023-11-27-05-32-00-utc-1024x683.jpg"
+  },
+  {
+    "id": 25,
+    "alt": "Giraffes on the savannah",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/08/giraffes-2023-11-27-05-16-50-utc-1024x685.jpg",
+    "width": 1024,
+    "height": 685,
+    "sha256": "c5bd870c4b4b8e2df533844adb05d928a3b5268f54030124ba31fbfbfb6f7637",
+    "image": "f61ad63d053a881d.webp"
+  },
+  {
+    "id": 26,
+    "alt": "Cheetahs looking towards the camera",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/08/selective-focus-shot-of-magnificent-cheetahs-stand-2023-11-27-05-02-52-utc-1024x683.jpeg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "fd1ec738ccfbc05eda552e554293af3a060fa5758ed1cf85ec7f956ab1ef2911",
+    "image": "d0ff303d841709c3.webp"
+  },
+  {
+    "id": 27,
+    "alt": "Former NC Safaris logo",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/Nc-safaris-Logo-01Web.png",
+    "width": 234,
+    "height": 130,
+    "sha256": "0c2f0277f3760d8838b153b5687bb8aa7c7d0965b1fb027bee0e648e9d6272c9"
+  },
+  {
+    "id": 29,
+    "alt": "Elephant on a path",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/a-beautiful-wildlife-photography-pictures-2023-11-27-05-11-29-utc-1024x953.jpg",
+    "width": 1024,
+    "height": 953,
+    "sha256": "b53875348f40547912d74fadad0b08da11e6eb0db2308d020043beb919fed04c",
+    "image": "6aed7ad2597a1fc1.webp"
+  },
+  {
+    "id": 30,
+    "alt": "Wildebeest running through a river",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/wildebeest-running-in-river-in-the-serengeti-tanz-2023-11-27-05-19-56-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "774a394d33a240da1ae9f4f8d48cc99557f5a6a5c610eee272154f15d17dd8f6",
+    "image": "6c0dcd7977986751.webp"
+  },
+  {
+    "id": 31,
+    "alt": "Zebra crossing water with wildebeest",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/zebra-dashing-through-water-amidst-a-wildebeest-mi-2024-07-03-21-55-46-utc-1-1024x681.jpg",
+    "width": 1024,
+    "height": 681,
+    "sha256": "02b2fc5f70d3cdd4edcb948957c7ab62d4cdeee4ba22a4cac2d2f583a77377a6",
+    "image": "a09452f13590412e.webp"
+  },
+  {
+    "id": 32,
+    "alt": "Crocodile and wildebeest in the river",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/crocodile-chasing-wildebeest-in-africa-2023-11-27-05-30-28-utc-1024x697.jpg",
+    "width": 1024,
+    "height": 697,
+    "sha256": "317c1332e00c829796c7c30bc73f1bed753e32241c5fa040554366c43b120639"
+  },
+  {
+    "id": 33,
+    "alt": "Swing on a beach",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/736f16c380.jpg",
+    "width": 700,
+    "height": 467,
+    "sha256": "eb78ecfadb345ba4a8b454e2ff97f9b5e4ad84bde44895a8d8b09016a0f568ba"
+  },
+  {
+    "id": 34,
+    "alt": "Swimmer",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/02690c0a9b.jpg",
+    "width": 700,
+    "height": 466,
+    "sha256": "0966f91197d83b22bdd971379f961aef77144b01b61fd1cfb0e06e84dea73a56"
+  },
+  {
+    "id": 35,
+    "alt": "Wooden boardwalk through trees",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/770e26e810.jpg",
+    "width": 700,
+    "height": 465,
+    "sha256": "9845fbd53c9d36e3f417913b43308314e47afd9589ce4cc739c1ba44581ac284"
+  },
+  {
+    "id": 36,
+    "alt": "Visitor by an NC Safaris vehicle",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/12/9MBS_9701-683x1024.jpg",
+    "width": 683,
+    "height": 1024,
+    "sha256": "429632a11e121bbeb453094c31d8cee6705bd890a8c4336f2f31a9dd699d59dc"
+  },
+  {
+    "id": 37,
+    "alt": "Elephant with its trunk curled",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/elephant-tusks-and-trunk-curled-up-2023-11-27-05-26-48-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "e7f45dbe47b8f46a2688c424b6c308a6912507cf64de75110270f5d6c74be26a",
+    "image": "f8d24bbc61f495a2.webp"
+  },
+  {
+    "id": 38,
+    "alt": "Wildlife grazing beside a lake",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/serene-african-savannah-with-wildlife-grazing-unde-2024-07-04-19-26-02-utc-1024x681.jpg",
+    "width": 1024,
+    "height": 681,
+    "sha256": "f145068151e82b19de89cf797dc3c86d5a44132f0e9246da2670a0e2f817e4ca",
+    "image": "0cfe8afb01e28dfc.webp"
+  },
+  {
+    "id": 39,
+    "alt": "Two zebras in Ngorongoro",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/plains-zebras-ngorongoro-conservation-area-tanza-2023-11-27-05-21-06-utc-1024x683.jpg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "2658a7fb1a9907fc74e9bd87045be599ed12139ee594de946b58bc6b74eb7f63",
+    "image": "2bc01cd1e580a6f8.webp"
+  },
+  {
+    "id": 40,
+    "alt": "Hippos in shallow water",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/large-group-of-hippos-in-shallow-water-area-with-r-2023-11-27-05-09-56-utc-1024x576.jpg",
+    "width": 1024,
+    "height": 576,
+    "sha256": "0fa05a8bb06b7aa12246a54c1e14e0b484469a50d06ac42df2cc3d076080be01",
+    "image": "5b599732b5028401.webp"
+  },
+  {
+    "id": 41,
+    "alt": "Elephants touching trunks",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/two-african-elephants-engaged-in-a-mock-battle-2023-11-27-04-59-15-utc-1024x683.jpeg",
+    "width": 1024,
+    "height": 683,
+    "sha256": "ef586c7d336d687d08b47ee751eab33d1ebf0c99657e90ce90ca5ac6ab8dfd4f",
+    "image": "7329e88dab74cf4c.webp"
+  },
+  {
+    "id": 42,
+    "alt": "Herd entering a river",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/alamy-1712410579.jpg",
+    "width": 910,
+    "height": 604,
+    "sha256": "7ac508ace90109fccc8639b603c25b901bd472a6001ded50cf7087e93fa301c7"
+  },
+  {
+    "id": 43,
+    "alt": "Striped balloon above the savannah",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/alamy-1712410360.jpg",
+    "width": 910,
+    "height": 604,
+    "sha256": "56bdb7a94bdb58facd0d6285f5c158f2f8ed783ad2f2f1adc15672c8dbe32456"
+  },
+  {
+    "id": 44,
+    "alt": "Lion yawning in the shade",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/10/young-lion-yawning-beside-a-companion-under-a-tree-2024-07-03-21-52-45-utc-1024x680.jpg",
+    "width": 1024,
+    "height": 680,
+    "sha256": "cc006a56aa9a9d64209d3d35fc0ab2c7b85da959e432215211b58b76dc203c33",
+    "image": "efec8871cf4748f3.webp"
+  },
+  {
+    "id": 45,
+    "alt": "Lion in golden grass",
+    "source": "https://ncsafaris.com/wp-content/uploads/2024/11/a-beautiful-wildlife-in-the-world-in-pictures-2023-12-21-18-03-00-utc-1024x812.jpg",
+    "width": 1024,
+    "height": 812,
+    "sha256": "0d328106e9cecea9191685b896906ca15281a83da6a43aeb73fafdd42276eae9",
+    "image": "c277e82353fff27e.webp"
+  }
+]

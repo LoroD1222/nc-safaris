@@ -215,6 +215,24 @@ details p {
   top: 8px !important;
   z-index: 8;
 }
+.sticky .tracking > a {
+  background: transparent !important;
+}
+.sticky .tracking::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--tab-width);
+  transform: translateX(var(--tab-left));
+  background: #f6c79c;
+  border-radius: 26px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sticky .tracking::before {
+    transition: transform 220ms ease-out, width 220ms ease-out;
+  }
+}
 html {
   scroll-padding-top: 106px;
 }
@@ -1690,3 +1708,6 @@ form button:disabled {cursor:default;opacity:.8}
 form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 #planner h2 {padding-right:30px}
 [role=region]:focus-visible {outline-offset:-4px}
+@media (max-width: 360px) {
+  main .full-directory {font-size: 15px}
+}

@@ -8,6 +8,20 @@ const security = [
 if (process.env.VERCEL_ENV === 'preview') security.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })
 export default {
   trailingSlash: true, devIndicators: false, poweredByHeader: false, experimental: {cpus:3},
+  async redirects() {
+    return Object.entries({
+      '/about-us/':'/about/',
+      '/destinations/serengeti-national-park/':'/destinations/serengeti/',
+      '/destinations/tarangire-national-park/':'/destinations/tarangire/',
+      '/destinations/lake-manyara-national-park/':'/destinations/lake-manyara/',
+      '/tanzania-safari-itineraries/4-day-northern-serengeti-river-crossing-safari/':'/safaris/northern-serengeti-river-crossing/',
+      '/tours-safaris/':'/itineraries/',
+      '/mt-kilimanjaro-trekking/':'/mt-kilimanjaro/',
+      '/destination/':'/destinations/',
+      '/sitemap_index.xml':'/sitemap.xml',
+      '/wp-sitemap.xml':'/sitemap.xml',
+    }).map(([source,destination])=>({source,destination,permanent:true}))
+  },
   async headers() {
     return process.env.NODE_ENV === 'development' ? [] : [
       {source:'/:path*',headers:security},

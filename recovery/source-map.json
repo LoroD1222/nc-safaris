@@ -1,0 +1,345 @@
+[
+  {
+    "name": "1-Day Trip to Arusha National Park",
+    "path": "/day-trips/1-day-trip-to-arusha-national-park",
+    "source": "https://ncsafaris.com/day-trips/1-day-trip-to-arusha-national-park/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "1-Day Trip to Lake Manyara National Park",
+    "path": "/day-trips/1-day-trip-to-lake-manyara-national-park",
+    "source": "https://ncsafaris.com/day-trips/1-day-trip-to-lake-manyara-national-park/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "Lake Eyasi Day Trip",
+    "path": "/day-trips/lake-eyasi-day-trip",
+    "source": "https://ncsafaris.com/day-trips/lake-eyasi-day-trip/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "1-Day Trip to Materuni Waterfalls",
+    "path": "/day-trips/materuni-waterfalls",
+    "source": "https://ncsafaris.com/day-trips/",
+    "coverage": "listing",
+    "type": "itinerary"
+  },
+  {
+    "name": "1-Day Trip to Ngorongoro Crater",
+    "path": "/day-trips/ngorongoro-crater",
+    "source": "https://ncsafaris.com/day-trips/",
+    "coverage": "listing",
+    "type": "itinerary"
+  },
+  {
+    "name": "Day trips",
+    "path": "/day-trips",
+    "source": "https://ncsafaris.com/day-trips/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Sitemap",
+    "path": "/sitemap",
+    "source": "https://ncsafaris.com/sitemap/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "8-Day Northern Circuit route",
+    "path": "/mt-kilimanjaro/8-day-northern-circuit-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/8-day-northern-circuit-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "6-7 Day Umbwe Route",
+    "path": "/mt-kilimanjaro/6-7-day-umbwe-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-umbwe-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "5-6 Day Marangu route",
+    "path": "/mt-kilimanjaro/5-6-day-marangu-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/5-6-day-marangu-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "6-7 Day Rongai Route",
+    "path": "/mt-kilimanjaro/6-7-day-rongai-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-rongai-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "6-7 Day Machame Route",
+    "path": "/mt-kilimanjaro/6-7-day-machame-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-machame-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "6-8 Day Lemosho route",
+    "path": "/mt-kilimanjaro/6-8-day-lemosho-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-8-day-lemosho-route/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "Mt. Kilimanjaro",
+    "path": "/mt-kilimanjaro",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Payment & Cancellation",
+    "path": "/payment-cancellation",
+    "source": "https://ncsafaris.com/payment-cancellation/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Travel advice",
+    "path": "/travel-advice",
+    "source": "https://ncsafaris.com/travel-advice/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Safety tips",
+    "path": "/safety-tips",
+    "source": "https://ncsafaris.com/travel-advice/",
+    "coverage": "summary",
+    "type": "page"
+  },
+  {
+    "name": "FAQ’s",
+    "path": "/tanzania-safari-faqs",
+    "source": "https://ncsafaris.com/tanzania-safari-faqs/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Honeymoon Safaris",
+    "path": "/tanzania-safari-experiences/honeymoon-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/honeymoon-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Bird Watching Safaris",
+    "path": "/tanzania-safari-experiences/bird-watching-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/bird-watching-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Photography Safaris",
+    "path": "/tanzania-safari-experiences/photography-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/photography-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Beach Holidays",
+    "path": "/tanzania-safari-experiences/beach-holidays",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/beach-holidays/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Cultural Tours",
+    "path": "/tanzania-safari-experiences/cultural-tours",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/",
+    "coverage": "summary",
+    "type": "page"
+  },
+  {
+    "name": "Walking Safaris",
+    "path": "/tanzania-safari-experiences/walking-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/",
+    "coverage": "summary",
+    "type": "page"
+  },
+  {
+    "name": "Hot Air Balloon Safaris",
+    "path": "/tanzania-safari-experiences/hot-air-balloon-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/hot-air-balloon-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "The Great Migration",
+    "path": "/tanzania-safari-experiences/the-great-migration",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/",
+    "coverage": "summary",
+    "type": "page"
+  },
+  {
+    "name": "Big Five Safaris",
+    "path": "/tanzania-safari-experiences/big-five-safaris",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/big-five-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Game Drives",
+    "path": "/tanzania-safari-experiences/game-drives",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/game-drives/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Safari Experiences",
+    "path": "/tanzania-safari-experiences",
+    "source": "https://ncsafaris.com/tanzania-safari-experiences/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "3 Day (Ngorongoro Crater & Tarangire) Safari",
+    "path": "/tanzania-safari-itineraries/ngorongoro-and-tarangire",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/",
+    "coverage": "listing",
+    "type": "itinerary"
+  },
+  {
+    "name": "4-Days Northern Serengeti River Crossing Safari",
+    "path": "/safaris/northern-serengeti-river-crossing",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/4-day-northern-serengeti-river-crossing-safari/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "3-Day Serengeti Adventure",
+    "path": "/tanzania-safari-itineraries/3-day-serengeti-adventure",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/3-day-serengeti-adventure/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "5-Day Animal Safari",
+    "path": "/tanzania-safari-itineraries/5-day-animal-safari",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/5-day-animal-safari/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "5-Day Tanzania Mid-Range Tour",
+    "path": "/tanzania-safari-itineraries/tanzania-mid-range-safari",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/tanzania-mid-range-safari/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "11-Day Tanzania Adventure",
+    "path": "/tanzania-safari-itineraries/11-day-tanzania-adventure",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/11-day-tanzania-adventure/",
+    "coverage": "detail",
+    "type": "itinerary"
+  },
+  {
+    "name": "Safaris",
+    "path": "/tanzania-safari-itineraries",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Mount Meru",
+    "path": "/destinations/mount-meru-trekking-tours",
+    "source": "https://ncsafaris.com/destinations/mount-meru-trekking-tours/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Lake Eyasi",
+    "path": "/destinations/lake-eyasi",
+    "source": "https://ncsafaris.com/destinations/",
+    "coverage": "summary",
+    "type": "page"
+  },
+  {
+    "name": "Lake Natron",
+    "path": "/destinations/lake-natron-safaris",
+    "source": "https://ncsafaris.com/destinations/lake-natron-safaris/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Lake Manyara National Park",
+    "path": "/destinations/lake-manyara",
+    "source": "https://ncsafaris.com/destinations/lake-manyara-national-park/",
+    "coverage": "redirect",
+    "type": "page"
+  },
+  {
+    "name": "Tarangire National Park",
+    "path": "/destinations/tarangire",
+    "source": "https://ncsafaris.com/destinations/tarangire-national-park/",
+    "coverage": "redirect",
+    "type": "page"
+  },
+  {
+    "name": "Arusha National Park",
+    "path": "/destinations/arusha-national-park",
+    "source": "https://ncsafaris.com/destinations/arusha-national-park/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Ngorongoro Crater",
+    "path": "/destinations/ngorongoro-crater",
+    "source": "https://ncsafaris.com/destinations/ngorongoro-crater/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Destinations",
+    "path": "/destinations",
+    "source": "https://ncsafaris.com/destinations/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Serengeti National Park",
+    "path": "/destinations/serengeti",
+    "source": "https://ncsafaris.com/destinations/serengeti-national-park/",
+    "coverage": "redirect",
+    "type": "page"
+  },
+  {
+    "name": "Contact Us",
+    "path": "/contact-us",
+    "source": "https://ncsafaris.com/contact-us/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "Home",
+    "path": "/",
+    "source": "https://ncsafaris.com/",
+    "coverage": "indexed",
+    "type": "page"
+  },
+  {
+    "name": "About Us",
+    "path": "/about",
+    "source": "https://ncsafaris.com/about-us/",
+    "coverage": "redirect",
+    "type": "page"
+  },
+  {
+    "name": "Our story",
+    "path": "/our-story",
+    "source": "https://ncsafaris.com/our-story/",
+    "coverage": "indexed",
+    "type": "page"
+  }
+]

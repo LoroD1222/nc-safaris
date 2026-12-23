@@ -177,7 +177,11 @@ export async function functional(page, index, shots, checks) {
       assert(page.url().endsWith('#s114-925'))
     })
   await check('Enquiry and validation', async () => {
-    await click(index === 1 ? '.card[data-action=plan]' : '[data-action=plan]:visible')
+    if (index === 1) {
+      await click('[data-name="Trip / Ngorongoro and Tarangire"]')
+      await page.waitForSelector('html[data-ready]')
+      await click('#price .journey-cta')
+    } else await click('[data-action=plan]:visible')
     await visible('#planner')
     await click('.submit')
     assert((await page.locator('form :invalid').count()) > 0)

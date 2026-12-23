@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import { notFound } from 'next/navigation'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
+import { library, LibraryPage, tripFor, ExploreLinks } from '../library'
 import { base } from '../config'
 
 type Layer = {
@@ -28,15 +29,16 @@ type Layer = {
 type Props = { params: Promise<{ slug?: string[] }> }
 export const dynamicParams = false
 export function generateStaticParams() {
-  return pages.map((p) => ({ slug: p.path.split('/').filter(Boolean) }))
+  return [...pages, ...library].map((p) => ({ slug: p.path.split('/').filter(Boolean) }))
 }
 async function content({ params }: Props) {
   const path = '/' + ((await params).slug || []).join('/')
-  const page = pages.find((p) => p.path === path)
+  const entry = library.find(p=>p.path===path)
+  const page = pages.find((p) => p.path === (entry ? '/safaris' : path))
   if (!page) notFound()
   const root: Layer = JSON.parse(fs.readFileSync('data/' + page.id.replace(':', '-') + '.json', 'utf8'))
   const image = root.children.find((c) => c.name === 'Hero')?.file || '4a80aa5170fad1fc.webp'
-  return { ...page, root, image, url: base + path + (path === '/' ? '' : '/') }
+  return { ...page, ...entry, entry, root, image: entry?.image || image, url: base + path + (path === '/' ? '' : '/') }
 }
 export async function generateMetadata(props: Props) {
   const p = await content(props),
@@ -212,9 +214,11 @@ export default async function Page(props: Props) {
       if (label(n).includes('info@ncsafaris.com')) href = email
       if (label(n).startsWith('+255')) href = wa
       if (name === 'Contact') action = 'plan'
-      if (name === 'Day trips') {
-        action = 'plan'
-        value = name
+      if (name === 'Day trips') href = '/day-trips/'
+      if (page.entry && name === 'Safaris') href = '/safaris/'
+      if (page.entry && name === 'Contact' && area === 'Footer') {
+        href = '/contact-us/'
+        action = ''
       }
       if (name === 'Privacy policy' || name === 'Terms and conditions') {
         href = email + '?subject=' + encodeURIComponent('Request for ' + name.toLowerCase())
@@ -224,7 +228,9 @@ export default async function Page(props: Props) {
     if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
     if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
-    if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {
+    const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name) : undefined
+    if (trip) href = trip.path + '/'
+    else if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {
       value = name.split(' / ')[1]
       action = 'plan'
     }
@@ -251,6 +257,7 @@ export default async function Page(props: Props) {
     if (name === 'Page numbers')
       return (
         <div key={n.id} className="catalog-end">
+          {page.path==='/safaris'&&<a className="all-trips" href="/itineraries/">All itineraries ↗</a>}
           <a href={'#' + slug(sections.find((s) => s.name === 'Filters')!.id)}>Back to filters ↑</a>
         </div>
       )
@@ -383,6 +390,11 @@ export default async function Page(props: Props) {
         'Read all 28 on Tripadvisor': 'Read on Tripadvisor',
         'Real reviews from people who came on safari with us.': 'Selected guest reviews from Tripadvisor.',
       }
+      if (area === 'Routes' || page.path === '/destinations/kilimanjaro') {
+        const route = tripFor(parent)
+        if (route && label(n)==='Ask us') body = route.duration+' days'
+        if (route && label(n)==='Ask for price') body = 'From $'+route.usd.toLocaleString('en-US')
+      }
       if (Object.hasOwn(replacements,label(n))) body = replacements[label(n)]
       if (label(n).startsWith('Home  /'))
         body = label(n)
@@ -417,6 +429,8 @@ export default async function Page(props: Props) {
           ☰
         </button>,
       )
+    if (name === 'Count' && page.path === '/safaris')
+      children.push(<a className="full-directory" key="directory" href="/itineraries/">All itineraries, climbs and day trips ↗</a>)
     if (name === 'Tabs')
       children.push(
         <span key="empty" className="empty" role="status" hidden>
@@ -474,14 +488,21 @@ export default async function Page(props: Props) {
       {page.path !== '/' && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
           '@context':'https://schema.org', '@type':'BreadcrumbList',
-          itemListElement: pages.filter(p=>p.path==='/' || p.path===page.path || page.path.startsWith(p.path+'/'))
+          itemListElement: [...pages,...library].filter(p=>p.path==='/' || p.path===page.path || page.path.startsWith(p.path+'/'))
             .sort((a,b)=>a.path.length-b.path.length)
             .map((p,i)=>({'@type':'ListItem',position:i+1,name:p.path==='/'?'Home':p.title,item:base+p.path+(p.path==='/'?'':'/')}))
         })}} />
       )}
       <main data-page={page.path} id="s93-259-top">
-        {sections.map((n, i) =>
-          render(n, '', n.name, false, 0, {
+        {page.entry ? <>
+          <LibraryPage entry={page.entry} nav={render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}/>
+          <ExploreLinks/>
+          {render(sections.find(s=>s.name==='Footer')!, '', 'Footer', false, 0, {top:0,left:0})}
+        </> : sections.map((n, i) =>
+          n.name==='Footer' ? [
+            <ExploreLinks key="explore"/>,
+            render(n,'',n.name,false,0,{top:0,left:0,marginLeft:n.x})
+          ] : render(n, '', n.name, false, 0, {
             top: 0,
             left: 0,
             marginTop: n.y - (i ? sections[i - 1].y + sections[i - 1].h : 0),

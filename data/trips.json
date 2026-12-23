@@ -1,0 +1,737 @@
+[
+  {
+    "path": "/tanzania-safari-itineraries/ngorongoro-and-tarangire",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/",
+    "coverage": "listing",
+    "category": "tanzania-safari-itineraries",
+    "title": "Ngorongoro and Tarangire",
+    "duration": "3",
+    "usd": 563,
+    "image": "2bc01cd1e580a6f8.webp",
+    "description": "Combine the crater floor at Ngorongoro with Tarangire’s baobab woodland and elephant country.",
+    "note": "Ask us for the order of the park visits, overnight stops and meal plan for your dates.",
+    "days": []
+  },
+  {
+    "path": "/tanzania-safari-itineraries/3-day-serengeti-adventure",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/3-day-serengeti-adventure/",
+    "coverage": "detail",
+    "category": "tanzania-safari-itineraries",
+    "title": "Serengeti Adventure",
+    "duration": "3",
+    "usd": 1110,
+    "image": "584df4e109b647a0.webp",
+    "description": "Two nights near the Serengeti give you a whole day on the plains between the drives from and back to Arusha.",
+    "note": "Stay in a lodge or tented camp near the park. Lunch and dinner are included on arrival, all three meals on day two and breakfast and lunch on the last day.",
+    "days": [
+      {
+        "title": "Into the Serengeti",
+        "body": "Leave Arusha by road. Look for grazing herds as the landscape opens out and stop for wildlife on the way to camp."
+      },
+      {
+        "title": "A day on the plains",
+        "body": "Spend the day following the tracks across the grassland. Your guide looks for big cats and the herds they follow."
+      },
+      {
+        "title": "One last game drive",
+        "body": "Set out early for a final drive before turning back towards Arusha."
+      }
+    ],
+    "rates": [
+      [
+        2545,
+        2485
+      ],
+      [
+        1745,
+        1665
+      ],
+      [
+        1510,
+        1420
+      ],
+      [
+        1400,
+        1325
+      ],
+      [
+        1325,
+        1245
+      ],
+      [
+        1180,
+        1110
+      ]
+    ],
+    "extras": {
+      "singleRoom": [
+        90,
+        80
+      ],
+      "balloon": [
+        540,
+        540
+      ]
+    }
+  },
+  {
+    "path": "/safaris/northern-serengeti-river-crossing",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/4-day-northern-serengeti-river-crossing-safari/",
+    "coverage": "detail",
+    "category": "tanzania-safari-itineraries",
+    "title": "Northern Serengeti River Crossing",
+    "duration": "4",
+    "usd": 1338,
+    "image": "53deb33c080d9872.webp",
+    "description": "Spend two full days near Kogatende following the herds along the Mara River. The animals decide when to cross.",
+    "note": "Three nights at Sero Tented Camp.",
+    "days": [
+      {
+        "title": "From Arusha to the north",
+        "body": "Drive to the northern Serengeti."
+      },
+      {
+        "title": "Mara River",
+        "body": "Watch the banks around Kogatende."
+      },
+      {
+        "title": "Northern plains",
+        "body": "Follow the herds on a full-day drive."
+      },
+      {
+        "title": "Return to Arusha",
+        "body": "Leave after a morning game drive."
+      }
+    ],
+    "rates": [
+      [
+        2824,
+        null
+      ],
+      [
+        1874,
+        null
+      ],
+      [
+        1650,
+        null
+      ],
+      [
+        1472,
+        null
+      ],
+      [
+        1418,
+        null
+      ],
+      [
+        1338,
+        null
+      ]
+    ],
+    "extras": {
+      "singleRoom": [
+        90,
+        80
+      ],
+      "balloon": [
+        540,
+        540
+      ]
+    }
+  },
+  {
+    "path": "/tanzania-safari-itineraries/5-day-animal-safari",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/5-day-animal-safari/",
+    "coverage": "detail",
+    "category": "tanzania-safari-itineraries",
+    "title": "Animal Safari",
+    "duration": "5",
+    "usd": 1220,
+    "image": "20722db8c7ca4c89.webp",
+    "description": "Start with a night in Arusha, visit Tarangire and the crater, then spend a full day exploring the Serengeti.",
+    "note": "Ask about a sunrise balloon flight over the Serengeti and breakfast in the bush. We can confirm camp locations when you choose your dates.",
+    "days": [
+      {
+        "title": "Arrive in Arusha",
+        "body": "Meet the team at Kilimanjaro airport or Namanga border and transfer to Arusha."
+      },
+      {
+        "title": "Tarangire’s baobabs",
+        "body": "Leave around 7.30 am for a game drive among the baobabs. Watch for elephants before heading towards Karatu."
+      },
+      {
+        "title": "Down into Ngorongoro",
+        "body": "Drive down to the crater floor, break for a picnic and travel on to the Serengeti."
+      },
+      {
+        "title": "Track wildlife on the plains",
+        "body": "Spend the day exploring different parts of the park as your guide follows the latest sightings."
+      },
+      {
+        "title": "Back to Arusha",
+        "body": "After breakfast, follow the road back through the highlands to Arusha."
+      }
+    ],
+    "rates": [
+      [
+        3155,
+        3070
+      ],
+      [
+        2040,
+        1950
+      ],
+      [
+        1660,
+        1585
+      ],
+      [
+        1535,
+        1455
+      ],
+      [
+        1410,
+        1335
+      ],
+      [
+        1285,
+        1220
+      ]
+    ],
+    "extras": {
+      "singleRoom": [
+        90,
+        80
+      ],
+      "balloon": [
+        540,
+        540
+      ]
+    }
+  },
+  {
+    "path": "/tanzania-safari-itineraries/tanzania-mid-range-safari",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/tanzania-mid-range-safari/",
+    "coverage": "detail",
+    "category": "tanzania-safari-itineraries",
+    "title": "Mid-Range Safari",
+    "duration": "5",
+    "usd": 1785,
+    "image": "e01ef75ee752c0b5.webp",
+    "description": "Visit three parks by private vehicle, with a full day in the Serengeti and a final morning on the crater floor.",
+    "note": "This trip uses mid-range accommodation. Ask which lodges or camps have space on your dates.",
+    "days": [
+      {
+        "title": "Arusha to Tarangire",
+        "body": "Look for elephants and giraffes on your first drive in Tarangire."
+      },
+      {
+        "title": "On to the Serengeti",
+        "body": "Take another drive in Tarangire before the journey to the plains."
+      },
+      {
+        "title": "A full day in the park",
+        "body": "Watch for lions, zebra and wildebeest across the grasslands with your driver-guide."
+      },
+      {
+        "title": "Towards the crater",
+        "body": "Spend the morning on safari, then leave the plains for the Ngorongoro highlands."
+      },
+      {
+        "title": "Ngorongoro to Arusha",
+        "body": "Descend into the crater for a morning drive. Climb back up to the rim and return to Arusha."
+      }
+    ],
+    "rates": [
+      [
+        4215,
+        4080
+      ],
+      [
+        2800,
+        2660
+      ],
+      [
+        2350,
+        2215
+      ],
+      [
+        2220,
+        2090
+      ],
+      [
+        2065,
+        1935
+      ],
+      [
+        1895,
+        1785
+      ]
+    ],
+    "extras": {
+      "singleRoom": [
+        90,
+        80
+      ],
+      "balloon": [
+        540,
+        540
+      ]
+    }
+  },
+  {
+    "path": "/tanzania-safari-itineraries/11-day-tanzania-adventure",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/11-day-tanzania-adventure/",
+    "coverage": "detail",
+    "category": "tanzania-safari-itineraries",
+    "title": "Tanzania Adventure",
+    "duration": "11",
+    "usd": 2645,
+    "image": "e39ed1930ccf4e83.webp",
+    "description": "Meet local hosts at Lake Eyasi before three nights in the Serengeti, two around Ngorongoro and two in Tarangire.",
+    "note": "The route starts with a hotel in Arusha and continues to lodges or camps. Confirm the full accommodation and meal plan with your quote.",
+    "days": [
+      {
+        "title": "Welcome to Arusha",
+        "body": "Transfer from Kilimanjaro airport to your hotel."
+      },
+      {
+        "title": "Lake Eyasi",
+        "body": "Drive to the lake and settle in for two nights."
+      },
+      {
+        "title": "Meet local communities",
+        "body": "Learn about Hadzabe traditions and Datoga craftsmanship with local hosts."
+      },
+      {
+        "title": "From the lake to the plains",
+        "body": "Travel into the Serengeti and watch for wildlife on the way to camp."
+      },
+      {
+        "title": "Serengeti game drives",
+        "body": "Explore the open plains for a full day."
+      },
+      {
+        "title": "Follow the herds",
+        "body": "Let recent sightings guide a second day in the park."
+      },
+      {
+        "title": "Ngorongoro highlands",
+        "body": "Leave the Serengeti for a two-night stay near the crater."
+      },
+      {
+        "title": "Crater floor",
+        "body": "Descend for a game drive among the grazing herds."
+      },
+      {
+        "title": "Tarangire",
+        "body": "Travel to Tarangire and settle into your lodge or camp."
+      },
+      {
+        "title": "Elephants and baobabs",
+        "body": "Spend a full day spotting wildlife in Tarangire."
+      },
+      {
+        "title": "Departure",
+        "body": "Return to Arusha or Kilimanjaro airport after breakfast."
+      }
+    ],
+    "rates": [
+      [
+        6255,
+        5740
+      ],
+      [
+        4110,
+        3800
+      ],
+      [
+        3490,
+        3165
+      ],
+      [
+        3340,
+        3030
+      ],
+      [
+        3120,
+        2800
+      ],
+      [
+        2945,
+        2645
+      ]
+    ],
+    "extras": {
+      "singleRoom": [
+        90,
+        80
+      ],
+      "balloon": [
+        540,
+        540
+      ]
+    }
+  },
+  {
+    "path": "/mt-kilimanjaro/5-6-day-marangu-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/5-6-day-marangu-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Marangu route",
+    "duration": "5–6",
+    "usd": 1956,
+    "image": "fe4e8edc5ea79969.webp",
+    "description": "Sleep in mountain huts on a return journey through rainforest, open moorland and the Saddle between Kibo and Mawenzi.",
+    "note": "The six-day option adds a day at Horombo for acclimatisation before the climb to Kibo.",
+    "days": [
+      {
+        "title": "Marangu Gate to Mandara",
+        "body": "Take the forest path uphill to Mandara Hut."
+      },
+      {
+        "title": "The moorland trail",
+        "body": "Walk beyond the tree line into the heath on the way to Horombo Hut."
+      },
+      {
+        "title": "Across the Saddle",
+        "body": "Cross the high, exposed stretch between the two peaks to Kibo Hut."
+      },
+      {
+        "title": "Along the crater rim",
+        "body": "Leave Kibo early for Gilman’s Point and the rim trail to Uhuru Peak. Descend to Horombo Hut."
+      },
+      {
+        "title": "Return through the forest",
+        "body": "Follow the trail through moorland and back into rainforest to reach Marangu Gate."
+      }
+    ]
+  },
+  {
+    "path": "/mt-kilimanjaro/6-7-day-rongai-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-rongai-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Rongai route",
+    "duration": "6–7",
+    "usd": 2442,
+    "image": "c683a487d302e014.webp",
+    "description": "Approach from the north, camp beneath Mawenzi and cross the Saddle to Kibo. The return trail comes out at Marangu.",
+    "note": "A seventh day can be added for acclimatisation before the summit approach.",
+    "days": [
+      {
+        "title": "Start at Rongai Gate",
+        "body": "Set out on the northern side of the mountain for Simba Camp."
+      },
+      {
+        "title": "Kikelelwa Camp",
+        "body": "Follow the trail through increasingly open moorland."
+      },
+      {
+        "title": "Beneath Mawenzi",
+        "body": "Climb to the tarn below the steep slopes of Mawenzi."
+      },
+      {
+        "title": "The Saddle to Kibo",
+        "body": "Cross the barren expanse between Mawenzi and Kibo to reach Kibo Hut."
+      },
+      {
+        "title": "Along the crater rim",
+        "body": "Leave Kibo early for Gilman’s Point and the rim trail to Uhuru Peak. Descend to Horombo Hut."
+      },
+      {
+        "title": "Return through the forest",
+        "body": "Follow the trail through moorland and back into rainforest to reach Marangu Gate."
+      }
+    ]
+  },
+  {
+    "path": "/mt-kilimanjaro/6-7-day-machame-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-machame-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Machame route",
+    "duration": "6–7",
+    "usd": 2364,
+    "image": "349e0577e07cd054.webp",
+    "description": "Camp on the southern approach to Kilimanjaro, crossing Shira and the Barranco Wall on the way to Barafu.",
+    "note": "This outline ends at Mweka Camp. Ask your guide to confirm the walk out, transfers and where an extra acclimatisation day fits before the summit attempt.",
+    "days": [
+      {
+        "title": "Into the rainforest",
+        "body": "Start at Machame Gate and climb through forest to Machame Camp."
+      },
+      {
+        "title": "Above the tree line",
+        "body": "Reach Shira Camp through heath and open moorland."
+      },
+      {
+        "title": "Lava Tower and Barranco",
+        "body": "Climb towards Lava Tower, then descend into the valley for the night at Barranco Camp."
+      },
+      {
+        "title": "Over the Barranco Wall",
+        "body": "Climb the wall and cross the intervening ridges and valleys to Karanga Camp."
+      },
+      {
+        "title": "The approach to Barafu",
+        "body": "The trail turns rocky in the alpine desert as you approach Barafu Camp, the base for the summit attempt."
+      },
+      {
+        "title": "Summit attempt",
+        "body": "Set out early for Stella Point. The route follows the rim to Uhuru Peak before descending to Mweka Camp."
+      }
+    ]
+  },
+  {
+    "path": "/mt-kilimanjaro/6-8-day-lemosho-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-8-day-lemosho-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Lemosho route",
+    "duration": "6–8",
+    "usd": 2422,
+    "image": "8e1afab6e9444ff0.webp",
+    "description": "Take the western forest trail to the Shira Plateau before joining the southern route above Barranco.",
+    "note": "The eight-day route is shown here. Ask how the stages change on the six- or seven-day version.",
+    "days": [
+      {
+        "title": "Big Tree Camp",
+        "body": "Follow the rainforest trail from Lemosho Gate to Mti Mkubwa, also known as Big Tree Camp."
+      },
+      {
+        "title": "Up to Shira 1",
+        "body": "Leave the upper forest for open heath on the way to Shira 1 Camp."
+      },
+      {
+        "title": "Cross the Shira Plateau",
+        "body": "Walk across the open plateau to Shira 2 Camp."
+      },
+      {
+        "title": "Lava Tower and Barranco",
+        "body": "Climb towards Lava Tower, then descend into the valley for the night at Barranco Camp."
+      },
+      {
+        "title": "Over the Barranco Wall",
+        "body": "Climb the wall and cross the intervening ridges and valleys to Karanga Camp."
+      },
+      {
+        "title": "The approach to Barafu",
+        "body": "The trail turns rocky in the alpine desert as you approach Barafu Camp, the base for the summit attempt."
+      },
+      {
+        "title": "Summit attempt",
+        "body": "Set out early for Stella Point. The route follows the rim to Uhuru Peak before descending to Mweka Camp."
+      },
+      {
+        "title": "Through the forest",
+        "body": "Descend under the trees to finish at Mweka Gate."
+      }
+    ]
+  },
+  {
+    "path": "/mt-kilimanjaro/6-7-day-umbwe-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/6-7-day-umbwe-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Umbwe route",
+    "duration": "6–7",
+    "usd": 2387,
+    "image": "21d30d4d4de4d7a7.webp",
+    "description": "A steep forest approach brings you to Barranco on the second day. From here the path follows the Southern Circuit.",
+    "note": "A seventh day can be built into the climb for acclimatisation or as a contingency.",
+    "days": [
+      {
+        "title": "The Umbwe trail",
+        "body": "Climb from Umbwe Gate into dense mountain forest to reach Umbwe Cave Camp."
+      },
+      {
+        "title": "Joining the Southern Circuit",
+        "body": "Pass from forest into heath and continue to Barranco Camp."
+      },
+      {
+        "title": "Over the Barranco Wall",
+        "body": "Climb the wall and cross the intervening ridges and valleys to Karanga Camp."
+      },
+      {
+        "title": "The approach to Barafu",
+        "body": "The trail turns rocky in the alpine desert as you approach Barafu Camp, the base for the summit attempt."
+      },
+      {
+        "title": "Summit attempt",
+        "body": "Set out early for Stella Point. The route follows the rim to Uhuru Peak before descending to Mweka Camp."
+      },
+      {
+        "title": "Through the forest",
+        "body": "Descend under the trees to finish at Mweka Gate."
+      }
+    ]
+  },
+  {
+    "path": "/mt-kilimanjaro/8-day-northern-circuit-route",
+    "source": "https://ncsafaris.com/mt-kilimanjaro/8-day-northern-circuit-route/",
+    "coverage": "detail",
+    "category": "mt-kilimanjaro",
+    "title": "Northern Circuit route",
+    "duration": "8",
+    "usd": 3123,
+    "image": "e31d43480fee6444.webp",
+    "description": "Start in the west and wind around the northern slopes of the mountain, approaching the summit from School Hut.",
+    "note": "The final stage describes the summit attempt and descent towards Mweka. Confirm the exit schedule and transfer before booking onward travel.",
+    "days": [
+      {
+        "title": "The western forest",
+        "body": "Enter at Londorossi Gate and walk through rainforest to Mti Mkubwa Camp."
+      },
+      {
+        "title": "Up to Shira 1",
+        "body": "Leave the upper forest for open heath on the way to Shira 1 Camp."
+      },
+      {
+        "title": "Cross the Shira Plateau",
+        "body": "Walk across the open plateau to Shira 2 Camp."
+      },
+      {
+        "title": "North to Moir Hut",
+        "body": "Leave the Shira Plateau and head up to Moir Hut on the northern flank."
+      },
+      {
+        "title": "Traverse to Pofu",
+        "body": "Cross the high desert on the north side of Kilimanjaro to Pofu Camp."
+      },
+      {
+        "title": "Around to Third Cave",
+        "body": "Continue east to Third Cave Camp, looking towards Mawenzi when the sky clears."
+      },
+      {
+        "title": "School Hut",
+        "body": "Climb to the final camp before the summit attempt."
+      },
+      {
+        "title": "Summit and descent",
+        "body": "Head for Gilman’s Point and follow the crater rim towards Uhuru Peak. Descend south towards Mweka."
+      }
+    ]
+  },
+  {
+    "path": "/day-trips/1-day-trip-to-arusha-national-park",
+    "source": "https://ncsafaris.com/day-trips/1-day-trip-to-arusha-national-park/",
+    "coverage": "detail",
+    "category": "day-trips",
+    "title": "Arusha National Park",
+    "duration": "1",
+    "usd": 450,
+    "image": "bb8f6557833eb942.webp",
+    "description": "Drive from Arusha to the viewpoints above Ngurdoto Crater, then spend time by the shallow Momella Lakes.",
+    "note": "Private transport, park entry and a picnic are included. Walking or canoeing costs extra and needs to be arranged ahead.",
+    "days": [
+      {
+        "title": "A day below Mount Meru",
+        "body": "Leave your Arusha hotel early. Look for giraffes in the clearings, stop at the crater viewpoints and watch for birds around Momella. Break for a picnic, then explore by vehicle before returning to your hotel."
+      }
+    ],
+    "rates": [
+      [
+        450
+      ],
+      [
+        320
+      ],
+      [
+        290
+      ],
+      [
+        270
+      ],
+      [
+        250
+      ],
+      [
+        235
+      ]
+    ]
+  },
+  {
+    "path": "/day-trips/1-day-trip-to-lake-manyara-national-park",
+    "source": "https://ncsafaris.com/day-trips/1-day-trip-to-lake-manyara-national-park/",
+    "coverage": "detail",
+    "category": "day-trips",
+    "title": "Lake Manyara National Park",
+    "duration": "1",
+    "usd": 480,
+    "image": "18f0f503b0f348f1.webp",
+    "description": "Follow the edge of the Rift Valley from dense groundwater forest to the grassland around Lake Manyara.",
+    "note": "Ask which transfers, drinks and lunch arrangements are included for your group.",
+    "days": [
+      {
+        "title": "Forest and grassland",
+        "body": "Allow around two hours from Arusha. Begin under the forest canopy looking for baboons and blue monkeys. Continue into open country to watch for elephants, giraffes and zebra, with time for birdwatching near the lake."
+      }
+    ]
+  },
+  {
+    "path": "/day-trips/lake-eyasi-day-trip",
+    "source": "https://ncsafaris.com/day-trips/lake-eyasi-day-trip/",
+    "coverage": "detail",
+    "category": "day-trips",
+    "title": "Lake Eyasi",
+    "duration": "1",
+    "usd": 550,
+    "image": "f3591f6cf5f75b91.webp",
+    "description": "Visit the seasonal lakeshore with a local guide and meet Hadzabe and Datoga hosts when visits are welcomed.",
+    "note": "Community visits are organised locally and depend on consent. Confirm pickup and bring a lunch plan unless meals are included in your quote.",
+    "days": [
+      {
+        "title": "A day with local hosts",
+        "body": "Leave Arusha early to meet your local guide. Depending on the arrangements, learn about Hadzabe gathering traditions and Datoga metalwork. Explore the lakeshore, which changes with the seasons."
+      }
+    ],
+    "rates": [
+      [
+        550
+      ],
+      [
+        390
+      ],
+      [
+        350
+      ],
+      [
+        325
+      ],
+      [
+        305
+      ],
+      [
+        290
+      ]
+    ]
+  },
+  {
+    "path": "/day-trips/materuni-waterfalls",
+    "source": "https://ncsafaris.com/day-trips/",
+    "coverage": "listing",
+    "category": "day-trips",
+    "title": "Materuni Waterfalls",
+    "duration": "1",
+    "usd": null,
+    "image": "2d6e0c24769db2c2.webp",
+    "description": "Spend a day visiting Materuni Waterfalls in northern Tanzania.",
+    "note": "Send us your travel date and starting point for the day’s programme, transport arrangements and current price.",
+    "days": []
+  },
+  {
+    "path": "/day-trips/ngorongoro-crater",
+    "source": "https://ncsafaris.com/day-trips/",
+    "coverage": "listing",
+    "category": "day-trips",
+    "title": "Ngorongoro Crater",
+    "duration": "1",
+    "usd": null,
+    "image": "0bc71e6b5ff76321.webp",
+    "description": "Explore Ngorongoro Crater on a single-day visit.",
+    "note": "Tell us where you’re staying and how many people are travelling. Ask about departure times, crater fees and the day’s price.",
+    "days": []
+  }
+]

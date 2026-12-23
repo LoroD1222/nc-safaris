@@ -1,0 +1,173 @@
+[
+  {
+    "path": "/our-story",
+    "title": "Our story",
+    "image": "1bd009acf6039722.webp",
+    "description": "Naftal Obadia founded NC Safaris in 2015. Our team plans and guides trips from Kisongo in Arusha.",
+    "heading": "Meet the team",
+    "body": "Tell us what draws you to Tanzania. We can put a first safari together around a favourite animal, a family celebration or a climb, and help arrange time on the coast afterwards.",
+    "related": "/about"
+  },
+  {
+    "path": "/contact-us",
+    "title": "Contact NC Safaris",
+    "image": "7ac4a7411832fc62.webp",
+    "description": "Get in touch with the team in Kisongo, Arusha. Share your dates, group size and the places you’d like to visit.",
+    "heading": "Plan a trip together",
+    "body": "Let us know where you arrive, the kind of accommodation you prefer and how many days you have. We can work out a route and send a price for your group.",
+    "related": "/itineraries"
+  },
+  {
+    "path": "/destinations/mount-meru-trekking-tours",
+    "title": "Mount Meru",
+    "image": "2d6e0c24769db2c2.webp",
+    "description": "Follow the changes in vegetation from mountain forest to open moorland and rocky volcanic ridges above Arusha.",
+    "heading": "From the forest to the rim",
+    "body": "Look for wildlife in the lower forest. Higher up, the trees give way to open slopes, with views into the crater and across the ash cone when the clouds clear.",
+    "related": "/destinations/arusha-national-park"
+  },
+  {
+    "path": "/destinations/lake-natron-safaris",
+    "title": "Lake Natron",
+    "image": "7fdbe3c77844cc62.webp",
+    "description": "Lesser flamingos breed on this mineral-rich lake among the volcanic plains of northern Tanzania.",
+    "heading": "Beyond the shoreline",
+    "body": "Leave room in the schedule for the rough approach roads. Ask your guide about the springs and waterfalls nearby and the possibility of a visit with Maasai hosts.",
+    "related": "/destinations"
+  },
+  {
+    "path": "/travel-advice",
+    "title": "Planning a Tanzania trip",
+    "image": "88d76e273b882e85.webp",
+    "description": "Start with the places you most want to see and the time you have between flights. Allow for the drive between parks.",
+    "heading": "Choosing the right pace",
+    "body": "A short stay can focus on one park. With more time, add a second landscape or a few days on Zanzibar. Group size, travel season, the number of park days and your choice of camp all affect your quote.",
+    "related": "/itineraries"
+  },
+  {
+    "path": "/tanzania-safari-faqs",
+    "title": "Safari questions",
+    "image": "b4146002e0628fc8.webp",
+    "description": "A morning game drive, time for a meal and an afternoon out with your guide are typical of a full day in the parks.",
+    "heading": "Can we adapt a safari?",
+    "body": "Ask about private or shared vehicles for your dates. For families, tell us the children’s ages so we can plan driving time and suitable lodges. We can also add a stay in Zanzibar.",
+    "related": "/contact-us"
+  },
+  {
+    "path": "/payment-cancellation",
+    "title": "Payments and cancellations",
+    "image": "30e75395bae835ac.webp",
+    "description": "Ask for the booking terms for your itinerary before making a payment. Conditions can vary by lodge, permit and activity.",
+    "heading": "Changing a booking",
+    "body": "Contact the team as soon as your plans change. Include your travel dates and booking reference so we can check supplier conditions and confirm any charges in writing.",
+    "related": "/contact-us"
+  },
+  {
+    "path": "/tanzania-safari-experiences/game-drives",
+    "title": "Game drives",
+    "image": "16d471145c6f6828.webp",
+    "description": "Set out early or take a late afternoon drive with your guide. Light, water and the movement of the herds shape each outing.",
+    "heading": "Choosing a drive",
+    "body": "A private vehicle gives you time to stay with one sighting. In the green season, leave time to stop for birds and photograph the changing landscape.",
+    "related": "/tanzania-safari-itineraries"
+  },
+  {
+    "path": "/tanzania-safari-experiences/big-five-safaris",
+    "title": "Big Five safaris",
+    "image": "bcfc92a33bf31ebc.webp",
+    "description": "Look for elephant, buffalo, lion, leopard and rhino across more than one park on the northern circuit.",
+    "heading": "Allow time for sightings",
+    "body": "No guide can promise all five animals. Combining the Serengeti with the crater gives you time in different habitats and a second chance to look for elusive species.",
+    "related": "/tanzania-safari-itineraries/tanzania-mid-range-safari"
+  },
+  {
+    "path": "/tanzania-safari-experiences/honeymoon-safaris",
+    "title": "Honeymoon safaris",
+    "image": "472586df739d970f.webp",
+    "description": "Combine time in Tarangire, Ngorongoro or the Serengeti with a quieter stay on Zanzibar or Mafia Island.",
+    "heading": "A slower start or finish",
+    "body": "Tell us which matters more to you, extra mornings on safari or a longer stay by the sea. We can arrange the park days around the time you want together at camp.",
+    "related": "/destinations/zanzibar"
+  },
+  {
+    "path": "/tanzania-safari-experiences/beach-holidays",
+    "title": "Beach holidays",
+    "image": "4200720c0a80db60.webp",
+    "description": "Explore the coast after your safari, from Zanzibar’s villages and beaches to Mafia Island and Pangani.",
+    "heading": "Choosing a stretch of coast",
+    "body": "Compare Nungwi and Kendwa in the north of Zanzibar with Paje and Jambiani on the east coast. Mention diving or snorkelling when you ask about dates.",
+    "related": "/destinations/zanzibar"
+  },
+  {
+    "path": "/tanzania-safari-experiences/photography-safaris",
+    "title": "Photography safaris",
+    "image": "f3146becf110b3b9.webp",
+    "description": "Plan each drive around the light and the wildlife you want to photograph.",
+    "heading": "Work with your guide",
+    "body": "Discuss the angle and background you want before the drive. Keep dust protection handy, give animals space and allow time for behaviour to unfold.",
+    "related": "/gallery"
+  },
+  {
+    "path": "/tanzania-safari-experiences/bird-watching-safaris",
+    "title": "Birdwatching safaris",
+    "image": "c6b0911cf59acac4.webp",
+    "description": "Pair the lakes of Arusha or Manyara with the woodland of Tarangire and the open plains of the Serengeti.",
+    "heading": "Choosing your dates",
+    "body": "Tell your guide which birds you hope to see. Migratory species change the mix through the year, and a morning at a lake can complement a longer wildlife safari.",
+    "related": "/day-trips"
+  },
+  {
+    "path": "/tanzania-safari-experiences/hot-air-balloon-safaris",
+    "title": "Balloon safaris",
+    "image": "458dd4e556a4829e.webp",
+    "description": "See the Serengeti from the air on an early balloon flight over the plains.",
+    "heading": "Adding a flight",
+    "body": "Ask which launch area works with your camp and travel dates. A flight and bush breakfast can fit into a full Serengeti day. Confirm the extra cost in your quote.",
+    "related": "/tanzania-safari-itineraries/5-day-animal-safari"
+  },
+  {
+    "path": "/destinations/lake-eyasi",
+    "title": "Lake Eyasi",
+    "image": "1a424d857389c27d.webp",
+    "description": "Explore the seasonal lake near Karatu and arrange a visit with local communities.",
+    "heading": "A visit with local hosts",
+    "body": "Ask your local guide which visits are welcome on the day. The day trip starts from Arusha, while the longer Tanzania Adventure allows two nights near the lake.",
+    "related": "/day-trips/lake-eyasi-day-trip"
+  },
+  {
+    "path": "/tanzania-safari-experiences/cultural-tours",
+    "title": "Cultural tours",
+    "image": "b4146002e0628fc8.webp",
+    "description": "Meet local hosts and hear about daily life and traditions in northern Tanzania.",
+    "heading": "Around Lake Eyasi",
+    "body": "Visits with Hadzabe and Datoga hosts depend on local arrangements and consent. Ask about spending time with craftspeople or learning about gathering traditions.",
+    "related": "/destinations/lake-eyasi"
+  },
+  {
+    "path": "/tanzania-safari-experiences/walking-safaris",
+    "title": "Walking safaris",
+    "image": "2a0be4f849acde05.webp",
+    "description": "Add time on foot to a wildlife drive and explore a nature trail with a guide.",
+    "heading": "A walk in Arusha National Park",
+    "body": "An optional walk can be arranged in advance as part of the Arusha National Park day trip. Ask about availability and the extra fee for your group.",
+    "related": "/day-trips/1-day-trip-to-arusha-national-park"
+  },
+  {
+    "path": "/tanzania-safari-experiences/the-great-migration",
+    "title": "The Great Migration",
+    "image": "53deb33c080d9872.webp",
+    "description": "Follow the wildebeest herds as they move across the Serengeti and gather near the Mara River.",
+    "heading": "Watching the river",
+    "body": "Our northern itinerary allows two full days to look for the herds. Crossings depend on their movement and cannot be guaranteed.",
+    "related": "/safaris/northern-serengeti-river-crossing"
+  },
+  {
+    "path": "/safety-tips",
+    "title": "Safari safety questions",
+    "image": "88d76e273b882e85.webp",
+    "description": "Talk through the activities on your route with the team before you travel.",
+    "heading": "What to ask your guide",
+    "body": "Ask which park rules apply to wildlife viewing, what to expect on a walk and what to bring for each day. Tell the team about any mobility needs when planning your route.",
+    "related": "/contact-us"
+  }
+]

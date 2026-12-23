@@ -18,6 +18,46 @@ document.addEventListener('keydown', (e) => {
   }
 })
 
+const itineraryMenu = $('.sticky [data-name="Links"]')
+if (itineraryMenu) {
+  const tabs = $$('a[href^="#"]', itineraryMenu)
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(tab => tab.section)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let current
+  function trackSection(resized = false) {
+    // Use the section passing under the sticky bar, including after an anchor jump.
+    const line = Math.max(112, itineraryMenu.getBoundingClientRect().bottom + 28)
+    const active = tabs.findLast(tab => tab.section.getBoundingClientRect().top <= line) || tabs[0]
+    if (!active || (current === active && !resized)) return
+    current?.link.removeAttribute('aria-current')
+    current = active
+    active.link.setAttribute('aria-current', 'location')
+
+    const rail = itineraryMenu.getBoundingClientRect()
+    const tab = active.link.getBoundingClientRect()
+    // Convert viewport measurements back to the menu's local CSS zoom level.
+    const scale = rail.width / itineraryMenu.offsetWidth
+    const left = (tab.left - rail.left) / scale + itineraryMenu.scrollLeft
+    const width = tab.width / scale
+    itineraryMenu.style.setProperty('--tab-left', left + 'px')
+    itineraryMenu.style.setProperty('--tab-width', width + 'px')
+    itineraryMenu.classList.add('tracking')
+    if (itineraryMenu.scrollWidth > itineraryMenu.clientWidth) {
+      itineraryMenu.scrollTo({
+        left: left - (itineraryMenu.clientWidth - width) / 2,
+        behavior: reduced.matches || resized ? 'instant' : 'smooth',
+      })
+    }
+  }
+  trackSection()
+  window.addEventListener('scroll', () => trackSection(), { passive: true })
+  window.addEventListener('pageshow', () => trackSection(true))
+  const layout = new ResizeObserver(() => trackSection(true))
+  layout.observe(itineraryMenu)
+  for (const tab of tabs) layout.observe(tab.section)
+}
+
 const planner = $('#planner'),
   form = $('form', planner),
   draft = $('#draft'),

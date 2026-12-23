@@ -1,0 +1,69 @@
+{
+  "status": "For review only. These older pages are absent from the latest indexed sitemap. The first slug describes a different route than its page.",
+  "legacy": [
+    {
+      "url": "https://ncsafaris.com/trip/3-day-safari-zanzibar-to-nyerere-park-by-boat-car-plane-2/",
+      "title": "Two days in northern Tanzania",
+      "archivedFromUSD": 600,
+      "stages": [
+        "Arusha to Tarangire",
+        "Ngorongoro Crater to Arusha"
+      ]
+    },
+    {
+      "url": "https://ncsafaris.com/trip/3-day-budget-safari-to-hadzabe-and-datoga-tribes/",
+      "title": "Hadzabe and Datoga budget safari",
+      "archivedFromUSD": 1074,
+      "stages": [
+        "Arusha arrival",
+        "Tarangire and Lake Manyara",
+        "Lake Eyasi"
+      ]
+    },
+    {
+      "url": "https://ncsafaris.com/trip/4-day-safari-to-tarangire-serengeti-and-ngorongoro/",
+      "title": "Tarangire, Serengeti and Ngorongoro",
+      "archivedFromUSD": 1090,
+      "stages": [
+        "Arusha to Tarangire",
+        "Serengeti",
+        "Ngorongoro",
+        "Crater drive and Arusha"
+      ]
+    },
+    {
+      "url": "https://ncsafaris.com/trip/6day-safari-tarangire-manyaraserengetingorongoro-midrange/",
+      "title": "Northern circuit mid-range safari",
+      "archivedFromUSD": 3017.19,
+      "stages": [
+        "Arusha to Tarangire",
+        "Serengeti",
+        "Serengeti",
+        "Ngorongoro",
+        "Crater drive",
+        "Lake Manyara to Arusha"
+      ]
+    },
+    {
+      "url": "https://ncsafaris.com/trip/5-day-tanzania-safari-with-masai-boma-visit/",
+      "title": "Tanzania safari with a Maasai boma visit",
+      "archivedFromUSD": 1669.25,
+      "stages": [
+        "Arusha to Tarangire",
+        "Serengeti",
+        "Serengeti",
+        "Ngorongoro rim and Maasai boma",
+        "Crater floor and Arusha"
+      ]
+    }
+  ],
+  "olderListingLinks": [
+    "https://ncsafaris.com/trip/3day-safari-tarangire-ngorongoro-and-lake-manyara-midrange/",
+    "https://ncsafaris.com/trip/3-day-safari-zanzibar-to-nyerere-park-by-boat-car-plane/",
+    "https://ncsafaris.com/trip/4day-safari-tarangire-serengeti-ngorongoro-crater-midrange/",
+    "https://ncsafaris.com/trip/4day-safari-serengeti-and-ngorongoro-crater-midrange-lodge/",
+    "https://ncsafaris.com/trip/5day-safari-tarangire-serengeti-migrationngorongr-midrange/",
+    "https://ncsafaris.com/trip/8-day-tanzania-wildebeest-migration-safari/",
+    "https://ncsafaris.com/trip/7-day-tanzania-safari-zanzibar-extension/"
+  ]
+}
