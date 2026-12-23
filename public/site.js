@@ -7,7 +7,14 @@ function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
   menu.textContent = open ? '×' : '☰'
 }
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'))
+menu.onclick = (event) => {
+  const open = !nav.classList.contains('open')
+  toggleMenu(open)
+  if (open && !event.detail) nav.querySelector('[data-name="Links (glass)"] a')?.focus()
+}
+nav.addEventListener('focusout', e => {
+  if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggleMenu(false)
+})
 document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) toggleMenu(false)
 })
@@ -17,6 +24,62 @@ document.addEventListener('keydown', (e) => {
     menu.focus()
   }
 })
+
+const film = $('.hero-film')
+if (film && film.canPlayType('video/mp4')) {
+  const control = $('.film-control')
+  const portrait = matchMedia('(max-width: 699px)')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let requested = !motion.matches && !navigator.connection?.saveData
+  let inView = false
+  film.muted = true
+  control.hidden = false
+  function showPlayback(playing) {
+    control.classList.toggle('playing', playing)
+    control.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' background video')
+  }
+  function updateFilm() {
+    if (!requested || document.hidden || !inView) {
+      film.pause()
+      showPlayback(false)
+      return
+    }
+    const src = portrait.matches ? '/media/serengeti-mobile-v1.mp4' : '/media/serengeti-wide-v1.mp4'
+    if (film.getAttribute('src') !== src) {
+      film.classList.remove('started')
+      film.src = src
+    }
+    film.play().catch(error => {
+      if (error.name !== 'AbortError') showPlayback(false)
+    })
+  }
+  film.onplaying = () => {
+    film.classList.add('started')
+    showPlayback(true)
+  }
+  film.onpause = () => showPlayback(false)
+  film.onerror = () => {
+    film.classList.remove('started')
+    control.hidden = true
+  }
+  control.onclick = () => {
+    requested = film.paused
+    updateFilm()
+  }
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting
+    updateFilm()
+  }).observe(film)
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      requested = false
+      film.classList.remove('started')
+      updateFilm()
+    }
+  })
+  portrait.addEventListener('change', updateFilm)
+  document.addEventListener('visibilitychange', updateFilm)
+}
 
 const itineraryMenu = $('.sticky [data-name="Links"]')
 if (itineraryMenu) {
@@ -179,29 +242,34 @@ const catalog = $(
 )
 const cards = catalog ? $$('.card', catalog) : []
 const prices = cards.map((c) => Number(c.textContent.match(/From \$([0-9,]+)/)?.[1].replace(',', '')))
-const days = cards.map((c) => parseInt(c.textContent))
-const places = [
-  'Ngorongoro Tarangire',
-  'Serengeti',
-  'Serengeti',
-  'Serengeti',
-  'Ngorongoro',
-  'Zanzibar',
-  'Lake Eyasi',
-  'Kilimanjaro',
-  'Kilimanjaro',
-]
+const lengths = cards.map(c => {
+  const [, min, max] = c.textContent.match(/^(\d+)(?:[–-](\d+))? days/) || []
+  return [Number(min), Number(max || min)]
+})
+const places = {
+  'Ngorongoro and Tarangire': 'Ngorongoro Tarangire',
+  'Serengeti Adventure': 'Serengeti',
+  'Northern Serengeti River Crossing': 'Serengeti',
+  'Animal Safari': 'Serengeti Ngorongoro Tarangire',
+  'Mid-Range Safari': 'Serengeti Ngorongoro Tarangire',
+  'Safari and Zanzibar': 'Zanzibar',
+  'Tanzania Adventure': 'Serengeti Ngorongoro Tarangire Lake Eyasi',
+  'Machame route': 'Kilimanjaro',
+  'Lemosho route': 'Kilimanjaro',
+}
 function matches(i, tab) {
   const type = (t) => [true, i < 7, i === 2, i >= 7, i === 5][t]
   if (page === '/reviews')
     return !tab || cards[i].textContent.includes(['', 'Family', 'Couple', 'Friends'][tab])
   if (page === '/destinations') return [true, i < 5 && i !== 1, i === 5, i === 6][tab]
   const [kind, place, duration, cost] = fields
+  const [min, max] = lengths[i]
+  const stops = places[cards[i].dataset.name.slice(7)] || ''
   return (
     type(tab) &&
     type(kind.selectedIndex) &&
-    (!place.selectedIndex || places[i].includes(place.value)) &&
-    [true, days[i] <= 4, days[i] >= 5 && days[i] <= 6, days[i] >= 7][duration.selectedIndex] &&
+    (!place.selectedIndex || stops.includes(place.value)) &&
+    [true, min <= 4, max >= 5 && min <= 6, max >= 7][duration.selectedIndex] &&
     [true, prices[i] < 1000, prices[i] >= 1000 && prices[i] <= 2000, prices[i] > 2000][cost.selectedIndex]
   )
 }
@@ -212,7 +280,7 @@ function filter(tab = 0) {
     if (page === '/reviews') indices.reverse()
     else indices.sort((i, j) => prices[i] - prices[j])
   }
-  if (sort?.selectedIndex === 2) indices.sort((i, j) => days[i] - days[j])
+  if (sort?.selectedIndex === 2) indices.sort((i, j) => lengths[i][0] - lengths[j][0])
   const active = !!(tab || fields.some((f) => f.selectedIndex) || sort?.selectedIndex)
   catalog.closest('.section').classList.toggle('filtered', active)
   catalog.classList.toggle('listing', active)

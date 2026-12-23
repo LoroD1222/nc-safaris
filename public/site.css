@@ -1711,3 +1711,68 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 @media (max-width: 360px) {
   main .full-directory {font-size: 15px}
 }
+
+.hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .35s;
+}
+.hero-film.started { opacity: 1 }
+.film-control {
+  position: absolute;
+  bottom: 28px;
+  right: 370px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  background: #171717b8;
+  color: white;
+  z-index: 2;
+}
+.film-control:hover { background:#171717 }
+.film-control:focus-visible { outline: 3px solid white }
+.film-control.playing .play-mark,
+.film-control:not(.playing) .pause-mark { display: none }
+[data-page='/'] [data-name='Hero'] > .art > span {
+  background-image: linear-gradient(90deg, #0e0b0680, transparent 65%),linear-gradient(0deg,#100c08b3,transparent 65%),linear-gradient(#fff7,transparent 21%) !important;
+}
+@media (max-width:1100px) {
+  .film-control { bottom:17px; left:20px; right:auto; width:44px; height:44px }
+}
+@media (max-width:699px) {
+  main[data-page='/'] > .section[data-name='Hero'] { padding-top:clamp(246px,66vw,360px) }
+  [data-page='/'] [data-name='Hero'] > .art:after {
+    background:linear-gradient(#fff6,transparent 18%,transparent 28%,#0f0905a8 63%,#0f090591);
+  }
+  [data-page='/'] [data-name='Hero'] > .art > span {
+    background-image:linear-gradient(90deg,#0c080326,transparent),linear-gradient(0deg,#100c084d,transparent 72%) !important;
+  }
+}
+@media(max-width:350px) {
+  .film-control {left:12px;bottom:13px;width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-film { transition:none }
+}
+[data-page='/'] [data-name='Hero'] > .art::before {
+  content:'';
+  position:absolute;
+  z-index:1;
+  inset:0;
+  background:radial-gradient(ellipse 390px 175px at 120px 36px,#fff7eec7,transparent);
+}
+@media(max-width: 699px) {
+  [data-page='/'] [data-name='Hero'] > .art::before {
+    background:radial-gradient(ellipse 210px 100px at 65px 38px,#fff7eeb3,transparent);
+  }
+  [data-page='/'] [data-name='Hero'] > .art {background:#231d14}
+  .hero-film { height:min(100%, 143vw); mask-image:linear-gradient(black 68%,transparent) }
+  .art:has(> .hero-film.started) > img {opacity:0}
+}

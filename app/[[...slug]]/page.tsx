@@ -42,7 +42,7 @@ async function content({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const p = await content(props),
-    title = p.title + ' | NC Safaris'
+    title = p.title + (p.path.startsWith('/day-trips/') ? ' day trip' : '') + ' | NC Safaris'
   return {
     title,
     description: p.description,
@@ -357,6 +357,7 @@ export default async function Page(props: Props) {
               : name.startsWith('Animal ')
                 ? label(n).split('Swahili')[0].trim()
                 : descriptions[n.file] || ''
+      const homeHero = top && name === 'Hero' && page.path === '/'
       children.push(
         <span className="art" key="art">
           <img
@@ -371,8 +372,17 @@ export default async function Page(props: Props) {
             }
             fetchPriority={name === 'Hero' ? 'high' : 'auto'}
           />
+          {homeHero && <video className="hero-film" muted playsInline loop preload="none" aria-hidden="true" />}
           {n.overlay && <span style={{ background: n.overlay }} />}
         </span>,
+      )
+      if (homeHero) children.push(
+        <button key="film-control" className="film-control" type="button" hidden aria-label="Play background video">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path className="play-mark" d="M7 4v16l13-8Z" />
+            <path className="pause-mark" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+          </svg>
+        </button>
       )
     }
     if (isText) {

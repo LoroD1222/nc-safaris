@@ -19,7 +19,8 @@
     "quality:check": "npm run test:enquiry && npm run build && npm run typecheck && npm --prefix nc-audit run quality:check && node nc-audit/motion.mjs && npm run controls:audit && npm run audit:report",
     "audit:install": "npm ci --prefix nc-audit && npm --prefix nc-audit exec -- playwright install chromium",
     "test:enquiry": "node --test tests/*.test.mjs",
-    "screens:audit": "node nc-audit/screens.mjs"
+    "screens:audit": "node nc-audit/screens.mjs",
+    "sitewide:audit": "node nc-audit/sitewide.mjs && node nc-audit/catalog.mjs && node nc-audit/hero.mjs && node nc-audit/itinerary.mjs && npm run migration:audit"
   },
   "dependencies": {
     "next": "16.4.6",
