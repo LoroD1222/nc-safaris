@@ -20,7 +20,7 @@
     "audit:install": "npm ci --prefix nc-audit && npm --prefix nc-audit exec -- playwright install chromium",
     "test:enquiry": "node --test tests/*.test.mjs",
     "screens:audit": "node nc-audit/screens.mjs",
-    "sitewide:audit": "node nc-audit/sitewide.mjs && node nc-audit/catalog.mjs && node nc-audit/hero.mjs && node nc-audit/itinerary.mjs && npm run migration:audit"
+    "sitewide:audit": "node nc-audit/sitewide.mjs && node nc-audit/catalog.mjs && node nc-audit/hero.mjs && node nc-audit/destinations.mjs && node nc-audit/itinerary.mjs && npm run migration:audit"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5",

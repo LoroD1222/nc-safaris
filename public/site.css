@@ -219,6 +219,19 @@ details p {
 [data-name='Carousel'] > :is([data-name*='(previous)'], [data-name*='(next)']) > .picture {
   filter: blur(2.5px);
 }
+/* Keep both destinations in the same frame during the slide. */
+main .section .carousel > div.departing {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+.carousel .departing :is([data-name='Previous'], [data-name='Next']) {
+  visibility: hidden;
+}
+.carousel [data-name='Carousel'] > [data-name*='(active)'] { z-index: 1 }
+.carousel :is([data-name='Location caption'], [data-name='Map corner'], [data-name='Tanzania map']) { z-index: 2 }
+.carousel :is([data-name='Next'], [data-name='Previous']) { z-index: 3 }
+.carousel [data-name='Carousel'] { touch-action: pan-y pinch-zoom }
 [data-name='Hero'] > .art > img[src*='16d471'] {
   filter: contrast(1.025) saturate(1.07);
 }
@@ -1415,7 +1428,6 @@ form [role='status'] {
   .listing .card {
     animation: enter 0.23s ease-out;
   }
-  .carousel > div:not([hidden]),
   .slides img,
   .flip {
     animation: fade 0.3s ease-out;

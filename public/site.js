@@ -356,13 +356,146 @@ if (tripRail) {
   tripRail.ondragstart = (e) => e.preventDefault()
   window.addEventListener('pointerup', () => (start = null))
 }
-function destination(step) {
-  const all = $$('.carousel>div'),
-    index = all.findIndex((v) => !v.hidden)
-  const next = all[(index + step + all.length) % all.length]
-  all[index].hidden = true
-  next.hidden = false
-  $('[data-name=' + (step > 0 ? 'Next' : 'Previous') + ']', next)?.focus({ preventScroll: true })
+const destinations = $('.carousel')
+if (destinations) {
+  const slides = Array.from(destinations.children)
+  const center = slide => $('[data-name*="(active)"]', slide)
+  const side = (slide, direction) => $(direction > 0 ? '[data-name*="(next)"]' : '[data-name*="(previous)"]', slide)
+  let index = slides.findIndex(slide => !slide.hidden)
+  let queued = 0
+  let moving = false
+  const adjacent = step => (index + step + slides.length) % slides.length
+
+  // Let the hero load first. Warm the two neighbouring slides as the gallery approaches.
+  function warmNeighbours() {
+    if (navigator.connection?.saveData) return
+    const compact = matchMedia('(max-width: 1100px)').matches
+    for (const step of [-1, 1]) {
+      const next = slides[adjacent(step)]
+      for (const img of $$('img', compact ? center(next) : next)) img.loading = 'eager'
+    }
+  }
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    nearby.disconnect()
+    warmNeighbours()
+  }, { rootMargin: '450px 0px' })
+  nearby.observe(destinations)
+
+  async function slideCards(from, to, step) {
+    const duration = 560
+    const easing = 'cubic-bezier(.42,0,.2,1)'
+    const animations = []
+    function move(node, start, end, time = duration, delay = 0) {
+      animations.push(node.animate([start, end], { duration: time, delay, easing, fill: 'both' }))
+    }
+    const active = center(to)
+    const preview = side(from, step)
+    const shift = x => ({ transform: 'translateX(' + x + 'px)' })
+    const distance = preview.offsetWidth
+      ? Math.abs(preview.offsetLeft + preview.offsetWidth / 2 - active.offsetLeft - active.offsetWidth / 2)
+      : active.offsetWidth + 12
+    if (preview.offsetWidth) {
+      // Scale uniformly and crop the sides to match the narrower preview without stretching the photo.
+      const scale = preview.offsetHeight / active.offsetHeight
+      const crop = (active.offsetWidth - preview.offsetWidth / scale) / 2
+      const position = dir => ({
+        transform: 'translateX(' + dir * distance + 'px) scale(' + (dir ? scale : 1) + ')',
+        clipPath: 'inset(0px ' + (dir ? crop : 0) + 'px round 26px)',
+      })
+      move(center(from), position(0), position(-step))
+      move(active, position(step), position(0))
+      // The design uses separate crops for previews. Blend them only at the ends.
+      move(active, { opacity: 0 }, { opacity: 1 }, 140)
+      move(center(from), { opacity: 1 }, { opacity: 0 }, 150, duration - 150)
+      move(preview, shift(0), shift(-step * distance))
+      move(side(to, -step), shift(step * distance), shift(0))
+      const edge = step * (preview.offsetWidth + 24)
+      move(side(from, -step), shift(0), shift(-edge))
+      move(side(to, step), shift(edge), shift(0))
+    } else {
+      move(center(from), shift(0), shift(-step * distance))
+      move(active, shift(step * distance), shift(0))
+      // Allow for different amounts of wrapped text on phones.
+      move(to, { height: from.offsetHeight + 'px' }, { height: to.offsetHeight + 'px' })
+    }
+    // The caption and map are separate Figma layers anchored to opposite edges of the photo.
+    const inset = preview.offsetWidth ? (active.offsetWidth - preview.offsetWidth) / 2 : 0
+    for (const slide of [from, to]) {
+      const entering = slide === to
+      for (const node of $$('[data-name="Location caption"], [data-name="Tanzania map"], [data-name="Map corner"]', slide)) {
+        if (!node.offsetWidth) continue
+        const edge = node.dataset.name === 'Location caption' ? inset : -inset
+        const offset = (entering ? step : -step) * distance + edge
+        const end = shift(offset / (parseFloat(getComputedStyle(node).zoom) || 1))
+        move(node, entering ? end : shift(0), entering ? shift(0) : end)
+        if (entering) move(node, { opacity: 0 }, { opacity: 1 }, 240, 290)
+        else move(node, { opacity: 1 }, { opacity: 0 }, 135)
+      }
+    }
+    move($('[data-name="Active destination"]', from), { opacity: 1 }, { opacity: 0 }, 210)
+    move($('[data-name="Active destination"]', to), { opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }, 320, 185)
+    await Promise.allSettled(animations.map(animation => animation.finished))
+    for (const animation of animations) animation.cancel()
+  }
+
+  async function destination(direction) {
+    queued = (queued + direction) % slides.length
+    if (moving) return
+    moving = true
+    while (queued) {
+      const step = Math.sign(queued)
+      queued -= step
+      const from = slides[index]
+      index = adjacent(step)
+      const to = slides[index]
+      const photo = $('img', center(to))
+      if (!photo.complete) {
+        photo.loading = 'eager'
+        await photo.decode().catch(() => {})
+      }
+      const focused = from.contains(document.activeElement)
+      from.classList.add('departing')
+      from.inert = true
+      to.hidden = false
+      if (focused) $(step > 0 ? '[data-name="Next"]' : '[data-name="Previous"]', to).focus({ preventScroll: true })
+      if (!reduceMotion.matches) await slideCards(from, to, step)
+      from.hidden = true
+      from.classList.remove('departing')
+      from.inert = false
+      warmNeighbours()
+    }
+    moving = false
+  }
+
+  let touch, swiped = false
+  destinations.addEventListener('pointerdown', e => {
+    swiped = false
+    touch = e.pointerType === 'touch' && e.isPrimary && e.target.closest('[data-name="Carousel"]') ? e : null
+  })
+  destinations.addEventListener('pointercancel', () => { touch = null })
+  destinations.addEventListener('pointerup', e => {
+    if (touch?.pointerId !== e.pointerId) return
+    const dx = touch.clientX - e.clientX
+    const dy = touch.clientY - e.clientY
+    touch = null
+    swiped = Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.4)
+    if (swiped) destination(Math.sign(dx))
+  })
+  destinations.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    destination(e.key === 'ArrowRight' ? 1 : -1)
+  })
+  destinations.addEventListener('click', e => {
+    // A swipe on the active image should not also follow its destination link.
+    if (swiped && e.detail) {
+      e.preventDefault()
+      return
+    }
+    const button = e.target.closest('[data-action=destination]')
+    if (button) destination(Number(button.dataset.value))
+  })
 }
 function advance(el, step) {
   const box = el.closest('[data-photos]'),
@@ -402,9 +535,6 @@ document.addEventListener('click', (e) => {
       break
     case 'photo':
       viewPhoto(photos.indexOf(b))
-      break
-    case 'destination':
-      destination(+value)
       break
     case 'slide':
       advance(b, +value)
