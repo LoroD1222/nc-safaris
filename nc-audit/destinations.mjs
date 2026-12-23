@@ -24,7 +24,8 @@ try {
       assert.equal(await visible.locator('[data-name="Location caption"] > *').first().textContent(), name)
       assert.equal(await visible.locator('[data-name*="(active)"]').getAttribute('href'),
         '/destinations/' + (name === 'Ngorongoro' ? 'ngorongoro-crater' : name.toLowerCase()))
-      assert.equal(await gallery.evaluate(el => el.getAnimations({subtree:true}).length), 0)
+      assert.equal(await gallery.evaluate(el => el.getAnimations({subtree:true})
+        .filter(a => !a.effect.target.closest('.loading-photo')).length), 0)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
     }
     // Sample real animation frames, including the direction and stationary controls.
@@ -70,6 +71,28 @@ try {
     await settle('Ngorongoro')
     await next.click()
     await settle('Serengeti')
+    if (!live && width === 1280) {
+      await page.emulateMedia({reducedMotion:'no-preference'})
+      // Hold back the full-size image until the slide has finished moving.
+      const photo = gallery.locator('[data-name="Destination=Tarangire"] [data-name*="(active)"] img')
+      let release
+      const pending = new Promise(resolve => { release = resolve })
+      await page.route('**/*?slow-photo', async route => {
+        await pending
+        await route.continue()
+      })
+      await photo.evaluate(img => {
+        img.removeAttribute('srcset')
+        img.src += '?slow-photo'
+      })
+      await next.click()
+      await settle('Tarangire')
+      assert.match(await photo.evaluate(img => img.parentElement.style.backgroundImage), /^url/)
+      release()
+      await gallery.locator('.loading-photo').waitFor({state:'detached'})
+      assert(await photo.evaluate(img => img.naturalWidth > 0))
+      console.log('Slow photo preview and full-size replacement passed')
+    }
     assert.deepEqual(errors, [])
     console.log(width, 'slide direction, arrows, preview or swipe, repeated keys, wraparound and reduced motion passed')
     await page.close()

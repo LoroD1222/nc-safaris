@@ -232,6 +232,8 @@ main .section .carousel > div.departing {
 .carousel :is([data-name='Location caption'], [data-name='Map corner'], [data-name='Tanzania map']) { z-index: 2 }
 .carousel :is([data-name='Next'], [data-name='Previous']) { z-index: 3 }
 .carousel [data-name='Carousel'] { touch-action: pan-y pinch-zoom }
+.carousel .loading-photo { background: #694d36 center / cover no-repeat }
+.carousel .loading-photo > img { opacity: 0 }
 [data-name='Hero'] > .art > img[src*='16d471'] {
   filter: contrast(1.025) saturate(1.07);
 }

@@ -439,6 +439,25 @@ if (destinations) {
     for (const animation of animations) animation.cancel()
   }
 
+  // Keep navigation responsive even when the full-size image is still downloading.
+  function preparePhoto(from, to, step) {
+    const photo = $('img', center(to))
+    const art = photo.parentElement
+    if (photo.naturalWidth && photo.complete || art.classList.contains('loading-photo')) return
+    const preview = $('img', side(from, step))
+    art.classList.add('loading-photo')
+    if (preview.naturalWidth) art.style.backgroundImage = 'url("' + preview.currentSrc + '")'
+    photo.addEventListener('load', async () => {
+      if (!reduceMotion.matches) {
+        const fade = photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 })
+        await fade.finished.catch(() => {})
+      }
+      art.classList.remove('loading-photo')
+      art.style.removeProperty('background-image')
+    }, { once: true })
+    photo.loading = 'eager'
+  }
+
   async function destination(direction) {
     queued = (queued + direction) % slides.length
     if (moving) return
@@ -449,11 +468,7 @@ if (destinations) {
       const from = slides[index]
       index = adjacent(step)
       const to = slides[index]
-      const photo = $('img', center(to))
-      if (!photo.complete) {
-        photo.loading = 'eager'
-        await photo.decode().catch(() => {})
-      }
+      preparePhoto(from, to, step)
       const focused = from.contains(document.activeElement)
       from.classList.add('departing')
       from.inert = true
