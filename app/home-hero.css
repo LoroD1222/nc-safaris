@@ -1,213 +1,46 @@
-/* The page scales its 1512px desktop artboard. Keep the opening in viewport units. */
-.home-hero {
-  --screen: max(1512px, 100vw);
-  --height: calc(100svh / min(1, 100vw / 1512px));
-  --stage: clamp(408px, calc(var(--height) - 468px), 492px);
-  --gutter: 78px;
-  --radius: 32px;
-  --ease: cubic-bezier(.22,.75,.2,1);
-}
-main[data-page='/'] > .section.home-hero {
-  position: relative;
-  display: block;
-  width: 100% !important;
-  min-height: 0;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0;
-}
-.home-hero .nav {top: 24px !important; left: 78px !important}
-.safari-copy {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  padding: 116px 24px 32px;
-  gap: 14px;
-}
-.safari-reviews {display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px}
-.safari-reviews img {background: #34e0a1; border-radius: 50%; padding: 4px; width: 30px; height: 30px}
-.safari-reviews:hover {text-decoration: underline}
-.safari-copy h1 {
-  font: 400 65px/1.02 Caprasimo, serif;
-  letter-spacing: -.028em;
-  text-wrap: balance;
-}
-.safari-copy em {color: #ad501c; font-style: normal; white-space: nowrap}
-.safari-copy p {max-width: 680px; color: #423a35; font-size: 19px; line-height: 1.45; text-wrap: balance}
-.home-hero .safari-copy > [data-name='Actions'] {
-  position: relative;
-  inset: auto !important;
-  display: flex;
-  gap: 14px;
-  width: max-content !important;
-  height: auto !important;
-  margin-top: 5px;
-}
-.home-hero .safari-copy .pill {position: relative; inset: auto !important}
-.safari-stage {height: var(--stage); margin-inline: var(--gutter); position: relative}
-.safari-track {height: 100%; display: grid; grid-template-columns: 29% 39% 29%; gap: 1.5%}
-.safari-scene, .safari-windows, .safari-scene picture img, .hero-film, .opening-scene, .panel-still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.safari-scene {overflow: hidden}
-.safari-panel {display: grid; place-items: center}
-.panel-still, .panel-dots {display: none}
-.panel-link {
-  display: grid;
-  place-items: center;
-  position: relative;
-  border-radius: var(--radius);
-  width: 100%;
-  height: 84%;
-  z-index: 1;
-}
-.safari-panel:nth-child(2) .panel-link {height: 100%}
-.panel-link span {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  border: 1px solid #fffc;
-  background: #fffaf2f2;
-  border-radius: 50px;
-  padding: 5px 5px 5px 21px;
-  font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 4px 20px #25170526;
-}
-.panel-link b {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: white;
-  background: #1c1815;
-  font: 500 22px 'DM Sans', sans-serif;
-}
-.panel-link:is(:hover,:focus-visible) span {background: white; transform: translateY(-4px)}
-.panel-link:is(:hover,:focus-visible) b {background: #a34616; transform: rotate(45deg)}
-.hero-film {opacity: 0}
-.hero-film.started {opacity: 1}
-.film-control {
-  position: absolute;
-  bottom: 17px;
-  left: calc(69.5% - 62px);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #fff9;
-  background: #171717b8;
-  color: white;
-  z-index: 2;
-}
-.film-control:hover {background: #171717}
-.film-control:focus-visible {outline: 3px solid white}
-.film-control.playing .play-mark, .film-control:not(.playing) .pause-mark {display: none}
+/* Keep the film's light gradient behind the original navigation logo. */
+#s24-57 > .art { isolation: isolate }
+.safari-opening { display: none }
 
-/* Each mask uses the same proportions as the interactive grid. */
-.aperture {
-  --left: 0%;
-  --top: 8%;
-  --width: 29%;
-  --height-end: 84%;
-  --start: 2%;
-  --window: 25%;
-  --round: 76px;
-  --spread: 0%;
-  --part: 30%;
-  x: var(--left);
-  y: var(--top);
-  width: var(--width);
-  height: var(--height-end);
-  rx: var(--radius);
-  ry: var(--radius);
-}
-.aperture:nth-child(3) {
-  --left: 30.5%; --top: 0%; --width: 39%; --height-end: 100%;
-  --start: 33%; --window: 34%; --spread: 29.5%; --part: 41%;
-}
-.aperture:nth-child(4) {--left: 71%; --start: 73%; --spread: 70%}
-.safari-opening {display: none}
+@media (prefers-reduced-motion: no-preference) {
+  /* Let just the entrance extend beyond the rounded Figma frame. */
+  #s24-57:has(.safari-opening:not([hidden])) { overflow: visible !important }
+  @media (min-width: 1513px) {
+    main[data-page='/']:has(.safari-opening:not([hidden])) { overflow: visible }
+  }
 
-@media (max-width:1100px) {
-  .home-hero {
-    --screen: 100vw;
-    --height: 100svh;
-    --gutter: 3vw;
-    --stage: clamp(300px, 39vw, 428px);
-    --radius: 23px;
-  }
-  .home-hero .nav {top: 15px !important; left: 4vw !important; width: 92vw !important}
-  .safari-copy {padding: 92px 18px 26px; gap: 12px}
-  .safari-copy h1 {font-size: clamp(44px,6vw,62px); max-width: 900px}
-  .safari-copy p {font-size: 17px; max-width: 600px}
-  .panel-link span {font-size: 15px; gap: 10px; padding-left: 14px}
-  .panel-link b {width: 31px; height: 31px}
-}
-@media (max-width:699px) {
-  .home-hero {
-    --gutter: 0px;
-    --stage: clamp(292px, 82vw, 425px);
-    --radius: 20px;
-  }
-  .home-hero .menu {background: white}
-  .safari-copy {padding: 88px 14px 22px; gap: 11px}
-  .safari-copy h1 {font-size: clamp(32px,9.4vw,50px); max-width: 12em; line-height: 1.04}
-  .safari-copy p {font-size: clamp(14px,3.95vw,17px); max-width: 440px; line-height: 1.4}
-  .safari-reviews {font-size: 13px; gap: 6px}
-  .safari-reviews img {width: 24px; height: 24px; padding: 3px}
-  .home-hero .safari-copy > [data-name='Actions'] {zoom: min(.96, calc((100vw - 28px) / 448px))}
-  .safari-stage {margin-bottom: 28px}
-  .safari-track {
-    display: flex;
-    align-items: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    gap: 3vw;
-    padding-inline: 11vw;
-  }
-  .safari-track::-webkit-scrollbar {display: none}
-  .safari-panel {position: relative; flex: 0 0 78vw; height: 100%; scroll-snap-align: center}
-  .safari-panel:nth-child(2) {scroll-initial-target: nearest}
-  .safari-panel:not(:nth-child(2)) {height: 89%}
-  .panel-still {display: block; border-radius: var(--radius); background-size: cover; background-position: center}
-  .safari-panel .panel-link {height: 100%}
-  .film-control {left: auto; right: 13px; bottom: 13px}
-  .safari-scene {border-radius: var(--radius)}
-  .safari-scene .safari-windows {display: none}
-  .panel-dots {display: flex; justify-content: center; height: 32px}
-  .panel-dots button {display: grid; place-items: center; width: 29px}
-  .panel-dots button::before {content: ''; border-radius: 8px; background: #cab8a9; width: 7px; height: 7px}
-  .panel-dots button[aria-pressed=true]::before {width: 20px; background: #713619}
-  .aperture {--left: -70%; --width: 78%; --top: 5.5%; --height-end: 89%; --start: -5%; --part: 24%; --round: 35px}
-  .aperture:nth-child(3) {--left: 11%; --width: 78%; --start: 25%; --window: 50%; --spread: 23.5%; --part: 53%}
-  .aperture:nth-child(4) {--left: 92%; --start: 80%; --spread: 76%}
-}
-
-@media (prefers-reduced-motion:no-preference) {
-  @media (min-width:1513px) {
-    main[data-page='/']:has(.home-hero:not(.skip-opening)) {overflow-clip-margin: 50vw}
-  }
-  .hero-film {transition: opacity .22s}
-  .panel-link span, .panel-link b, .panel-dots button::before {transition: all .25s var(--ease)}
-  .home-hero:not(.skip-opening) .safari-opening {
+  .safari-opening {
+    --screen: max(1512px, 100vw);
+    --height: calc(100svh / min(1, 100vw / 1512px));
+    --top: -21px;
+    --ease: cubic-bezier(.22,.75,.2,1);
     display: block;
     position: absolute;
     z-index: 12;
     left: 50%;
     translate: -50% 0;
     overflow: hidden;
-    background: #fff7f0;
-    animation: settle 1.96s var(--ease) both;
+    background: #23140e;
+    animation: safari-settle 1.75s var(--ease) both;
+  }
+  @media (max-width: 1100px) {
+    .safari-opening {
+      --screen: 100vw;
+      --height: 100svh;
+      --top: -10px;
+    }
+  }
+  .safari-opening svg, .opening-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .opening-scene {
+    /* Move from the panoramic still to the original right-aligned jeep crop. */
+    transform-origin: 2% 98%;
+    animation: safari-zoom 1.65s var(--ease) both;
   }
   .opening-brand {
     position: absolute;
@@ -216,43 +49,53 @@ main[data-page='/'] > .section.home-hero {
     width: clamp(148px, 16vw, 268px);
     translate: -50% -50%;
     filter: brightness(0) invert(1) drop-shadow(0 2px 12px #23130888);
-    animation: brand 1.2s ease both;
+    animation: safari-brand 1.2s ease both;
   }
-  .opening-scene {animation: light 1.5s ease both}
-  @media (max-width:699px) {
-    .opening-scene {animation: light 1.5s ease both, portrait-fit 1.8s var(--ease) both}
-    @keyframes portrait-fit {
-      0%, 66% {width: 100%; left: 0}
-      100% {width: 78%; left: 11%}
+  .aperture {
+    --start: 2%;
+    --window: 25%;
+    --round: 76px;
+    --spread: 0%;
+    --part: 30%;
+    fill: black;
+    animation: safari-windows 1s var(--ease) both;
+  }
+  .aperture:nth-child(3) {
+    --start: 33%; --window: 34%; --spread: 29.5%; --part: 41%;
+  }
+  .aperture:last-child { --start: 73%; --spread: 70% }
+  @media (max-width: 699px) {
+    .aperture { --start: -5%; --part: 24%; --round: 35px }
+    .aperture:nth-child(3) { --start: 25%; --window: 50%; --spread: 23.5%; --part: 53% }
+    .aperture:last-child { --start: 80%; --spread: 76% }
+    .opening-scene {
+      animation-name: safari-portrait;
+      mask-image: linear-gradient(black 68%, transparent);
     }
   }
-  .safari-opening .aperture {animation: open-panels 1.8s var(--ease) both}
-  .sunset {animation: dawn 1.24s ease both}
-  .home-hero:not(.skip-opening) .panel-link span {animation: panel-label .42s 1.74s var(--ease) backwards}
-  .home-hero:not(.skip-opening) .safari-copy > * {animation: panel-label .5s 1.21s var(--ease) backwards}
-  .home-hero:not(.skip-opening) .safari-copy p {animation-delay: 1.29s}
-  .home-hero:not(.skip-opening) .safari-copy > [data-name='Actions'] {animation-delay: 1.36s}
-  @keyframes settle {
-    0%, 60% {width: var(--screen); height: var(--height); top: 0}
-    92%, 100% {top: calc(100% - var(--stage)); height: var(--stage); width: calc(100% - 2 * var(--gutter))}
-    0%, 90% {opacity: 1}
-    100% {opacity: 0; visibility: hidden}
+
+  @keyframes safari-windows {
+    0%, 23% { x: calc(var(--start) + var(--window) / 2); y: 50%; width: 0%; height: 0%; rx: 80px; ry: 80px }
+    57%, 65% { x: var(--start); y: 12%; width: var(--window); height: 76%; rx: var(--round); ry: var(--round) }
+    100% { x: var(--spread); y: 0%; width: var(--part); height: 100%; rx: 0; ry: 0 }
   }
-  @keyframes open-panels {
-    0%, 13% {x: calc(var(--start) + var(--window) / 2); y: 50%; width: 0%; height: 0%; rx: 80px; ry: 80px}
-    32%, 36% {x: var(--start); y: 12%; width: var(--window); height: 76%; rx: var(--round); ry: var(--round)}
-    53%, 66% {x: var(--spread); y: 0%; width: var(--part); height: 100%; rx: 0; ry: 0}
-    100% {x: var(--left); y: var(--top); width: var(--width); height: var(--height-end); rx: var(--radius); ry: var(--radius)}
+  @keyframes safari-brand {
+    0% { opacity: 0; scale: .87 }
+    17%, 82% { opacity: 1; scale: 1 }
+    100% { opacity: 0; scale: 1.04 }
   }
-  @keyframes brand {
-    0% {opacity: 0; scale: .87}
-    17%, 82% {opacity: 1; scale: 1}
-    100% {opacity: 0; scale: 1.04}
+  @keyframes safari-zoom {
+    0%, 64% { filter: brightness(.62); transform: scale(1) }
+    100% { filter: none; transform: scale(1.395) }
   }
-  @keyframes light {
-    0%, 69% {filter: brightness(.62); transform: scale(1.07)}
-    100% {filter: none; transform: none}
+  @keyframes safari-portrait {
+    0%, 64% { filter: brightness(.62); height: 100% }
+    100% { filter: none; height: min(100%, 143vw) }
   }
-  @keyframes dawn {0%, 81% {opacity: 1} 100% {opacity: 0}}
-  @keyframes panel-label {from {opacity: 0; translate: 0 14px} to {opacity: 1; translate: 0 0}}
+  @keyframes safari-settle {
+    0%, 60% { width: var(--screen); height: var(--height); top: var(--top); border-radius: 0 }
+    88%, 100% { width: 100%; height: 100%; top: 0; border-radius: 26px }
+    0%, 77% { opacity: 1 }
+    100% { opacity: 0; visibility: hidden }
+  }
 }

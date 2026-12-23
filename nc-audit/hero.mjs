@@ -50,6 +50,20 @@ try {
     }))
     assert(data.muted && data.loop && data.inline && data.seconds > 17 && data.seconds <= 18.1)
     assert(data.src.includes(width < 700 ? 'mobile' : 'wide'))
+    const hero = p.locator('#s24-57')
+    await hero.locator('.safari-opening').waitFor({ state: 'hidden' })
+    assert.equal(await hero.locator('.aperture').count(), 3)
+    assert.equal(await hero.locator('.safari-panel, .panel-dots').count(), 0)
+    assert(await hero.locator('[data-name="Tripadvisor badge"]').isVisible())
+    const bounds = await hero.boundingBox()
+    const filmBounds = await video.boundingBox()
+    const headline = await hero.locator('h1').boundingBox()
+    assert(Math.abs(filmBounds.width - bounds.width) < 2)
+    assert(headline.y > bounds.y && headline.y + headline.height < bounds.y + bounds.height)
+    if (width > 1100) {
+      assert(Math.abs(filmBounds.height - bounds.height) < 2)
+      assert(headline.x < bounds.x + bounds.width * 0.1)
+    }
     await btn.click()
     await p.waitForFunction(() => document.querySelector('video').paused)
     assert.equal(await btn.getAttribute('aria-label'), 'Play background video')
@@ -66,20 +80,6 @@ try {
           t,
         )
         await p.screenshot({ path: dir + '/' + width + '-' + t + '.jpg', quality: 80 })
-      }
-    }
-    assert.equal(await p.locator('.safari-opening').isVisible(), false)
-    assert.deepEqual(await p.locator('.panel-link').evaluateAll(links => links.map(a => a.getAttribute('href'))),
-      ['/destinations/kilimanjaro/', '/safaris/', '/destinations/zanzibar/'])
-    if (width < 700) {
-      for (const i of [0, 2, 1]) {
-        await p.locator('.panel-dots button').nth(i).click()
-        await p.waitForFunction(index => {
-          const el = document.querySelectorAll('.safari-panel')[index]
-          const rect = el.getBoundingClientRect()
-          return Math.abs(rect.left + rect.width / 2 - innerWidth / 2) < 2 &&
-            document.querySelectorAll('.panel-dots button')[index].getAttribute('aria-pressed') === 'true'
-        }, i)
       }
     }
     await btn.click()
@@ -110,8 +110,8 @@ try {
   await p.goto(host.base + '/', { timeout: 60000 })
   await p.waitForSelector('html[data-ready]')
   assert.equal(movieRequests.length, 0)
-  assert.equal(await p.locator('.safari-opening').isVisible(), false)
-  assert(await p.locator('.hero-film').evaluate((v) => v.paused && v.previousElementSibling.querySelector("img").naturalWidth > 0))
+  assert.equal(await p.locator(".safari-opening").isVisible(), false)
+  assert(await p.locator('.hero-film').evaluate((v) => v.paused && v.previousElementSibling.naturalWidth > 0))
   console.log('Reduced motion default uses poster without downloading video')
   await p.close()
 } finally {

@@ -6,7 +6,7 @@ import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
 import { library, LibraryPage, tripFor, ExploreLinks } from '../library'
 import { base } from '../config'
-import { HomeHero } from '../home-hero'
+import { HeroOpening } from '../home-hero'
 
 type Layer = {
   name: string
@@ -193,14 +193,6 @@ export default async function Page(props: Props) {
       tag = 'nav'
       classes.push('nav')
     }
-    if (top && page.path === '/' && name === 'Hero') {
-      h1 = true
-      const nav = kids.find(c => c.name === 'Nav')!
-      const actions = kids.find(c => c.name === 'Content')!.children.find(c => c.name === 'Actions')!
-      return <HomeHero key={n.id} nav={render(nav, name, area, false, 1)}
-        actions={render(actions, 'Content', area, false, 2)}
-        reviews={tripadvisor} description={page.description} />
-    }
     if (isText && parent === 'Portrait' && /^[NJK]$/.test(label(n))) return null
     if (isText) {
       tag = 'span'
@@ -366,6 +358,7 @@ export default async function Page(props: Props) {
               : name.startsWith('Animal ')
                 ? label(n).split('Swahili')[0].trim()
                 : descriptions[n.file] || ''
+      const homeHero = top && name === 'Hero' && page.path === '/'
       children.push(
         <span className="art" key="art">
           <img
@@ -380,8 +373,18 @@ export default async function Page(props: Props) {
             }
             fetchPriority={name === 'Hero' ? 'high' : 'auto'}
           />
+          {homeHero && <video className="hero-film" muted playsInline loop preload="none" aria-hidden="true" />}
           {n.overlay && <span style={{ background: n.overlay }} />}
         </span>,
+      )
+      if (homeHero) children.push(
+        <HeroOpening key="opening" />,
+        <button key="film-control" className="film-control" type="button" hidden aria-label="Play background video">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path className="play-mark" d="M7 4v16l13-8Z" />
+            <path className="pause-mark" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+          </svg>
+        </button>
       )
     }
     if (isText) {

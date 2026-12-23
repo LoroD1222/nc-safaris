@@ -25,47 +25,23 @@ document.addEventListener('keydown', (e) => {
   }
 })
 
-const hero = $('.home-hero')
-if (hero) {
-  const opening = $('.safari-opening', hero)
+const opening = $('.safari-opening')
+if (opening) {
   const skip = () => {
-    if (hero.classList.contains('skip-opening')) return
-    hero.classList.add('skip-opening')
+    if (opening.hidden) return
+    opening.hidden = true
     window.removeEventListener('scroll', skip)
-    hero.dispatchEvent(new Event('openingend'))
+    document.removeEventListener('focusin', skip)
+    opening.dispatchEvent(new Event('openingend'))
   }
-  if (location.hash || window.scrollY || navigator.connection?.saveData ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches || !opening.getAnimations().some(a => a.playState === 'running')) skip()
+  const entrance = opening.getAnimations()[0]
+  if (!entrance || location.hash || window.scrollY || navigator.connection?.saveData) skip()
   else {
     window.addEventListener('scroll', skip, { passive: true })
-    hero.addEventListener('focusin', skip, { once: true })
-    hero.addEventListener('pointerdown', skip, { once: true })
-    opening.addEventListener('animationend', e => {
-      if (e.target === opening) skip()
-    })
+    document.addEventListener('focusin', skip)
+    opening.addEventListener('pointerdown', skip, { once: true })
+    entrance.finished.then(skip, skip)
   }
-
-  const track = $('.safari-track', hero)
-  const panels = $$('.safari-panel', hero)
-  const dots = $$('.panel-dots button', hero)
-  const mobile = matchMedia('(max-width: 699px)')
-  let current = 1
-  function centerPanel(index, behavior = 'instant') {
-    if (!mobile.matches) return
-    const panel = panels[index]
-    track.scrollTo({ left: panel.offsetLeft - (track.clientWidth - panel.offsetWidth) / 2, behavior })
-  }
-  dots.forEach((dot, i) => {
-    dot.onclick = () => centerPanel(i, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth')
-  })
-  track.addEventListener('scroll', () => {
-    if (!mobile.matches) return
-    const step = panels[1].offsetLeft - panels[0].offsetLeft
-    current = Math.max(0, Math.min(2, Math.round(track.scrollLeft / step)))
-    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)))
-  }, { passive: true })
-  new ResizeObserver(() => centerPanel(current)).observe(track)
-  centerPanel(current)
 }
 
 const film = $('.hero-film')
@@ -87,17 +63,22 @@ if (film && film.canPlayType('video/mp4')) {
       showPlayback(false)
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v1.mp4' : '/media/serengeti-wide-v2.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v1.mp4' : '/media/serengeti-wide-v1.mp4'
     if (film.getAttribute('src') !== src) {
       film.classList.remove('started')
+      // Keep the first frame aligned with the opening still until the handoff.
+      film.preload = 'auto'
       film.src = src
     }
-    if (!hero.classList.contains('skip-opening')) return
+    if (opening && !opening.hidden) return
     film.play().catch(error => {
       if (error.name !== 'AbortError') showPlayback(false)
     })
   }
-  hero.addEventListener('openingend', updateFilm, { once: true })
+  opening?.addEventListener('openingend', updateFilm, { once: true })
+  film.onloadeddata = () => {
+    if (requested) film.classList.add('started')
+  }
   film.onplaying = () => {
     film.classList.add('started')
     showPlayback(true)
@@ -118,7 +99,6 @@ if (film && film.canPlayType('video/mp4')) {
   motion.addEventListener('change', () => {
     if (motion.matches) {
       requested = false
-      hero.classList.add('skip-opening')
       film.classList.remove('started')
       updateFilm()
     }
