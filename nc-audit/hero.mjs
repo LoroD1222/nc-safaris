@@ -34,7 +34,7 @@ try {
     await p.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
     await p.waitForSelector('html[data-ready]')
     const video = p.locator('.hero-film'),
-      btn = p.locator('.film-control')
+      surface = p.locator('.film-surface')
     console.log(width, await video.evaluate((v) => [v.canPlayType('video/mp4'), v.currentSrc]))
     await p.waitForFunction(() => {
       const v = document.querySelector('video')
@@ -64,9 +64,13 @@ try {
       assert(Math.abs(filmBounds.height - bounds.height) < 2)
       assert(headline.x < bounds.x + bounds.width * 0.1)
     }
-    await btn.click()
+    assert.equal(await hero.locator('.film-control').count(), 0)
+    assert.equal(await surface.getAttribute('aria-label'), 'Pause background video')
+    const position = { x: bounds.width * .8, y: bounds.height * .25 }
+    if (width <= 768) await surface.tap({position})
+    else await surface.click({position})
     await p.waitForFunction(() => document.querySelector('video').paused)
-    assert.equal(await btn.getAttribute('aria-label'), 'Play background video')
+    assert.equal(await surface.getAttribute('aria-label'), 'Play background video')
     if (!remote) await ready(p)
     await p.screenshot({ path: dir + '/' + width + '.jpg', quality: 86 })
     if (!remote && [390, 1292].includes(width)) {
@@ -82,7 +86,7 @@ try {
         await p.screenshot({ path: dir + '/' + width + '-' + t + '.jpg', quality: 80 })
       }
     }
-    await btn.click()
+    await surface.press('Space')
     await p.waitForFunction(() => !document.querySelector('video').paused)
     await p.evaluate(() => scrollTo(0, innerHeight * 1.5))
     await p.waitForFunction(() => document.querySelector('video').paused)

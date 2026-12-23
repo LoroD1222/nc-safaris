@@ -50,7 +50,7 @@ if (opening) {
 
 const film = $('.hero-film')
 if (film && film.canPlayType('video/mp4')) {
-  const control = $('.film-control')
+  const control = $('.film-surface')
   const portrait = matchMedia('(max-width: 699px)')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   let requested = !motion.matches && !navigator.connection?.saveData
@@ -58,7 +58,6 @@ if (film && film.canPlayType('video/mp4')) {
   film.muted = true
   control.hidden = false
   function showPlayback(playing) {
-    control.classList.toggle('playing', playing)
     control.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' background video')
   }
   function updateFilm() {
@@ -488,18 +487,39 @@ if (map) {
     }
   }
 }
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        observer.unobserve(entry.target)
-        entry.target.classList.add('reveal')
-      }),
-    { rootMargin: '0px 0px 60px' },
-  )
-  $$('.section:not(.sticky,.nav)')
-    .filter((s) => s.getBoundingClientRect().top > innerHeight)
-    .forEach((s) => observer.observe(s))
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+if (!reduceMotion.matches) {
+  // Animate content inside each section so anchor positions and sticky bars stay fixed.
+  const targets = `
+    .section > :is([data-name="Heading"], [data-name="Text"], [data-name="Photos"], .picture),
+    .section h2, .card, .carousel, .questions > details, .explore-links,
+    [data-name="Animals"] > *, [data-name="Animal guide"] > *, [data-name="Guide cards"] > *,
+    [data-name^="Reason /"], [data-name^="Offer /"], [data-name^="Step 0"],
+    [data-name="Photo collage"], [data-name="Days"] > [data-name^="Day "],
+    .journey-content section > :is(h2, p, .rates, .journey-cta),
+    .journey-card, .journey-layout li, .field-gallery button
+  `
+  const observer = new IntersectionObserver(entries => {
+    const siblings = new Map()
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const node = entry.target
+      observer.unobserve(node)
+      if (node.matches(':focus-within') || node.closest('.listing')) continue
+      // Stagger only siblings entering together, never queue a whole page of cards.
+      const index = siblings.get(node.parentElement) || 0
+      siblings.set(node.parentElement, index + 1)
+      if (index) node.style.setProperty('--stagger', Math.min(index, 3) * 55 + 'ms')
+      node.classList.add('reveal')
+    }
+  })
+  for (const node of $$(targets)) {
+    if (node.closest('.sticky, .nav, [data-section="Hero"]') || node.parentElement.closest(targets)) continue
+    if (node.getBoundingClientRect().top >= innerHeight) observer.observe(node)
+  }
+  reduceMotion.addEventListener('change', () => {
+    observer.disconnect()
+    for (const node of $$('.reveal')) node.classList.remove('reveal')
+  }, { once: true })
 }
 document.documentElement.dataset.ready = 'true'

@@ -375,17 +375,12 @@ export default async function Page(props: Props) {
           />
           {homeHero && <video className="hero-film" muted playsInline loop preload="none" aria-hidden="true" />}
           {n.overlay && <span style={{ background: n.overlay }} />}
+          {homeHero && (
+            <button className="film-surface" type="button" hidden aria-label="Play background video" />
+          )}
         </span>,
       )
-      if (homeHero) children.push(
-        <HeroOpening key="opening" />,
-        <button key="film-control" className="film-control" type="button" hidden aria-label="Play background video">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path className="play-mark" d="M7 4v16l13-8Z" />
-            <path className="pause-mark" d="M5 4h5v16H5zm9 0h5v16h-5z" />
-          </svg>
-        </button>
-      )
+      if (homeHero) children.push(<HeroOpening key="opening" />)
     }
     if (isText) {
       let body: ReactNode = n.runs!.map((r, i) => (

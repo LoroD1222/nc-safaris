@@ -21,9 +21,16 @@ try {
     await page.locator('[data-action=plan]:visible').first().click()
     await sample('Dialog','#planner[open]',230,'animationDuration')
     await page.keyboard.press('Escape')
-    await page.evaluate(()=>document.querySelector('[data-section="Why NC Safaris"]').scrollIntoView({behavior:'instant'}))
-    if(reducedMotion==='no-preference') await page.locator('[data-section="Why NC Safaris"].reveal').waitFor({timeout:5000})
-    await sample('Section','[data-section="Why NC Safaris"]',480,'animationDuration')
+    const reveal = async (name, selector) => {
+      await page.locator(selector).first().evaluate(el => el.scrollIntoView({behavior:'instant', block:'center'}))
+      if (reducedMotion === 'no-preference') await page.locator(selector + '.reveal').first().waitFor({timeout:5000})
+      await sample(name,selector,600,'animationDuration')
+    }
+    await reveal('Section heading','[data-section="Why NC Safaris"] > [data-name="Heading"]')
+    await reveal('Trip card','[data-name="Track"] > .card')
+    await page.goto(host.base + '/itineraries/')
+    await ready(page)
+    await reveal('Itinerary card','.journey-grid > .journey-card:nth-child(5)')
     await page.close()
   }
 } finally {

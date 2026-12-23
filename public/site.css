@@ -1409,7 +1409,16 @@ form [role='status'] {
     animation: fade 0.3s ease-out;
   }
   .reveal {
-    animation: enter 0.48s cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: scroll-rise .6s cubic-bezier(.2,.72,.22,1) var(--stagger, 0ms) backwards;
+  }
+  .reveal:is(.picture, .card, .journey-card, [data-action='photo']) {
+    animation-name: scroll-photo;
+  }
+  @keyframes scroll-rise {
+    from { opacity: .08; translate: 0 18px }
+  }
+  @keyframes scroll-photo {
+    from { opacity: .12; translate: 0 22px; scale: .98 }
   }
   @keyframes enter {
     from {
@@ -1722,29 +1731,30 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   transition: opacity .35s;
 }
 .hero-film.started { opacity: 1 }
-.film-control {
+.film-surface {
   position: absolute;
-  bottom: 28px;
-  right: 370px;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid #fff9;
-  background: #171717b8;
-  color: white;
-  z-index: 2;
+  inset: 0;
+  pointer-events: auto;
+  border-radius: inherit;
 }
-.film-control:hover { background:#171717 }
-.film-control:focus-visible { outline: 3px solid white }
-.film-control.playing .play-mark,
-.film-control:not(.playing) .pause-mark { display: none }
+.film-surface:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.film-surface:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 8px 16px;
+  background: #171717;
+  color: white;
+  border-radius: 24px;
+}
 [data-page='/'] [data-name='Hero'] > .art > span {
   background-image: linear-gradient(90deg, #0e0b0680, transparent 65%),linear-gradient(0deg,#100c08b3,transparent 65%),linear-gradient(#fff7,transparent 21%) !important;
-}
-@media (max-width:1100px) {
-  .film-control { bottom:17px; left:20px; right:auto; width:44px; height:44px }
 }
 @media (max-width:699px) {
   main[data-page='/'] > .section[data-name='Hero'] { padding-top:clamp(246px,66vw,360px) }
@@ -1754,9 +1764,6 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   [data-page='/'] [data-name='Hero'] > .art > span {
     background-image:linear-gradient(90deg,#0c080326,transparent),linear-gradient(0deg,#100c084d,transparent 72%) !important;
   }
-}
-@media(max-width:350px) {
-  .film-control {left:12px;bottom:13px;width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce) {
   .hero-film { transition:none }
