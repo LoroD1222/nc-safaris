@@ -13,7 +13,7 @@
     --screen: max(1512px, 100vw);
     --height: calc(100svh / min(1, 100vw / 1512px));
     --top: -21px;
-    --ease: cubic-bezier(.22,.75,.2,1);
+    --ease: cubic-bezier(.45, 0, .2, 1);
     display: block;
     position: absolute;
     z-index: 12;
@@ -21,7 +21,8 @@
     translate: -50% 0;
     overflow: hidden;
     background: #23140e;
-    animation: safari-settle 1.75s var(--ease) both;
+    container-type: size;
+    animation: safari-settle 2.3s var(--ease) both;
   }
   @media (max-width: 1100px) {
     .safari-opening {
@@ -38,9 +39,26 @@
     object-fit: cover;
   }
   .opening-scene {
-    /* Move from the panoramic still to the original right-aligned jeep crop. */
-    transform-origin: 2% 98%;
-    animation: safari-zoom 1.65s var(--ease) both;
+    animation: safari-zoom 1.84s var(--ease) both;
+  }
+  @media (min-width: 700px) {
+    /* Anchor the zoom to the full 16:9 still, including the portion cropped on tablets. */
+    .opening-scene {
+      inset: 50% auto auto 50%;
+      translate: -50% -50%;
+      width: max(100%, 100cqh * 16 / 9);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      transform-origin: 1.84% 98.04%;
+    }
+  }
+  /* A fading scrim avoids filtering the entire image on each frame of the zoom. */
+  .safari-opening picture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: black;
+    animation: safari-light 1.84s var(--ease) both;
   }
   .opening-brand {
     position: absolute;
@@ -49,7 +67,7 @@
     width: clamp(148px, 16vw, 268px);
     translate: -50% -50%;
     filter: brightness(0) invert(1) drop-shadow(0 2px 12px #23130888);
-    animation: safari-brand 1.2s ease both;
+    animation: safari-brand 1.55s ease-in-out both;
   }
   .aperture {
     --start: 2%;
@@ -58,7 +76,7 @@
     --spread: 0%;
     --part: 30%;
     fill: black;
-    animation: safari-windows 1s var(--ease) both;
+    animation: safari-windows 1.35s var(--ease) both;
   }
   .aperture:nth-child(3) {
     --start: 33%; --window: 34%; --spread: 29.5%; --part: 41%;
@@ -75,27 +93,46 @@
   }
 
   @keyframes safari-windows {
-    0%, 23% { x: calc(var(--start) + var(--window) / 2); y: 50%; width: 0%; height: 0%; rx: 80px; ry: 80px }
-    57%, 65% { x: var(--start); y: 12%; width: var(--window); height: 76%; rx: var(--round); ry: var(--round) }
+    0%, 14% { x: calc(var(--start) + var(--window) / 2); y: 50%; width: 0%; height: 0%; rx: 80px; ry: 80px; animation-timing-function: cubic-bezier(.36,0,.22,.92) }
+    62% { x: var(--start); y: 12%; width: var(--window); height: 76%; rx: var(--round); ry: var(--round); animation-timing-function: cubic-bezier(.4,.12,.24,1) }
     100% { x: var(--spread); y: 0%; width: var(--part); height: 100%; rx: 0; ry: 0 }
   }
   @keyframes safari-brand {
-    0% { opacity: 0; scale: .87 }
-    17%, 82% { opacity: 1; scale: 1 }
-    100% { opacity: 0; scale: 1.04 }
+    0% { opacity: 0; scale: .93 }
+    22%, 65% { opacity: 1; scale: 1 }
+    100% { opacity: 0; scale: 1.06 }
+  }
+  @keyframes safari-light {
+    0%, 52% { opacity: .38 }
+    100% { opacity: 0 }
   }
   @keyframes safari-zoom {
-    0%, 64% { filter: brightness(.62); transform: scale(1) }
-    100% { filter: none; transform: scale(1.395) }
+    0%, 57.5% { transform: scale(1) }
+    100% { transform: scale(1.39535) }
   }
   @keyframes safari-portrait {
-    0%, 64% { filter: brightness(.62); height: 100% }
-    100% { filter: none; height: min(100%, 143vw) }
+    0%, 57.5% { height: 100% }
+    100% { height: min(100%, 143vw) }
   }
   @keyframes safari-settle {
-    0%, 60% { width: var(--screen); height: var(--height); top: var(--top); border-radius: 0 }
-    88%, 100% { width: 100%; height: 100%; top: 0; border-radius: 26px }
-    0%, 77% { opacity: 1 }
+    0%, 46% { width: var(--screen); height: var(--height); top: var(--top); border-radius: 0 }
+    /* The still and film must share the same crop before crossfading. */
+    80%, 100% { width: 100%; height: 100%; top: 0; border-radius: 26px }
+    0%, 80% { opacity: 1; pointer-events: auto }
+    90%, 100% { pointer-events: none }
     100% { opacity: 0; visibility: hidden }
+  }
+
+  /* Reveal the existing navigation and copy while the film takes over. */
+  .safari-opening:not(.skipped) ~ .nav,
+  .safari-opening:not(.skipped) ~ [data-name='Content'] > * {
+    animation: safari-enter .54s cubic-bezier(.2,.7,.22,1) 1.94s backwards;
+  }
+  .safari-opening ~ .nav { --offset: -10px }
+  .safari-opening ~ [data-name='Content'] > [data-name='Subhead'] { animation-delay: 2.03s }
+  .safari-opening ~ [data-name='Content'] > [data-name='Actions'] { animation-delay: 2.12s }
+  @keyframes safari-enter {
+    from { opacity: 0; translate: 0 var(--offset, 16px) }
+    to { opacity: 1; translate: 0 0 }
   }
 }

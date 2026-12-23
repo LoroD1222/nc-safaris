@@ -27,12 +27,16 @@ document.addEventListener('keydown', (e) => {
 
 const opening = $('.safari-opening')
 if (opening) {
-  const skip = () => {
+  const finish = () => {
     if (opening.hidden) return
     opening.hidden = true
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
     opening.dispatchEvent(new Event('openingend'))
+  }
+  const skip = () => {
+    opening.classList.add('skipped')
+    finish()
   }
   const entrance = opening.getAnimations()[0]
   if (!entrance || location.hash || window.scrollY || navigator.connection?.saveData) skip()
@@ -40,7 +44,7 @@ if (opening) {
     window.addEventListener('scroll', skip, { passive: true })
     document.addEventListener('focusin', skip)
     opening.addEventListener('pointerdown', skip, { once: true })
-    entrance.finished.then(skip, skip)
+    entrance.finished.then(finish, skip)
   }
 }
 
@@ -65,7 +69,10 @@ if (film && film.canPlayType('video/mp4')) {
     }
     const src = portrait.matches ? '/media/serengeti-mobile-v1.mp4' : '/media/serengeti-wide-v1.mp4'
     if (film.getAttribute('src') !== src) {
-      film.classList.remove('started')
+      // Keep the portrait crop in place even if the video is still buffering.
+      if (portrait.matches) film.poster = '/media/serengeti-mobile-poster.webp'
+      else film.removeAttribute('poster')
+      film.classList.toggle('started', portrait.matches)
       // Keep the first frame aligned with the opening still until the handoff.
       film.preload = 'auto'
       film.src = src
