@@ -83,6 +83,18 @@ main {
 .menu {
   display: none;
 }
+.mobile-plan { display: none }
+@media (max-width: 699px) {
+  .nav .mobile-plan {
+    display: block;
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 26px;
+    text-align: center;
+    font-weight: 700;
+    background: #f6c79c;
+  }
+}
 .questions {
   height: auto !important;
 }

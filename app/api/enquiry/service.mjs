@@ -50,7 +50,9 @@ export async function submit(req,env,send) {
   if(!body || Array.isArray(body) || typeof body!=='object' || body.website ||
     Object.keys(body).some(k=>!Object.hasOwn(max,k)&&k!=='website'))return reply(400,'invalid')
   const values={}
-  for(const [k,limit] of Object.entries(max)){
+  for(const [k,defaultLimit] of Object.entries(max)){
+    // The trip planner includes a structured summary alongside up to 2,000 characters of notes.
+    const limit=k==='plans' && body.trip==='Tanzania trip planner' ? 3000 : defaultLimit
     const v=body[k]
     if(typeof v!=='string'||!v.trim()||v.length>limit||controls.test(k==='plans'?v.replace(/[\n\r\t]/g,''):v))
       return reply(400,'invalid')

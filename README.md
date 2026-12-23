@@ -1,6 +1,6 @@
 # NC Safaris
 
-The Tanzania safari site uses Next.js App Router and TypeScript. Fourteen pages are pre-rendered at build time. The enquiry endpoint runs on the server. Use a Node host with Next.js support. The earlier static export is an archive and cannot deliver mail.
+The Tanzania safari site uses Next.js App Router and TypeScript. The 57 pages are pre-rendered at build time. The enquiry endpoint runs on the server. Use a Node host with Next.js support. The earlier static export is an archive and cannot deliver mail.
 
 ## Run locally
 
@@ -13,6 +13,8 @@ The route index is in `data/pages.json`. The per-page records preserve the Figma
 The optional import scripts require local design exports and are independent of the build. `scripts/catalog.mjs` overwrites generated data. Preserve manual changes before refreshing. Do not make raw design downloads, historic captures or environment files public.
 
 ## Enquiries
+
+“Plan my safari” links to `/plan-your-trip/`. The eight-step planner in `app/plan-your-trip/` saves preferences and notes in session storage and keeps contact details in memory. It offers a downloadable PDF and a manual email or WhatsApp draft. Contact and itinerary quote buttons retain the short enquiry form. Both forms use the NC Safaris endpoint below.
 
 `GET /api/enquiry/` reports availability only. When automatic delivery is unavailable visitors can prepare a draft, open their mail application and send it themselves. In automatic mode a separate draft option remains available. An accepted submission means the email provider queued it. Delivery to the destination inbox needs separate verification.
 
@@ -38,6 +40,7 @@ Install browser dependencies separately with `npm run audit:install`. Run tests 
 | Command | What it verifies |
 | --- | --- |
 | npm run test:enquiry | Validation, safety, failures and provider payloads with mock transports |
+| node nc-audit/planner.mjs | Planner navigation, step validation, draft recovery, simulated delivery and PDF downloads |
 | npm run visual:audit | Full page and section captures at 390, 768 and 1512 px |
 | npm run visual:compare | Desktop page and section differences against the supplied PNGs |
 | npm run responsive:audit | Layout, content order, images, internal links and overflow |

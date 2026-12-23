@@ -18,12 +18,15 @@ try {
     await sample('Menu','.nav > [data-name="Links (glass)"]',280)
     await page.keyboard.press('Escape')
     await page.locator('.nav > [data-name="Links (glass)"]').waitFor({state:'hidden',timeout:4000})
-    await page.locator('[data-action=plan]:visible').first().click()
+    await page.locator('.menu').click()
+    await page.locator('.nav [data-name="Contact"]').click()
     await sample('Dialog','#planner[open]',230,'animationDuration')
     await page.keyboard.press('Escape')
     const reveal = async (name, selector) => {
       await page.locator(selector).first().evaluate(el => el.scrollIntoView({behavior:'instant', block:'center'}))
-      if (reducedMotion === 'no-preference') await page.locator(selector + '.reveal').first().waitFor({timeout:5000})
+      if (reducedMotion === 'no-preference') {
+        await page.waitForFunction(s => document.querySelector(s)?.classList.contains('reveal'), selector, {timeout:5000})
+      }
       await sample(name,selector,600,'animationDuration')
     }
     await reveal('Section heading','[data-section="Why NC Safaris"] > [data-name="Heading"]')

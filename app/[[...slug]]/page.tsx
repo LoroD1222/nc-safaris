@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import { notFound } from 'next/navigation'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
-import { library, LibraryPage, tripFor, ExploreLinks } from '../library'
+import { library, LibraryPage, tripFor, ExploreLinks, planner } from '../library'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 
@@ -228,7 +228,8 @@ export default async function Page(props: Props) {
     }
     if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
-    if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
+    if (name.startsWith('Button /') && label(n) === 'Plan my safari') href = planner.path + '/'
+    else if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
     const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name) : undefined
     if (trip) href = trip.path + '/'
     else if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {
@@ -430,6 +431,8 @@ export default async function Page(props: Props) {
         </select>,
       )
     }
+    if (name === 'Links (glass)')
+      children.push(<a key="mobile-plan" className="mobile-plan" href={planner.path + '/'}>Plan my safari</a>)
     if (name === 'Nav')
       children.push(
         <button key="menu" className="menu" aria-label="Navigation menu" aria-expanded="false">

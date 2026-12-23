@@ -1,10 +1,20 @@
 import type { ReactNode } from 'react'
+import dynamic from 'next/dynamic'
+import plannerStyles from './plan-your-trip/planner.module.css'
 import trips from '../data/trips.json'
 import guides from '../data/guides.json'
 import media from '../data/recovered-media.json'
 import descriptions from '../data/descriptions.json'
 import pages from '../data/pages.json'
 import './library.css'
+
+const TripPlanner = dynamic(() => import('./plan-your-trip/trip-planner').then(module => module.TripPlanner))
+export const planner = {
+  path: '/plan-your-trip',
+  title: 'Plan your Tanzania safari',
+  description: 'Choose your safari, Kilimanjaro trek or Zanzibar stay and share your dates, group and budget with our team in Arusha.',
+  image: 'a1971bcc9c44ffcc.webp',
+}
 
 const groups = [
   {
@@ -69,6 +79,7 @@ function price(t: Trip) {
   return min ? 'From ' + dollars(min) + ' per person' : 'Ask for a price'
 }
 export const library: Entry[] = [
+  planner,
   directory,
   experiences,
   field,
@@ -232,6 +243,13 @@ function TripPage({ trip: t }: { trip: Trip }) {
   )
 }
 export function LibraryPage({ entry, nav }: { entry: Entry; nav: ReactNode }) {
+  if (entry === planner) return (
+    <>
+      <header className={plannerStyles.header}>{nav}</header>
+      <TripPlanner />
+      <noscript><p>Enable JavaScript to plan your trip or <a href="mailto:info@ncsafaris.com">email NC Safaris</a>.</p></noscript>
+    </>
+  )
   const trip = trips.find((t) => t.path === entry.path)
   const guide = guides.find((g) => g.path === entry.path)
   const isExperience = entry.path.startsWith(experiences.path + '/')
@@ -287,9 +305,9 @@ export function LibraryPage({ entry, nav }: { entry: Entry; nav: ReactNode }) {
                 <a href="tel:+255756314119">Call +255 756 314 119</a>
               </address>
             )}
-            <button className="journey-cta" data-action="plan">
+            <a className="journey-cta" href={planner.path + '/'}>
               Plan my trip <b aria-hidden>↗</b>
-            </button>
+            </a>
             {related && <a href={related.path + '/'}>{related.title} ↗</a>}
           </section>
         )}

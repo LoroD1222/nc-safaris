@@ -19,6 +19,11 @@ test('same origin, JSON, length, required fields, spam and header injection',asy
     assert.equal((await call(valid,()=>calls++,env,header)).status,status)
   assert.equal(calls,0)
 })
+test('the full planner accepts notes plus a bounded trip summary',async()=>{
+  const planner = {...valid,trip:'Tanzania trip planner',plans:'Dates: Flexible\nNotes: '+'a'.repeat(2000)}
+  assert.equal((await call(planner,assert.fail,{})).status,503)
+  assert.equal((await call({...planner,plans:'a'.repeat(3001)},assert.fail,{})).status,400)
+})
 test('rate limit and provider failure fail safely',async()=>{
   assert.equal((await call(valid,async()=>Response.json({result:0}))).status,429)
   assert.equal((await call(valid,async()=>{throw Error('upstream')})).status,503)

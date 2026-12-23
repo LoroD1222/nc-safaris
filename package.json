@@ -23,16 +23,18 @@
     "sitewide:audit": "node nc-audit/sitewide.mjs && node nc-audit/catalog.mjs && node nc-audit/hero.mjs && node nc-audit/itinerary.mjs && npm run migration:audit"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource/caprasimo": "^5",
+    "jspdf": "^4.2.1",
+    "libphonenumber-js": "^1.13.17",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@fontsource/caprasimo": "^5",
-    "@fontsource-variable/dm-sans": "^5"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "6.0.3",
     "@types/node": "^24",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "typescript": "6.0.3"
   }
 }
