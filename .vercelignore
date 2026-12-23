@@ -1,0 +1,7 @@
+.work/
+nc-audit/
+out/
+.env*
+*.zip
+tests/
+*.tsbuildinfo

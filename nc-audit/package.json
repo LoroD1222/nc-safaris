@@ -1,0 +1,19 @@
+{
+  "name": "nc-safaris-audit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "visual:audit": "node audit.mjs visual:audit",
+    "visual:compare": "node audit.mjs visual:compare",
+    "functional:audit": "node audit.mjs functional:audit",
+    "responsive:audit": "node audit.mjs responsive:audit",
+    "animation:audit": "node audit.mjs animation:audit && node motion.mjs",
+    "seo:audit": "node audit.mjs seo:audit",
+    "quality:check": "node audit.mjs quality:check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.65.1",
+    "sharp": "0.35.6"
+  }
+}

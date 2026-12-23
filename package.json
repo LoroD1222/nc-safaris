@@ -1,0 +1,36 @@
+{
+  "name": "nc-safaris",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start -H 127.0.0.1",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "visual:audit": "npm --prefix nc-audit run visual:audit",
+    "visual:compare": "npm --prefix nc-audit run visual:compare",
+    "functional:audit": "npm --prefix nc-audit run functional:audit",
+    "controls:audit": "node nc-audit/controls.mjs",
+    "audit:report": "node nc-audit/report.mjs",
+    "responsive:audit": "npm --prefix nc-audit run responsive:audit",
+    "animation:audit": "npm --prefix nc-audit run animation:audit",
+    "seo:audit": "npm --prefix nc-audit run seo:audit",
+    "quality:check": "npm run test:enquiry && npm run build && npm run typecheck && npm --prefix nc-audit run quality:check && node nc-audit/motion.mjs && npm run controls:audit && npm run audit:report",
+    "audit:install": "npm ci --prefix nc-audit && npm --prefix nc-audit exec -- playwright install chromium",
+    "test:enquiry": "node --test tests/*.test.mjs",
+    "screens:audit": "node nc-audit/screens.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource/caprasimo": "^5",
+    "@fontsource-variable/dm-sans": "^5"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

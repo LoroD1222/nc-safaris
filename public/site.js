@@ -1,0 +1,364 @@
+const $ = (s, root = document) => root.querySelector(s)
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s))
+const nav = $('.nav'),
+  menu = $('.menu')
+function toggleMenu(open) {
+  nav.classList.toggle('open', open)
+  menu.setAttribute('aria-expanded', String(open))
+  menu.textContent = open ? '×' : '☰'
+}
+menu.onclick = () => toggleMenu(!nav.classList.contains('open'))
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target)) toggleMenu(false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false)
+    menu.focus()
+  }
+})
+
+const planner = $('#planner'),
+  form = $('form', planner),
+  draft = $('#draft'),
+  status = $('[role=status]', planner)
+const submitButton = $('.submit',form)
+const alternative = $('.draft-option',form)
+let automatic=false, sending=false, sent=false
+function plan(trip) {
+  if (sending || sent) { planner.showModal(); return }
+  if (!automatic) fetch('/api/enquiry/', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(config=>{
+    if(!config?.enabled || !draft.hidden)return
+    automatic=true
+    submitButton.textContent='Send enquiry'
+    alternative.hidden=false
+    $('#delivery-note').textContent='Your details will be emailed to NC Safaris so the team can reply.'
+  }).catch(()=>{})
+  form.elements.trip.value = trip || $('h1').innerText.replaceAll('\n', ' ')
+  form.dispatchEvent(new Event('input'))
+  planner.showModal()
+}
+form.oninput = () => {
+  if (sending) return
+  if (sent) { sent=false; alternative.hidden=false; submitButton.disabled=false; submitButton.textContent='Send enquiry' }
+  draft.hidden = true
+  draft.href = 'mailto:info@ncsafaris.com'
+  status.textContent = ''
+}
+function prepareDraft(data) {
+  if (data.website || ['trip','email','guest','plans'].some(k=>!data[k].trim())) {
+    status.textContent = 'Complete all the fields to continue.'
+    return
+  }
+  draft.href =
+    'mailto:info@ncsafaris.com?subject=' +
+    encodeURIComponent('Trip enquiry — ' + data.trip) +
+    '&body=' +
+    encodeURIComponent(data.plans + '\n\n' + data.guest + '\n' + data.email)
+  status.textContent = 'Draft ready. Nothing has been sent yet.'
+  draft.hidden = false
+  draft.focus()
+}
+alternative.onclick=()=>{
+  if (!sending && form.reportValidity()) prepareDraft(Object.fromEntries(new FormData(form)))
+}
+form.onsubmit = async (e) => {
+  e.preventDefault()
+  if (sending || sent) return
+  const data=Object.fromEntries(new FormData(form))
+  if(!automatic) return prepareDraft(data)
+  if(data.website || ['trip','email','guest','plans'].some(k=>!data[k].trim())){
+    status.textContent='Complete all the fields to continue.'
+    return
+  }
+  sending=true
+  draft.hidden=true
+  form.setAttribute('aria-busy','true')
+  for (const field of form.elements) field.disabled=true
+  submitButton.textContent='Sending…'
+  status.textContent=''
+  try {
+    const response=await fetch('/api/enquiry/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)})
+    const result=await response.json()
+    if(response.status===202 && result.code==='accepted'){
+      sent=true
+      status.textContent='Thank you. Your enquiry was accepted for delivery to NC Safaris.'
+    } else if(response.status===429) status.textContent='Too many attempts. Wait ten minutes or use your email app.'
+    else if(response.status===400) status.textContent='Check your name, email and trip details before trying again.'
+    else throw Error()
+  } catch {
+    status.textContent='We could not confirm submission. Retry or use the email draft option.'
+  } finally {
+    sending=false
+    form.removeAttribute('aria-busy')
+    for(const field of form.elements) field.disabled=false
+    submitButton.disabled=sent
+    submitButton.textContent=sent?'Enquiry submitted':'Send enquiry'
+    alternative.hidden=sent
+  }
+}
+planner.addEventListener('close',()=>{
+  if(sent){ form.reset(); sent=false; submitButton.disabled=false; submitButton.textContent='Send enquiry'; alternative.hidden=false }
+})
+const viewer = $('#viewer'),
+  photos = $$('[data-action=photo]')
+let current = 0
+function viewPhoto(index) {
+  current = (index + photos.length) % photos.length
+  const image = $('img', photos[current])
+  $('img', viewer).src = image.src
+  $('img', viewer).alt = image.alt
+  $('p', viewer).textContent = image.alt + ' · ' + (current + 1) + ' / ' + photos.length
+  if (!viewer.open) viewer.showModal()
+}
+$$('[data-step]').forEach((b) => (b.onclick = () => viewPhoto(current + Number(b.dataset.step))))
+document.addEventListener('keydown', (e) => {
+  if (viewer.open && ['ArrowLeft', 'ArrowRight'].includes(e.key))
+    viewPhoto(current + (e.key === 'ArrowRight' ? 1 : -1))
+})
+$$('dialog').forEach((d) => {
+  $('.close', d).onclick = () => d.close()
+  d.onclick = (e) => {
+    if (e.target !== d) return
+    const bounds = d.getBoundingClientRect()
+    if (
+      e.clientX < bounds.left ||
+      e.clientX > bounds.right ||
+      e.clientY < bounds.top ||
+      e.clientY > bounds.bottom
+    )
+      d.close()
+  }
+})
+const tabs = $$('[data-action=tab]'),
+  sort = $('.sort select'),
+  fields = $$('[data-field]')
+const page = $('main').dataset.page
+const catalog = $(
+  '[data-name="Safaris"]>[data-name="Trips"],[data-name="Review cards"],[data-name="Place cards"]',
+)
+const cards = catalog ? $$('.card', catalog) : []
+const prices = cards.map((c) => Number(c.textContent.match(/From \$([0-9,]+)/)?.[1].replace(',', '')))
+const days = cards.map((c) => parseInt(c.textContent))
+const places = [
+  'Ngorongoro Tarangire',
+  'Serengeti',
+  'Serengeti',
+  'Serengeti',
+  'Ngorongoro',
+  'Zanzibar',
+  'Lake Eyasi',
+  'Kilimanjaro',
+  'Kilimanjaro',
+]
+function matches(i, tab) {
+  const type = (t) => [true, i < 7, i === 2, i >= 7, i === 5][t]
+  if (page === '/reviews')
+    return !tab || cards[i].textContent.includes(['', 'Family', 'Couple', 'Friends'][tab])
+  if (page === '/destinations') return [true, i < 5 && i !== 1, i === 5, i === 6][tab]
+  const [kind, place, duration, cost] = fields
+  return (
+    type(tab) &&
+    type(kind.selectedIndex) &&
+    (!place.selectedIndex || places[i].includes(place.value)) &&
+    [true, days[i] <= 4, days[i] >= 5 && days[i] <= 6, days[i] >= 7][duration.selectedIndex] &&
+    [true, prices[i] < 1000, prices[i] >= 1000 && prices[i] <= 2000, prices[i] > 2000][cost.selectedIndex]
+  )
+}
+function filter(tab = 0) {
+  tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === tab)))
+  const indices = cards.map((_, i) => i).filter((i) => matches(i, tab))
+  if (sort?.selectedIndex === 1) {
+    if (page === '/reviews') indices.reverse()
+    else indices.sort((i, j) => prices[i] - prices[j])
+  }
+  if (sort?.selectedIndex === 2) indices.sort((i, j) => days[i] - days[j])
+  const active = !!(tab || fields.some((f) => f.selectedIndex) || sort?.selectedIndex)
+  catalog.closest('.section').classList.toggle('filtered', active)
+  catalog.classList.toggle('listing', active)
+  cards.forEach((card, i) => {
+    card.hidden = !indices.includes(i)
+    card.style.order = String(indices.indexOf(i))
+  })
+  const count = $('[data-name=Count]>.copy,[data-name="7 places"]')
+  if (count)
+    count.textContent =
+      (page === '/safaris' ? 'Showing ' : '') +
+      indices.length +
+      (page === '/safaris' ? ' trip' : ' place') +
+      (indices.length !== 1 ? 's' : '')
+  $('.empty').hidden = !!indices.length
+  fields.forEach((field) => {
+    const display = $('[data-name=Text]>.copy:last-child', field.parentElement)
+    if (display) display.textContent = field.value
+  })
+}
+if (sort) sort.onchange = () => filter(tabs.findIndex((t) => t.ariaPressed === 'true'))
+fields.forEach((field) => (field.onchange = () => filter(fields[0].selectedIndex)))
+const tripRail = $('[data-name="Trips slider (drag)"]')
+if (tripRail) {
+  const progress = $('[data-name="Progress / current"]')
+  tripRail.onscroll = () => {
+    if (progress)
+      progress.style.width =
+        27 + (73 * tripRail.scrollLeft) / Math.max(1, tripRail.scrollWidth - tripRail.clientWidth) + '%'
+  }
+  let start
+  tripRail.onpointerdown = (e) => {
+    if (e.pointerType === 'mouse') start = [e.clientX, tripRail.scrollLeft]
+  }
+  tripRail.onpointermove = (e) => {
+    if (start && Math.abs(e.clientX - start[0]) > 6) {
+      tripRail.setPointerCapture(e.pointerId)
+      tripRail.scrollLeft = start[1] + start[0] - e.clientX
+    }
+  }
+  tripRail.ondragstart = (e) => e.preventDefault()
+  window.addEventListener('pointerup', () => (start = null))
+}
+function destination(step) {
+  const all = $$('.carousel>div'),
+    index = all.findIndex((v) => !v.hidden)
+  const next = all[(index + step + all.length) % all.length]
+  all[index].hidden = true
+  next.hidden = false
+  $('[data-name=' + (step > 0 ? 'Next' : 'Previous') + ']', next)?.focus({ preventScroll: true })
+}
+function advance(el, step) {
+  const box = el.closest('[data-photos]'),
+    set = box.dataset.photos.split(',')
+  const img = $('img', box),
+    at = set.indexOf(img.src.split('/').pop())
+  const next = (at + step + set.length) % set.length
+  img.src = '/media/' + set[next]
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    img.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
+  img.alt = JSON.parse(box.dataset.descriptions || '[]')[next] || ('Itinerary photo ' + (next+1))
+  img.removeAttribute('style')
+  $$('[data-name^=Dot]', box)
+    .filter((t) => t.dataset.name !== 'Dots')
+    .forEach((d, i) => (d.style.opacity = i === next ? '1' : '.45'))
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action]')
+  if (!b) return
+  const { action, value } = b.dataset
+  switch (action) {
+    case 'plan':
+      plan(value)
+      break
+    case 'tab':
+      if (fields.length) fields[0].selectedIndex = tabs.indexOf(b)
+      filter(tabs.indexOf(b))
+      break
+    case 'reset':
+      fields.forEach((f) => (f.selectedIndex = 0))
+      if (sort) sort.selectedIndex = 0
+      filter()
+      break
+    case 'Search':
+      filter(fields[0].selectedIndex)
+      $('.empty').closest('.section').scrollIntoView()
+      break
+    case 'photo':
+      viewPhoto(photos.indexOf(b))
+      break
+    case 'destination':
+      destination(+value)
+      break
+    case 'slide':
+      advance(b, +value)
+      break
+    case 'Previous trips':
+    case 'Next trips': {
+      const max = tripRail.scrollWidth - tripRail.clientWidth,
+        forward = action === 'Next trips'
+      const step = $('.card', tripRail).offsetWidth + 24
+      tripRail.scrollTo({
+        left: forward
+          ? tripRail.scrollLeft >= max - 2
+            ? 0
+            : tripRail.scrollLeft + step
+          : tripRail.scrollLeft < 2
+            ? max
+            : tripRail.scrollLeft - step,
+        behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth',
+      })
+      break
+    }
+  }
+})
+const map = $('[data-name="Your route"] [data-name=Map]')
+if (map) {
+  const controls = $$(
+    ':scope > [data-name="Expand map"],:scope > [data-name="Zoom"],:scope > [data-name="Fit route"]',
+    map,
+  )
+  const canvas = document.createElement('div')
+  canvas.className = 'map-canvas'
+  Array.from(map.children)
+    .filter((el) => !controls.includes(el))
+    .forEach((el) => canvas.append(el))
+  map.prepend(canvas)
+  let scale = 1
+  const expanded = document.createElement('dialog')
+  expanded.className = 'map-dialog'
+  document.body.append(expanded)
+  const holder = map.parentElement
+  const expand = controls.find((c) => c.dataset.name === 'Expand map')
+  expanded.onclose = () => {
+    holder.prepend(map)
+    expand.firstElementChild?.nextElementSibling?.replaceChildren('Expand map')
+    expand.focus()
+  }
+  for (const button of [
+    ...controls.filter((t) => t.dataset.name !== 'Zoom'),
+    ...$$('[data-name^="Zoom "]', map),
+  ]) {
+    button.tabIndex = 0
+    button.role = 'button'
+    button.ariaLabel = button.dataset.name
+    button.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        button.click()
+      }
+    }
+    button.onclick = () => {
+      switch (button.dataset.name) {
+        case 'Expand map':
+          if (expanded.open) expanded.close()
+          else {
+            expanded.append(map)
+            $('.copy', button).textContent = 'Close map'
+            expanded.showModal()
+          }
+          break
+        case 'Zoom in':
+          scale = Math.min(2.5, scale + 0.25)
+          break
+        case 'Zoom out':
+          scale = Math.max(0.85, scale - 0.25)
+          break
+        default:
+          scale = 1
+      }
+      canvas.style.transform = 'scale(' + scale + ')'
+    }
+  }
+}
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        observer.unobserve(entry.target)
+        entry.target.classList.add('reveal')
+      }),
+    { rootMargin: '0px 0px 60px' },
+  )
+  $$('.section:not(.sticky,.nav)')
+    .filter((s) => s.getBoundingClientRect().top > innerHeight)
+    .forEach((s) => observer.observe(s))
+}
+document.documentElement.dataset.ready = 'true'

@@ -1,0 +1,1692 @@
+@font-face {
+  font-family: Caprasimo;
+  src: url(/heading.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url(/body.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: #fff7f0;
+  color: #171717;
+  font:
+    16px 'DM Sans',
+    sans-serif;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+}
+a,
+button {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+button,
+select,
+input,
+textarea {
+  border: 0;
+  font: inherit;
+  background: none;
+  text-align: inherit;
+}
+main {
+  width: 1512px;
+  margin: auto;
+  display: flow-root;
+  overflow: clip;
+  zoom: min(1, calc(100vw / 1512px));
+}
+.layer {
+  display: block;
+  position: absolute;
+}
+.section {
+  position: relative;
+  overflow: visible !important;
+}
+.section.picture {
+  overflow: clip !important;
+}
+.copy {
+  white-space: pre-wrap;
+}
+.art,
+.art > span,
+.art > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.art {
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+[data-name^='Brush edge'] {
+  pointer-events: none;
+}
+[data-name='Links (glass)'] {
+  backdrop-filter: blur(12px);
+}
+.menu {
+  display: none;
+}
+.questions {
+  height: auto !important;
+}
+details {
+  background: white;
+  border-radius: 26px;
+  padding: 20px 20px 20px 32px;
+  margin-bottom: 16px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '';
+  background: #fff7f0 url(/media/4e183551e2017d5b.svg) center/26px no-repeat;
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+details[open] summary:after {
+  background-color: #f6c79c;
+  background-image: url(/media/2c203417cd7c8183.svg);
+}
+details p {
+  font-size: 19px;
+  line-height: 1.52;
+  margin: 12px 0 10px;
+  max-width: 640px;
+}
+.sort {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+select {
+  font-weight: bold;
+  cursor: pointer;
+}
+[data-field] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.catalog-end {
+  position: absolute;
+  bottom: 16px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+}
+[hidden] {
+  display: none !important;
+}
+.art img[style*='scaleX(-1)'] {
+  left: 0 !important;
+}
+.copy.line {
+  white-space: pre;
+}
+.copy {
+  font-kerning: normal;
+}
+[data-name='Book'] > .copy {
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+[data-name='Book'] > .copy > span {
+  white-space: nowrap;
+}
+details p {
+  line-height: 29px;
+}
+.section:has(.questions) {
+  height: auto !important;
+  min-height: var(--h);
+}
+[data-name='FAQ'] > [data-name='Row'] {
+  position: relative;
+  height: auto !important;
+  display: flow-root;
+}
+.questions {
+  position: relative;
+}
+details:last-child {
+  margin-bottom: 0;
+}
+details p {
+  color: #555;
+}
+[data-name='Shade'] {
+  background: radial-gradient(
+    ellipse 84% 55% at 24% 100%,
+    rgba(15, 15, 12, 0.72),
+    rgba(15, 15, 12, 0.5) 45%,
+    transparent
+  ) !important;
+}
+[data-name='Location caption'] {
+  pointer-events: none;
+}
+[data-name='Carousel'] > [data-name*='(active)'] {
+  cursor: pointer;
+}
+[data-name='Carousel'] > [data-name*='(active)'] ~ :not(button) {
+  pointer-events: none;
+}
+[data-name='Carousel'] > :is([data-name*='(previous)'], [data-name*='(next)']) > .picture {
+  filter: blur(2.5px);
+}
+[data-name='Hero'] > .art > img[src*='16d471'] {
+  filter: contrast(1.025) saturate(1.07);
+}
+.sticky {
+  position: sticky;
+  top: 8px !important;
+  z-index: 8;
+}
+html {
+  scroll-padding-top: 106px;
+}
+:focus-visible,
+[data-name^='Filter /']:focus-within {
+  outline: 3px solid #176580;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  main {
+    zoom: 1;
+    width: 100%;
+  }
+
+  main > .section[data-name='Hero'] {
+    width: calc(100% - 20px) !important;
+    margin: 10px !important;
+    height: auto !important;
+    min-height: 610px;
+    display: flex;
+    align-items: end;
+    padding: 170px 20px 78px;
+  }
+  [data-name='Hero'] > .art img {
+    width: 100% !important;
+    height: 100% !important;
+    object-position: 64% center;
+    inset: 0 !important;
+  }
+  [data-name='Hero'] > .art:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#fff6, transparent 29%, #16100999);
+  }
+  .nav {
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    top: 16px !important;
+    left: 18px !important;
+    width: calc(100% - 36px) !important;
+    height: 54px !important;
+    margin: 0 !important;
+  }
+  main > .nav {
+    margin-bottom: 48px !important;
+  }
+  .nav > [data-name='Left'] {
+    position: relative;
+    inset: auto !important;
+    zoom: 0.68;
+    width: 153px !important;
+  }
+  .nav > [data-name='Right'] {
+    display: none;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #fff7f0;
+    border-radius: 50%;
+    font-size: 23px;
+  }
+  .nav > [data-name='Links (glass)'] {
+    left: auto !important;
+    right: 0;
+    top: 64px !important;
+    width: min(310px, 100%) !important;
+    height: auto !important;
+    display: grid;
+    padding: 14px;
+    background: #fff7f0fa !important;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .nav.open > [data-name='Links (glass)'] {
+    visibility: visible;
+    opacity: 1;
+  }
+  .nav .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    padding: 12px;
+  }
+  [data-name='Hero'] > [data-name='Content'] {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 650px;
+    height: auto !important;
+  }
+  [data-name='Content'] > .layer {
+    inset: auto !important;
+    position: relative;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+  }
+  [data-name='Content'] > .copy {
+    font-size: 17px !important;
+    white-space: pre-line;
+  }
+  [data-name='Content'] > h1.copy {
+    font-size: clamp(30px, 9.8vw, 66px) !important;
+    line-height: 1.02 !important;
+  }
+  [data-name='Content'] > [data-name='Breadcrumb'] {
+    font-size: 14px !important;
+    white-space: normal;
+  }
+  [data-name='Content'] > :is([data-name='Actions'], [data-name='Tags']) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    zoom: 0.9;
+  }
+  [data-name='Content'] > :is([data-name='Actions'], [data-name='Tags']) > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  [data-name='Hero'] > [data-name='Cut-out corner'],
+  [data-name='Hero'] > [data-name='Tripadvisor badge'] {
+    inset: auto 0 0 auto !important;
+    zoom: 0.75;
+  }
+}
+.sort {
+  font-size: 17px;
+  color: #555;
+}
+.sort select {
+  font-weight: 600;
+  color: #171717;
+}
+.pill:hover,
+.card:hover {
+  filter: brightness(0.97);
+  translate: 0 -2px;
+}
+.card [data-name='Open'] {
+  outline: 2px solid #fff;
+}
+.pill:active,
+.card:active {
+  translate: none;
+}
+@media (max-width: 1100px) {
+  .copy > span {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  [data-name='Hero'] > [data-name='Content'] {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  [data-name='Content'] > [data-name='Actions'] {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 1100px) {
+  main {
+    --space: clamp(16px, 4vw, 38px);
+    --available: calc(100vw - var(--space) * 2);
+  }
+  main > .section:not([data-name='Hero'], .nav) {
+    zoom: 1;
+    width: 100% !important;
+    margin: 0 !important;
+    min-height: 0;
+    padding: 40px var(--space);
+    border-radius: 0 !important;
+  }
+  main > .section:not([data-name='Hero'], .nav),
+  main
+    .layer:where(
+      .wide,
+      [data-name='Heading'],
+      [data-name='Intro'],
+      [data-name='Ways to reach us'],
+      [data-name='Options'],
+      [data-name='Slider controls'],
+      [data-name='Trip types'],
+      [data-name='Guests'],
+      [data-name='Tabs'],
+      [data-name='Count'],
+      [data-name='Where you’ll sleep'],
+      [data-name='What to bring'],
+      [data-name='Trip facts'],
+      [data-name='Day by day'] [data-name='Day by day'] [data-name='Days'].wide,
+      [data-name='Legal'],
+      [data-name='Plan your visit'],
+      [data-name='Steps'],
+      [data-name='Trail'],
+      [data-name='Months']:not(.copy),
+      [data-name='Routes'],
+      [data-name='Sleep and pack'],
+      [data-name='Map and routes'],
+      [data-name='Included'],
+      [data-name='Costs extra'],
+      [data-name='Text'].prose:not(
+          .picture *,
+          [data-name^='Season /'] *,
+          [data-name^='Reason /'] *,
+          [data-name='Options'] *
+        ),
+      [data-name='CTA'] > [data-name='Text']
+    ):not(
+      :where(
+        .nav,
+        .card,
+        .questions,
+        [data-name^='Brush'],
+        [data-name='Hero'],
+        [data-name='Content'],
+        [data-name^='Destination='],
+        [data-name='Progress'],
+        [data-name^='Card /'],
+        [data-name='Shade'],
+        [data-name='Route and quote (sticky)']
+      )
+    ) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    zoom: 1 !important;
+  }
+  :where(
+      .wide,
+      .section,
+      [data-name='Heading'],
+      [data-name='Intro'],
+      [data-name='Ways to reach us'],
+      [data-name='Options'],
+      [data-name='Slider controls'],
+      [data-name='Trip types'],
+      [data-name='Guests'],
+      [data-name='Tabs'],
+      [data-name='Count'],
+      [data-name='Where you’ll sleep'],
+      [data-name='What to bring'],
+      [data-name='Trip facts'],
+      [data-name='Day by day'] [data-name='Days'].wide,
+      [data-name='Legal'],
+      [data-name='Plan your visit'],
+      [data-name='Steps'],
+      [data-name='Trail'],
+      [data-name='Months']:not(.copy),
+      [data-name='Routes'],
+      [data-name='Sleep and pack'],
+      [data-name='Map and routes'],
+      [data-name='Included'],
+      [data-name='Costs extra'],
+      [data-name='Text'].prose:not(
+          .picture *,
+          [data-name^='Season /'] *,
+          [data-name^='Reason /'] *,
+          [data-name='Options'] *
+        ),
+      [data-name='CTA'] > [data-name='Text']
+    ):not(
+      :where(
+        .nav,
+        .card,
+        .questions,
+        [data-name^='Brush'],
+        [data-name='Hero'],
+        [data-name='Content'],
+        [data-name='Progress'],
+        [data-name^='Card /'],
+        [data-name='Route and quote (sticky)']
+      )
+    )
+    > .layer {
+    position: relative;
+    inset: auto !important;
+    zoom: min(1, calc(var(--available) / var(--w)));
+    flex-shrink: 0;
+  }
+  main
+    .layer:where(
+      .section,
+      .wide,
+      [data-name='Heading'],
+      [data-name='Intro'],
+      [data-name='Text'].prose:not(
+          .picture *,
+          [data-name^='Season /'] *,
+          [data-name^='Reason /'] *,
+          [data-name='Options'] *
+        ),
+      [data-name='CTA'] > [data-name='Text'],
+      [data-name='Ways to reach us'],
+      [data-name='Where you’ll sleep'],
+      [data-name='What to bring'],
+      [data-name='Routes'],
+      [data-name='Count']
+    ):not(:where(.card, .nav, [data-name='Content']))
+    > .copy {
+    white-space: pre-line;
+    text-align: center !important;
+    width: 100% !important;
+    height: auto !important;
+    font-size: 17px !important;
+    zoom: 1 !important;
+    max-width: 620px;
+  }
+  main
+    :is(
+      .section,
+      .wide,
+      [data-name='Text'],
+      [data-name='Heading'],
+      [data-name='Intro'],
+      [data-name='Ways to reach us'],
+      [data-name='Routes']
+    )
+    > h2.copy,
+  main [data-name='Gallery'] h1.copy {
+    font-size: clamp(30px, 8.7vw, 52px) !important;
+    line-height: 1.1 !important;
+  }
+  [data-name^='Brush edge'],
+  [data-name='Divider'],
+  [data-name='Progress'],
+  [data-name='How it works'] > [data-name='Cut-out corner'],
+  [data-name='CTA'] > [data-name='Cut-out center'] {
+    display: none;
+  }
+  [data-name='Hero'] > [data-name='Tripadvisor badge'] {
+    right: 8px !important;
+    bottom: 5px !important;
+    zoom: 0.7;
+  }
+  [data-name='Hero'] > .art:after {
+    background: linear-gradient(#fff6, transparent 18%, #16100970 29%, #161009aa);
+  }
+  [data-name='Hero'] > .art img[src*='16d471'] {
+    object-position: 76% center;
+  }
+  [data-name='Hero'] > .art img[style*='scaleX'] {
+    object-position: 20% center;
+  }
+  .section[data-name='CTA'] {
+    min-height: 510px !important;
+    justify-content: center;
+    align-content: center;
+  }
+  [data-name='CTA'] > .art > img,
+  [data-name='Zanzibar banner'] > .art img {
+    width: 100% !important;
+    height: 100% !important;
+    inset: 0 !important;
+  }
+  [data-name='CTA'] > .art:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #20160655;
+  }
+  [data-name='CTA'] > [data-name='Text'] h2.copy {
+    font-size: 42px !important;
+  }
+  [data-name='CTA'] > .pill {
+    margin: 12px 18%;
+    zoom: 0.85 !important;
+  }
+  main .questions {
+    width: 100% !important;
+    zoom: 1 !important;
+  }
+  summary {
+    font-size: 17px;
+    gap: 14px;
+  }
+  summary:after {
+    flex-basis: 38px;
+    height: 38px;
+    background-size: 22px;
+  }
+  details {
+    padding: 15px 14px 15px 19px;
+    border-radius: 18px;
+  }
+  details p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  [data-name='Footer'] [data-name='Columns'] {
+    align-items: start;
+    justify-content: space-evenly;
+  }
+  [data-name='Footer'] [data-name='Brand'] {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  [data-name='Footer'] [data-name='Brand'] > * {
+    left: 50% !important;
+    translate: -50% 0;
+    text-align: center !important;
+  }
+  main .section[data-name='Footer'] [data-name='Legal'] {
+    gap: 8px;
+  }
+  [data-name='Footer'] [data-name='Contact'] {
+    text-align: center;
+  }
+  [data-name='Footer'] [data-name='Trips'] {
+    display: block !important;
+    width: 93px !important;
+    height: 188px !important;
+  }
+  main [data-name='Animal guide'],
+  main [data-name='Animals'],
+  main [data-name='Links'],
+  main [data-name='Trips slider (drag)'] {
+    display: flex !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    scroll-snap-type: x mandatory;
+    zoom: 1 !important;
+    gap: 14px;
+    height: auto !important;
+  }
+  main [data-name='Animal guide'] > *,
+  main [data-name='Animals'] > *,
+  main [data-name='Links'] > *,
+  main [data-name='Track'] > .card {
+    position: relative;
+    inset: auto !important;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  main [data-name='Track'] {
+    display: flex;
+    gap: 18px;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    position: relative;
+    zoom: min(1, calc(var(--available) / 420px));
+  }
+  main .section[data-name='Page menu (sticky)'] {
+    padding: 10px var(--space);
+    gap: 6px;
+    top: 0 !important;
+  }
+  main .sticky [data-name='Book'] {
+    display: none;
+  }
+  main [data-name='Links'] > .layer {
+    zoom: 0.9;
+  }
+  main .carousel {
+    zoom: 1 !important;
+    max-width: 100%;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .carousel > div > .layer,
+  .carousel [data-name='Carousel'] {
+    position: relative;
+    width: 100% !important;
+    inset: auto !important;
+    height: auto !important;
+  }
+  .carousel [data-name='Carousel'] {
+    height: 295px !important;
+    border-radius: 22px;
+  }
+  .carousel [data-name='Map corner'],
+  .carousel [data-name='Tanzania map'],
+  .carousel [data-name*='(previous)'],
+  .carousel [data-name*='(next)'] {
+    display: none;
+  }
+  .carousel [data-name*='(active)'] {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .carousel [data-name*='(active)'] > * {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .carousel [data-name='Location caption'] {
+    inset: auto auto 18px 16px !important;
+    zoom: 0.68;
+  }
+  .carousel [data-action='destination'] {
+    top: 36% !important;
+    zoom: 0.75;
+    left: 12px !important;
+  }
+  .carousel [data-name='Next'] {
+    left: auto !important;
+    right: 12px;
+  }
+  .carousel [data-name='Active destination'] {
+    position: relative;
+    inset: auto !important;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    width: 100% !important;
+    height: auto !important;
+    margin-top: 22px;
+  }
+  .carousel [data-name='Active destination'] > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  .carousel [data-name='Active destination'] > .copy {
+    width: 100% !important;
+    height: auto !important;
+    font-size: 16px !important;
+  }
+  main [data-name='Zanzibar banner'] {
+    zoom: 1 !important;
+    width: 100% !important;
+    height: 365px !important;
+  }
+  [data-name='Zanzibar banner'] > [data-name='Text'] {
+    top: 60px !important;
+    left: 6% !important;
+    zoom: min(1, calc(var(--available) / 740px));
+  }
+  [data-name='Zanzibar banner'] > .pill {
+    inset: auto 14px 16px auto !important;
+  }
+  [data-name='Zanzibar banner'] > [data-name^='Cut-out'] {
+    display: none;
+  }
+  main .mosaic {
+    zoom: 1 !important;
+    width: 100% !important;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto !important;
+    gap: 10px;
+    grid-auto-flow: dense;
+  }
+  .mosaic .picture {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    border-radius: 14px !important;
+  }
+  .mosaic .picture[style*='width:668px'],
+  .mosaic .picture[style*='width: 668px'] {
+    grid-column: span 2;
+    aspect-ratio: 2;
+  }
+  .mosaic .picture img {
+    width: 100% !important;
+    height: 100% !important;
+    inset: 0 !important;
+  }
+  main .section[data-name='Filters'] {
+    padding-block: 22px;
+    gap: 10px;
+  }
+  main .section[data-name='Filters'] > [data-name^='Filter /'] {
+    zoom: 0.9;
+  }
+  main :is([data-name='Guests'], [data-name='Trip types'], [data-name='Tabs']) {
+    gap: 9px !important;
+  }
+  main [data-name='Tabs'] .pill {
+    zoom: 0.87;
+  }
+  main .sort {
+    position: relative !important;
+    width: auto !important;
+    inset: auto !important;
+  }
+  main .catalog-end {
+    position: static;
+    margin: 8px auto;
+  }
+  main .section[data-name='Safaris'] [data-name='Trips'] {
+    height: auto !important;
+  }
+  main .section[data-name='Safaris'] [data-name='Trips'] > .card {
+    zoom: min(1, calc(var(--available) / 420px));
+  }
+  main [data-name='How it works'] > [data-name='Open'] {
+    margin: -62px 0 0 auto;
+    order: -1;
+  }
+  main [data-name='How it works'] > .picture {
+    order: -2;
+  }
+}
+@media (max-width: 1100px) {
+  main
+    .section
+    .wide:not(
+      .card,
+      [data-name='Content'],
+      [data-name^='Brush'],
+      [data-name^='Card /'],
+      [data-name='Shade']
+    ) {
+    zoom: 1 !important;
+  }
+  main .carousel [data-name^='Destination='] {
+    zoom: 1 !important;
+  }
+  main .carousel [data-name='Carousel'] {
+    display: block !important;
+    height: 295px !important;
+    overflow: clip !important;
+  }
+  main .carousel [data-name='Carousel'] > .layer {
+    position: absolute;
+    zoom: 1;
+  }
+  main .carousel [data-name='Carousel'] > [data-action='destination'] {
+    zoom: 0.78;
+  }
+  main .carousel [data-name='Location caption'] {
+    zoom: 0.68 !important;
+  }
+  main .carousel [data-name='Carousel'] > [data-name*='(active)'] {
+    zoom: 1 !important;
+  }
+  main [data-name='Why NC Safaris'] [data-name='Reasons'] {
+    zoom: 1 !important;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    height: auto !important;
+    width: 100% !important;
+  }
+  main [data-name='Why NC Safaris'] [data-name='Reasons'] > * {
+    position: relative;
+    inset: auto !important;
+  }
+  main [data-name='Why NC Safaris'] [data-name='Trail'] {
+    gap: 16px !important;
+  }
+  main [data-name='Why NC Safaris'] [data-name^='Reason /'] {
+    zoom: 1 !important;
+    display: flex;
+    gap: 16px;
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  main [data-name^='Reason /'] > [data-name='Icon and trail'] {
+    position: static;
+    flex: none;
+    zoom: 0.7;
+    height: 88px !important;
+  }
+  main [data-name^='Reason /'] > [data-name='Text'] {
+    position: static;
+    height: auto !important;
+    width: auto !important;
+    flex: 1;
+  }
+  main [data-name^='Reason /'] [data-name='Text'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    text-align: left !important;
+    font-size: 16px !important;
+    white-space: normal;
+  }
+  main [data-name^='Reason /'] [data-name='Text'] > .copy:first-child {
+    font-size: 21px !important;
+    margin-bottom: 8px;
+  }
+  main [data-name='Season'] {
+    font-size: inherit;
+  }
+  main [data-name^='Season /'] [data-name='Months'] {
+    display: block;
+    width: 380px !important;
+    height: 35px !important;
+    text-align: left !important;
+  }
+  main [data-name='Your route'] [data-name='Stops'] [data-name='Line'] {
+    display: none;
+  }
+  main .section [data-name^='Park /'],
+  main .section [data-name^='Route /'] {
+    zoom: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 14px;
+  }
+  main .section :is([data-name^='Park /'], [data-name^='Route /']) > .layer {
+    position: relative;
+    inset: auto !important;
+    zoom: min(1, calc((var(--available) - 36px) / var(--w)));
+  }
+  main .section [data-name^='Route /'] > .copy {
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+    zoom: 1 !important;
+    max-width: 100%;
+  }
+  main .section [data-name^='Route /'] > [data-name='Note'] {
+    width: 100% !important;
+  }
+  main .section [data-name^='Route /'] > [data-name='Open'] {
+    margin-left: auto;
+  }
+  main .section [data-name='Ratings'] [data-name='Tripadvisor'] {
+    padding: 24px 10px;
+  }
+  main [data-name='Ratings'] [data-name='5.0'].copy {
+    font-size: 42px !important;
+  }
+  main .section .wide:not(.card) > h2.copy,
+  main .section :is(h2,h3).copy {
+    font-size: clamp(30px, 8.7vw, 52px) !important;
+  }
+  main [data-name='CTA'] > .layer:not(.art) {
+    position: relative;
+    inset: auto !important;
+  }
+  main [data-name='CTA'] > .pill {
+    margin: 0 calc(50% - 124px);
+  }
+  main [data-name='Page menu (sticky)'] [data-name='Links'] {
+    height: auto !important;
+  }
+}
+@media (max-width: 1100px) {
+  main .section .layer.copy:is(h3, h2, h1) {
+    white-space: pre-line;
+  }
+  main
+    .section
+    .layer:where([data-name='Heading'], [data-name='Intro'], [data-name='Text'].prose:not(.picture *))
+    > .copy {
+    white-space: pre-line;
+  }
+  main .section .layer:is([data-name='Heading'], [data-name='Intro']) {
+    gap: 18px;
+  }
+  main .section .carousel,
+  main .section .carousel > div,
+  main .section .carousel > div > .layer,
+  main .section .carousel [data-name='Carousel'] {
+    position: relative !important;
+    zoom: 1 !important;
+    width: 100% !important;
+  }
+  main .section .carousel > div > .layer {
+    display: block !important;
+    overflow: visible !important;
+  }
+  main .section .carousel [data-name='Carousel'] > .layer {
+    position: absolute !important;
+  }
+  main .section .carousel [data-name='Carousel'] > [data-name='Next'] {
+    left: auto !important;
+    right: 14px !important;
+  }
+  main .section .carousel [data-name='Carousel'] > .picture {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+  main .section [data-name='Steps'] > .layer,
+  main .section [data-name='Options'] > .layer {
+    zoom: 1 !important;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    height: auto !important;
+  }
+  main .section [data-name='Options'] > .layer > .layer,
+  main .section [data-name='Steps'] > .layer > .layer {
+    position: relative;
+    inset: auto !important;
+    flex: none;
+  }
+  main .section [data-name='Options'] > .layer > [data-name='Text'],
+  main .section [data-name='Steps'] > .layer > [data-name='Text'] {
+    flex: 1;
+    height: auto !important;
+  }
+  main .section [data-name='Options'] [data-name='Text'] .copy,
+  main .section [data-name='Steps'] [data-name='Text'] .copy {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+    font-size: 15px !important;
+  }
+  main [data-name='Options'] [data-name='Tag'] {
+    display: none;
+  }
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  main
+    .section
+    :is(
+      [data-name^='Trip /'],
+      [data-name^='Season /'],
+      [data-name^='Guide /'],
+      [data-name='Review cards'] [data-name^='Review /'],
+      [data-name^='Thing ']
+    ) {
+    zoom: min(1, calc((var(--available) - 26px) / (2 * var(--w)))) !important;
+  }
+  main .section .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  main .section[data-name='Hero'] {
+    min-height: 650px;
+    padding: 180px 40px 90px;
+  }
+  main .nav > [data-name='Right'] {
+    display: block;
+    position: relative;
+    inset: auto !important;
+    margin-left: auto;
+    margin-right: 18px;
+  }
+  main .section[data-name='Filters'] {
+    gap: 16px;
+  }
+  main .section [data-name='Track'] > .card {
+    zoom: 1 !important;
+  }
+  main .section .carousel [data-name='Carousel'] {
+    height: 415px !important;
+  }
+  main .section .carousel [data-name='Location caption'] {
+    zoom: 0.94 !important;
+    left: 30px !important;
+  }
+  main .section [data-name='Place cards'] [data-name='Row'] > .card {
+    zoom: min(1, calc((var(--available) - 25px) / 896px)) !important;
+  }
+}
+.art > img:is([src*='811135'], [src*='bcce61'], [src*='a2d51'], [src*='139e43'], [src*='847fac']) {
+  width: 100% !important;
+  height: 100% !important;
+  inset: 0 !important;
+  object-fit: fill;
+}
+.art > img[src*='c10a83'] {
+  object-fit: fill;
+}
+@media (max-width: 1100px) {
+  main .section .carousel [data-name='Location caption'] {
+    bottom: 22px !important;
+    top: auto !important;
+    left: 18px !important;
+  }
+  main .section .carousel [data-name='Active destination'] {
+    zoom: 1 !important;
+  }
+  main .section .carousel [data-name='Active destination'] > .copy {
+    white-space: normal !important;
+  }
+  main .section [data-name='Steps'] > .layer > [data-name='Copy'] {
+    width: auto !important;
+    flex: 1;
+    height: auto !important;
+  }
+  main .section [data-name='Steps'] [data-name='Copy'] > .copy {
+    width: auto !important;
+    position: static;
+    height: auto !important;
+    font-size: 15px !important;
+    white-space: normal;
+  }
+  main .section [data-name='Count'] > .copy {
+    white-space: normal !important;
+  }
+  main .section [data-name='CTA'] img,
+  .section[data-name='CTA'] > .art > img {
+    object-fit: cover;
+  }
+  main .section[data-name='Hero'] [data-name='Tripadvisor badge'] {
+    right: 16px !important;
+    bottom: 9px !important;
+    zoom: 0.66;
+  }
+  main .section [data-name='What to bring'] [data-name='List'] {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto !important;
+    gap: 12px;
+    zoom: 1 !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+  main .section [data-name='What to bring'] [data-name='List'] > div {
+    position: relative;
+    inset: auto !important;
+  }
+}
+dialog {
+  border: 0;
+  background: #fff7f0;
+  color: #171717;
+  border-radius: 26px;
+  max-width: calc(100% - 24px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 32px;
+  width: 470px;
+}
+dialog::backdrop {
+  background: #17120f99;
+  backdrop-filter: blur(6px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog h2 {
+  font: 32px/1.1 Caprasimo;
+  margin: 10px 0 20px;
+}
+dialog .close,
+#viewer button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff7f0;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  text-align: center;
+  font-size: 28px;
+  z-index: 1;
+}
+form {
+  display: grid;
+  gap: 14px;
+}
+form label {
+  font-weight: 600;
+}
+form input,
+form textarea {
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  background: white;
+  border: 1px solid #dabda7;
+}
+form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+form p,
+form [role='status'] {
+  font-size: 14px;
+}
+.submit,
+.empty button,
+#draft {
+  background: #f6c79c;
+  border-radius: 28px;
+  text-align: center;
+  padding: 14px 24px;
+  font-weight: bold;
+}
+#draft {
+  background: #171717;
+  color: white;
+}
+#viewer {
+  background: #171717;
+  color: white;
+  width: fit-content;
+  text-align: center;
+  padding: 0;
+}
+#viewer img {
+  max-width: 90vw;
+  max-height: 78dvh;
+  display: block;
+}
+#viewer p {
+  padding: 16px;
+}
+#viewer button {
+  color: #171717;
+}
+#viewer [data-step] {
+  top: 44%;
+}
+#viewer [data-step='-1'] {
+  left: 10px;
+}
+[data-action='tab'][aria-pressed='true'] {
+  background: #f6c79c !important;
+}
+[data-action='tab'][aria-pressed='false'] {
+  background: white !important;
+}
+[data-name='Trips slider (drag)'] {
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  user-select: none;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  min-height: 90px;
+}
+[data-name^='Filter /'] .copy {
+  white-space: nowrap;
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.map-dialog {
+  padding: 0;
+  width: auto;
+}
+.map-dialog > [data-name='Map'] {
+  position: relative;
+  inset: auto !important;
+  zoom: min(1.8, calc((100vw - 26px) / 348px), calc(86dvh / 400px));
+}
+[role='button'] {
+  cursor: pointer;
+}
+@media (min-width: 1101px) {
+  .filtered,
+  .filtered > [data-name='Reviews'] {
+    height: auto !important;
+  }
+  .filtered > [data-name='Reviews'] {
+    position: relative;
+    top: 0 !important;
+    padding: 40px 0;
+  }
+  .filtered .listing {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    top: 0 !important;
+    gap: 24px;
+    height: auto !important;
+    margin: 0;
+    min-height: 120px;
+    padding-top: 140px;
+  }
+  .filtered .listing > [data-name='Row'] {
+    display: contents;
+  }
+  .filtered .listing .card {
+    position: relative;
+    inset: auto !important;
+  }
+  .filtered [data-name='Tabs'] {
+    z-index: 1;
+  }
+  .filtered [data-name='Count'] {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .filtered [data-name='More reviews'],
+  .filtered .catalog-end {
+    position: relative;
+    top: 0 !important;
+    margin-top: 32px;
+  }
+  .filtered > .layer[data-name^='Brush'] {
+    display: none;
+  }
+  .filtered [data-name='Reviews'] > [data-name='Tabs'] {
+    top: 40px !important;
+  }
+  .empty {
+    position: absolute;
+    top: 125px;
+    width: 100%;
+  }
+}
+@media (max-width: 1100px) {
+  .filtered .listing > [data-name='Row'] {
+    display: contents !important;
+  }
+  dialog {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .pill,
+  .menu,
+  summary:after,
+  .submit,
+  .nav a,
+  [data-action]:not(.card) {
+    transition:
+      translate 0.2s ease-out,
+      background-color 0.2s,
+      filter 0.2s,
+      box-shadow 0.2s;
+  }
+  .pill:hover,
+  .submit:hover {
+    box-shadow: 0 6px 20px #5d320e30 !important;
+  }
+  .nav .copy:hover {
+    color: #914210 !important;
+    translate: 0 -1px;
+  }
+  .card,
+  .map-canvas {
+    transition:
+      translate 0.25s ease,
+      filter 0.25s ease,
+      transform 0.25s ease;
+  }
+  .card > .art > img {
+    transition: scale 0.3s ease-out;
+  }
+  .card:hover > .art > img {
+    scale: 1.025;
+  }
+  .nav > [data-name='Links (glass)'] {
+    transition:
+      opacity 0.28s,
+      translate 0.28s,
+      visibility 0.28s;
+  }
+  @media (max-width: 1100px) {
+    .nav:not(.open) > [data-name='Links (glass)'] {
+      translate: 0 -9px;
+    }
+  }
+  dialog[open],
+  details[open] p,
+  .listing .card {
+    animation: enter 0.23s ease-out;
+  }
+  .carousel > div:not([hidden]),
+  .slides img,
+  .flip {
+    animation: fade 0.3s ease-out;
+  }
+  .reveal {
+    animation: enter 0.48s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.18;
+      translate: 0 9px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0.48;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill:hover,
+  .card:hover {
+    translate: none;
+  }
+}
+
+@media (min-width: 1101px) {
+  .art > img[src*='3896c4'] {
+    width: 100% !important;
+    height: 100% !important;
+    inset: 0 !important;
+    object-fit: fill;
+  }
+}
+@media (max-width: 1100px) {
+  main .section[data-name='Getting there'] :is([data-name^='By '], [data-name='Where to stay']):not(.copy) {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    height: auto !important;
+    max-width: 100%;
+    zoom: 1 !important;
+  }
+  main .section[data-name='Getting there'] :is([data-name^='By '], [data-name='Where to stay']) > .layer {
+    position: relative;
+    inset: auto !important;
+    flex: none;
+  }
+  main
+    .section[data-name='Getting there']
+    :is([data-name^='By '], [data-name='Where to stay'])
+    > [data-name='Text'] {
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+  }
+  main .section[data-name='Getting there'] :is([data-name^='By '], [data-name='Where to stay']) .copy {
+    position: static;
+    white-space: normal !important;
+    font-size: 16px !important;
+    text-align: left !important;
+    height: auto !important;
+  }
+  main .section [data-name='Sleep and pack'] > .layer,
+  main .section [data-name='Included']:not(.copy),
+  main .section [data-name='Costs extra']:not(.copy) {
+    padding: 24px 16px;
+  }
+  main .section [data-name^='Season /'] [data-name='Months'].copy {
+    height: auto !important;
+  }
+  main .section [data-name='Included'] [data-name='Items'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    zoom: 1 !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+  main .section [data-name='Included'] [data-name='Column'] {
+    position: relative;
+    inset: auto !important;
+    zoom: min(1, calc((var(--available) - 32px) / var(--w)));
+  }
+  main .section [data-name='CTA'] {
+    gap: 20px;
+  }
+  main .section [data-name='Year'] .copy {
+    font-size: 15px !important;
+  }
+  main .section [data-name='Zanzibar banner'] > [data-name='Text'] {
+    zoom: 1;
+    top: 36px !important;
+    left: 20px !important;
+    width: calc(100% - 40px) !important;
+  }
+  main .section [data-name='Zanzibar banner'] [data-name='Text'] > .copy {
+    position: relative;
+    inset: auto !important;
+    font-size: 17px !important;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  main .section [data-name='Zanzibar banner'] [data-name='Text'] > h2.copy {
+    font-size: 38px !important;
+    margin-bottom: 14px;
+  }
+}
+@media (max-width: 699px) {
+  main .section [data-name^='Place /'].card {
+    zoom: min(1, calc(var(--available) / 436px)) !important;
+    width: 436px !important;
+    height: 435px !important;
+  }
+  main .section [data-name^='Place /'].card > [data-name='Cut-out corner'] {
+    inset: auto -3px -3px auto !important;
+  }
+  main .section [data-name^='Place /'].card > [data-name='Open'] {
+    inset: auto 0 0 auto !important;
+  }
+  main .section [data-name^='Place /'].card > [data-name='Caption'] {
+    inset: auto auto 32px 22px !important;
+  }
+  main .section [data-name^='Place /'].card > .art img {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  main .section [data-name='Photos'] .pill {
+    zoom: 1.55;
+    inset: auto 0 0 auto !important;
+  }
+  main .section [data-name='Photos'] [data-name^='Cut-out'] {
+    display: none;
+  }
+  main .section [data-name='Photos'] .pill {
+    outline: 4px solid #fff7f0;
+  }
+}
+
+.section [data-name='Year'] .copy {
+  display: grid;
+  place-items: center;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 14px !important;
+}
+[data-name='Request details'] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.copy[data-name='TATO member'] {
+  width: 180px !important;
+}
+@media (max-width: 1100px) {
+  .nav > [data-name='Links (glass)'] {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto !important;
+  }
+  main .section [data-name='Plan your visit'] .picture .pill {
+    zoom: 1.5;
+    inset: auto 0 0 auto !important;
+    outline: 4px solid #fff7f0;
+  }
+  main .section [data-name='Plan your visit'] .picture [data-name^='Cut-out'] {
+    display: none;
+  }
+  main .section [data-name='What to bring'] [data-name='Item'] > .copy {
+    font-size: 16px !important;
+  }
+  main .section .card [data-name='Year'] {
+    overflow: visible !important;
+  }
+}
+@media (max-width: 370px) {
+  main [data-name='Location caption'] > .copy {
+    inset: auto !important;
+    position: static;
+    width: 390px !important;
+    height: auto !important;
+    white-space: normal !important;
+  }
+  main .section .carousel [data-name='Location caption'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    bottom: 22px !important;
+  }
+  main .section [data-name='Year'] .copy {
+    font-size: 18px !important;
+  }
+  main .section [data-name='Year'] > [data-name] {
+    overflow: visible !important;
+  }
+  main
+    .section
+    :is(
+      [data-name^='Trip /'] [data-name='Tags'],
+      [data-name^='Place /'] [data-name='Tag'],
+      [data-name^='Season /'] [data-name='Tag']
+    ) {
+    zoom: 1.12;
+  }
+  main .section [data-name^='Review /'] :is([data-name='Guest'], [data-name='Trip']) {
+    zoom: 1.1;
+    transform-origin: top left;
+  }
+  main .section [data-name^='Review /'] [data-name='Guest'] {
+    top: auto !important;
+    bottom: 16px;
+  }
+  main .section [data-name^='Review /'] [data-name='Trip'] {
+    zoom: 1;
+    scale: 1.22;
+    overflow: visible !important;
+  }
+  main .section [data-name='Stops'] [data-name='Days'] > .copy {
+    font-size: 15px !important;
+  }
+  main .section [data-name='What to bring'] [data-name='Item'] {
+    zoom: 0.88;
+  }
+  main .section [data-name='Photos'] .pill {
+    zoom: 1.78;
+  }
+  main .section [data-name='Intro'] > .picture .pill {
+    zoom: 1.28;
+    inset: auto 0 0 auto !important;
+  }
+  main .section [data-name='Best months'] > .copy {
+    font-size: 18px !important;
+    width: 100% !important;
+  }
+  main .section [data-name='Plan your visit'] .picture .pill {
+    zoom: 1.75;
+  }
+  main .section[data-name='Plan your trip'] [data-name='Photo'] > [data-name^='Send us a message'] {
+    font-size: 21px !important;
+    width: 486px !important;
+    height: 30px !important;
+  }
+  main .section [data-name='Hero'] [data-name='BreadCrumb'] {
+    font-size: 13px !important;
+  }
+  main .section [data-name='Your route'] [data-name='Stops'] [data-name='Days'] > .copy {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: grid;
+    place-items: center;
+  }
+  main .section[data-name='Stay'] .pill {
+    zoom: 1.8;
+  }
+}
+
+/* Keep decorative score graphics out of the live review summaries. */
+[data-name='Tripadvisor badge'] [data-name='Bubbles'],
+[data-name='Tripadvisor rating'] [data-name='Bubbles'],
+[data-name='Tripadvisor'] [data-name='Five out of five'],
+[data-name='Fact / 5.0'] [data-name='Five out of five'] {display:none}
+main .copy[data-name='5.0'] {font-size: 36px !important; width: 109px !important; line-height:1.02 !important}
+main [data-name='Tripadvisor badge'] .copy[data-name='5.0'],
+main [data-name='Fact / 5.0'] .copy[data-name='5.0'] {font-size:32px !important}
+main [data-name='Tripadvisor rating'] .copy[data-name='5.0'],
+main [data-name='Ratings'] .copy[data-name='5.0'] {display:grid; align-items:center}
+main [data-name='Tripadvisor rating'] [data-name='Source'],
+main [data-name='Tripadvisor'] [data-name='28 reviews on Tripadvisor'] {top: 50% !important; transform:translateY(-50%)}
+main .section[data-name='CTA'] > [data-name='Text'] {overflow:visible !important}
+@media (max-width: 400px) {
+  main .section [data-name^='Season /'] [data-name='Tag']:not(.copy) {
+    width: max-content !important;
+    padding: 8px 16px;
+    height: auto !important;
+  }
+  main .section [data-name^='Season /'] [data-name='Tag'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    zoom: 1 !important;
+  }
+}
+@media (min-width:371px) and (max-width:400px) {
+  main .section [data-name='Intro'] > .picture .pill {zoom:1.17;inset:auto 0 0 auto !important}
+}
+form {grid-template-columns:minmax(0,1fr)}
+form input, form textarea {font-size:16px;color:#171717}
+form .trap {position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+form .draft-option {color:#773b17;text-decoration:underline;text-align:center;padding:6px}
+form button:disabled {cursor:default;opacity:.8}
+form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
+#planner h2 {padding-right:30px}
+[role=region]:focus-visible {outline-offset:-4px}

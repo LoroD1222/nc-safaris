@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "24:56",
+    "name": "Landing page - working",
+    "x": -10424,
+    "y": -1794,
+    "width": 1512,
+    "height": 10803,
+    "path": "/",
+    "sections": [
+      {
+        "id": "24:57",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 800
+      },
+      {
+        "id": "24:80",
+        "name": "Facts strip",
+        "x": 22,
+        "y": 845,
+        "width": 1468,
+        "height": 88
+      },
+      {
+        "id": "24:169",
+        "name": "About",
+        "x": 0,
+        "y": 933,
+        "width": 1512,
+        "height": 1122
+      },
+      {
+        "id": "24:113",
+        "name": "Destinations",
+        "x": 0,
+        "y": 2055,
+        "width": 1512,
+        "height": 895
+      },
+      {
+        "id": "24:130",
+        "name": "Why NC Safaris",
+        "x": 22,
+        "y": 2950,
+        "width": 1468,
+        "height": 1177
+      },
+      {
+        "id": "26:125",
+        "name": "Trips and prices",
+        "x": 0,
+        "y": 4127,
+        "width": 1512,
+        "height": 1399
+      },
+      {
+        "id": "11:564",
+        "name": "How it works",
+        "x": 78,
+        "y": 5666,
+        "width": 1314,
+        "height": 660
+      },
+      {
+        "id": "84:218",
+        "name": "Guides",
+        "x": 78,
+        "y": 6456,
+        "width": 1356,
+        "height": 695
+      },
+      {
+        "id": "35:241",
+        "name": "Testimonials",
+        "x": 0,
+        "y": 7291,
+        "width": 1512,
+        "height": 936
+      },
+      {
+        "id": "37:441",
+        "name": "CTA",
+        "x": 22,
+        "y": 8367,
+        "width": 1468,
+        "height": 880
+      },
+      {
+        "id": "88:242",
+        "name": "Trust strip",
+        "x": 22,
+        "y": 9269,
+        "width": 1468,
+        "height": 124
+      },
+      {
+        "id": "35:359",
+        "name": "FAQ",
+        "x": 78,
+        "y": 9513,
+        "width": 1356,
+        "height": 741
+      },
+      {
+        "id": "36:364",
+        "name": "Footer",
+        "x": 0,
+        "y": 10394,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Private Tanzania safaris from Arusha"
+  },
+  {
+    "id": "93:259",
+    "name": "Itineraries page",
+    "x": -8712,
+    "y": -1794,
+    "width": 1512,
+    "height": 5010,
+    "path": "/safaris",
+    "sections": [
+      {
+        "id": "93:260",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 600
+      },
+      {
+        "id": "93:294",
+        "name": "Filters",
+        "x": 78,
+        "y": 657,
+        "width": 1356,
+        "height": 92
+      },
+      {
+        "id": "93:319",
+        "name": "Safaris",
+        "x": 78,
+        "y": 777,
+        "width": 1356,
+        "height": 2014
+      },
+      {
+        "id": "89:235",
+        "name": "Stay",
+        "x": 0,
+        "y": 2931,
+        "width": 1512,
+        "height": 700
+      },
+      {
+        "id": "113:769",
+        "name": "Plan your trip",
+        "x": 78,
+        "y": 3781,
+        "width": 1356,
+        "height": 680
+      },
+      {
+        "id": "93:627",
+        "name": "Footer",
+        "x": 0,
+        "y": 4601,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Tanzania safari trips and prices"
+  },
+  {
+    "id": "95:456",
+    "name": "Gallery page",
+    "x": -9668,
+    "y": -7379,
+    "width": 1512,
+    "height": 5292,
+    "path": "/gallery",
+    "sections": [
+      {
+        "id": "95:457",
+        "name": "Nav",
+        "x": 78,
+        "y": 49,
+        "width": 1356,
+        "height": 76
+      },
+      {
+        "id": "89:256",
+        "name": "Gallery",
+        "x": 78,
+        "y": 180,
+        "width": 800,
+        "height": 73
+      },
+      {
+        "id": "121:1371",
+        "name": "Photos band",
+        "x": 0,
+        "y": 373,
+        "width": 1512,
+        "height": 3580
+      },
+      {
+        "id": "121:1372",
+        "name": "CTA",
+        "x": 22,
+        "y": 4103,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "95:471",
+        "name": "Footer",
+        "x": 0,
+        "y": 4883,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Tanzania safari photo gallery"
+  },
+  {
+    "id": "114:655",
+    "name": "Itinerary page",
+    "x": -7000,
+    "y": -1794,
+    "width": 1512,
+    "height": 8292,
+    "path": "/safaris/northern-serengeti-river-crossing",
+    "sections": [
+      {
+        "id": "114:656",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "114:696",
+        "name": "Page menu (sticky)",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 88
+      },
+      {
+        "id": "114:716",
+        "name": "Overview",
+        "x": 78,
+        "y": 925,
+        "width": 1356,
+        "height": 640
+      },
+      {
+        "id": "114:788",
+        "name": "Highlights",
+        "x": 78,
+        "y": 1637,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "114:828",
+        "name": "Day by day",
+        "x": 0,
+        "y": 1901,
+        "width": 1512,
+        "height": 1737
+      },
+      {
+        "id": "114:925",
+        "name": "Price",
+        "x": 78,
+        "y": 3783,
+        "width": 1356,
+        "height": 446
+      },
+      {
+        "id": "114:991",
+        "name": "Testimonials",
+        "x": 0,
+        "y": 4369,
+        "width": 1512,
+        "height": 936
+      },
+      {
+        "id": "114:1064",
+        "name": "More trips",
+        "x": 78,
+        "y": 5445,
+        "width": 1356,
+        "height": 677
+      },
+      {
+        "id": "114:1129",
+        "name": "FAQ",
+        "x": 78,
+        "y": 6242,
+        "width": 1356,
+        "height": 741
+      },
+      {
+        "id": "114:1145",
+        "name": "CTA",
+        "x": 22,
+        "y": 7103,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "114:1172",
+        "name": "Footer",
+        "x": 0,
+        "y": 7883,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Northern Serengeti River Crossing safari"
+  },
+  {
+    "id": "115:864",
+    "name": "Reviews page",
+    "x": -5288,
+    "y": -1794,
+    "width": 1512,
+    "height": 4565,
+    "path": "/reviews",
+    "sections": [
+      {
+        "id": "115:865",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 560
+      },
+      {
+        "id": "115:898",
+        "name": "Ratings",
+        "x": 78,
+        "y": 621,
+        "width": 1356,
+        "height": 148
+      },
+      {
+        "id": "121:1355",
+        "name": "Reviews band",
+        "x": 0,
+        "y": 909,
+        "width": 1512,
+        "height": 2322
+      },
+      {
+        "id": "115:1232",
+        "name": "CTA",
+        "x": 22,
+        "y": 3376,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "115:1254",
+        "name": "Footer",
+        "x": 0,
+        "y": 4156,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Guest reviews of NC Safaris"
+  },
+  {
+    "id": "121:1426",
+    "name": "Destinations page",
+    "x": -3576,
+    "y": -1794,
+    "width": 1512,
+    "height": 4681,
+    "path": "/destinations",
+    "sections": [
+      {
+        "id": "121:1427",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 600
+      },
+      {
+        "id": "121:1460",
+        "name": "Places",
+        "x": 78,
+        "y": 661,
+        "width": 1356,
+        "height": 1508
+      },
+      {
+        "id": "121:1565",
+        "name": "Compare parks",
+        "x": 0,
+        "y": 2309,
+        "width": 1512,
+        "height": 993
+      },
+      {
+        "id": "121:1615",
+        "name": "Plan your trip",
+        "x": 78,
+        "y": 3452,
+        "width": 1356,
+        "height": 680
+      },
+      {
+        "id": "121:1662",
+        "name": "Footer",
+        "x": 0,
+        "y": 4272,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Tanzania safari destinations"
+  },
+  {
+    "id": "122:1503",
+    "name": "Destination / Serengeti",
+    "x": -10424,
+    "y": 9800,
+    "width": 1512,
+    "height": 6938,
+    "path": "/destinations/serengeti",
+    "sections": [
+      {
+        "id": "122:1504",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "122:1557",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "122:1600",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "122:1674",
+        "name": "When to go",
+        "x": 0,
+        "y": 1666,
+        "width": 1512,
+        "height": 861
+      },
+      {
+        "id": "122:1616",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 2672,
+        "width": 1512,
+        "height": 541
+      },
+      {
+        "id": "122:1690",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3323,
+        "width": 1512,
+        "height": 600
+      },
+      {
+        "id": "122:1755",
+        "name": "Trips",
+        "x": 0,
+        "y": 4068,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "122:1765",
+        "name": "FAQ",
+        "x": 78,
+        "y": 4970,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "122:1781",
+        "name": "CTA",
+        "x": 22,
+        "y": 5744,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "122:1808",
+        "name": "Footer",
+        "x": 0,
+        "y": 6529,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Serengeti National Park"
+  },
+  {
+    "id": "124:1658",
+    "name": "Destination / Ngorongoro Crater",
+    "x": -8712,
+    "y": 9800,
+    "width": 1512,
+    "height": 7070,
+    "path": "/destinations/ngorongoro-crater",
+    "sections": [
+      {
+        "id": "124:1659",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:1695",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:1738",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:1749",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 1631,
+        "width": 1512,
+        "height": 541
+      },
+      {
+        "id": "124:1797",
+        "name": "When to go",
+        "x": 0,
+        "y": 2317,
+        "width": 1512,
+        "height": 737
+      },
+      {
+        "id": "124:1813",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3199,
+        "width": 1512,
+        "height": 856
+      },
+      {
+        "id": "124:1890",
+        "name": "Trips",
+        "x": 0,
+        "y": 4200,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:1898",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5102,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:1913",
+        "name": "CTA",
+        "x": 22,
+        "y": 5876,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:1935",
+        "name": "Footer",
+        "x": 0,
+        "y": 6661,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Ngorongoro Crater"
+  },
+  {
+    "id": "124:2235",
+    "name": "Destination / Tarangire",
+    "x": -7000,
+    "y": 9800,
+    "width": 1512,
+    "height": 7041,
+    "path": "/destinations/tarangire",
+    "sections": [
+      {
+        "id": "124:2236",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:2272",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:2315",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:2326",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 1631,
+        "width": 1512,
+        "height": 541
+      },
+      {
+        "id": "124:2374",
+        "name": "When to go",
+        "x": 0,
+        "y": 2317,
+        "width": 1512,
+        "height": 737
+      },
+      {
+        "id": "124:2390",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3199,
+        "width": 1512,
+        "height": 827
+      },
+      {
+        "id": "124:2467",
+        "name": "Trips",
+        "x": 0,
+        "y": 4171,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:2475",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5073,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:2490",
+        "name": "CTA",
+        "x": 22,
+        "y": 5847,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:2512",
+        "name": "Footer",
+        "x": 0,
+        "y": 6632,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Tarangire National Park"
+  },
+  {
+    "id": "124:2812",
+    "name": "Destination / Lake Manyara",
+    "x": -5288,
+    "y": 9800,
+    "width": 1512,
+    "height": 7070,
+    "path": "/destinations/lake-manyara",
+    "sections": [
+      {
+        "id": "124:2813",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:2849",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:2892",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:2903",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 1631,
+        "width": 1512,
+        "height": 541
+      },
+      {
+        "id": "124:2951",
+        "name": "When to go",
+        "x": 0,
+        "y": 2317,
+        "width": 1512,
+        "height": 737
+      },
+      {
+        "id": "124:2967",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3199,
+        "width": 1512,
+        "height": 856
+      },
+      {
+        "id": "124:3044",
+        "name": "Trips",
+        "x": 0,
+        "y": 4200,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:3052",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5102,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:3067",
+        "name": "CTA",
+        "x": 22,
+        "y": 5876,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:3089",
+        "name": "Footer",
+        "x": 0,
+        "y": 6661,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Lake Manyara National Park"
+  },
+  {
+    "id": "124:3419",
+    "name": "Destination / Arusha National Park",
+    "x": -10424,
+    "y": 18100,
+    "width": 1512,
+    "height": 7041,
+    "path": "/destinations/arusha-national-park",
+    "sections": [
+      {
+        "id": "124:3420",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:3456",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:3499",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:3510",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 1631,
+        "width": 1512,
+        "height": 541
+      },
+      {
+        "id": "124:3558",
+        "name": "When to go",
+        "x": 0,
+        "y": 2317,
+        "width": 1512,
+        "height": 737
+      },
+      {
+        "id": "124:3574",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3199,
+        "width": 1512,
+        "height": 827
+      },
+      {
+        "id": "124:3651",
+        "name": "Trips",
+        "x": 0,
+        "y": 4171,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:3659",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5073,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:3674",
+        "name": "CTA",
+        "x": 22,
+        "y": 5847,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:3696",
+        "name": "Footer",
+        "x": 0,
+        "y": 6632,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Arusha National Park"
+  },
+  {
+    "id": "124:3998",
+    "name": "Destination / Kilimanjaro",
+    "x": -8712,
+    "y": 18100,
+    "width": 1512,
+    "height": 7359,
+    "path": "/destinations/kilimanjaro",
+    "sections": [
+      {
+        "id": "124:3999",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:4035",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:4078",
+        "name": "Overview",
+        "x": 78,
+        "y": 940,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:4089",
+        "name": "Wildlife",
+        "x": 0,
+        "y": 1610,
+        "width": 1512,
+        "height": 845
+      },
+      {
+        "id": "124:4137",
+        "name": "When to go",
+        "x": 0,
+        "y": 2600,
+        "width": 1512,
+        "height": 772
+      },
+      {
+        "id": "124:4153",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3517,
+        "width": 1512,
+        "height": 827
+      },
+      {
+        "id": "124:4230",
+        "name": "Trips",
+        "x": 0,
+        "y": 4489,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:4238",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5391,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:4253",
+        "name": "CTA",
+        "x": 22,
+        "y": 6165,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:4275",
+        "name": "Footer",
+        "x": 0,
+        "y": 6950,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Mount Kilimanjaro climbing routes"
+  },
+  {
+    "id": "124:4630",
+    "name": "Destination / Zanzibar",
+    "x": -7000,
+    "y": 18100,
+    "width": 1512,
+    "height": 7104,
+    "path": "/destinations/zanzibar",
+    "sections": [
+      {
+        "id": "124:4631",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 680
+      },
+      {
+        "id": "124:4667",
+        "name": "Facts",
+        "x": 78,
+        "y": 737,
+        "width": 1356,
+        "height": 124
+      },
+      {
+        "id": "124:4710",
+        "name": "Overview",
+        "x": 78,
+        "y": 961,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "124:4751",
+        "name": "Things to do",
+        "x": 0,
+        "y": 1631,
+        "width": 1512,
+        "height": 581
+      },
+      {
+        "id": "124:4769",
+        "name": "When to go",
+        "x": 0,
+        "y": 2351,
+        "width": 1512,
+        "height": 737
+      },
+      {
+        "id": "124:4785",
+        "name": "Getting there",
+        "x": 0,
+        "y": 3233,
+        "width": 1512,
+        "height": 856
+      },
+      {
+        "id": "124:4862",
+        "name": "Trips",
+        "x": 0,
+        "y": 4234,
+        "width": 1512,
+        "height": 757
+      },
+      {
+        "id": "124:4870",
+        "name": "FAQ",
+        "x": 78,
+        "y": 5136,
+        "width": 1356,
+        "height": 654
+      },
+      {
+        "id": "124:4885",
+        "name": "CTA",
+        "x": 22,
+        "y": 5910,
+        "width": 1468,
+        "height": 640
+      },
+      {
+        "id": "124:4907",
+        "name": "Footer",
+        "x": 0,
+        "y": 6695,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "Zanzibar beach holidays"
+  },
+  {
+    "id": "126:2647",
+    "name": "About us page",
+    "x": -1864,
+    "y": -1794,
+    "width": 1512,
+    "height": 4538,
+    "path": "/about",
+    "sections": [
+      {
+        "id": "126:2648",
+        "name": "Hero",
+        "x": 22,
+        "y": 21,
+        "width": 1468,
+        "height": 600
+      },
+      {
+        "id": "126:2681",
+        "name": "Our story",
+        "x": 78,
+        "y": 741,
+        "width": 1356,
+        "height": 560
+      },
+      {
+        "id": "126:2699",
+        "name": "What we offer",
+        "x": 78,
+        "y": 1381,
+        "width": 1356,
+        "height": 172
+      },
+      {
+        "id": "126:2712",
+        "name": "Why us",
+        "x": 0,
+        "y": 1694,
+        "width": 1512,
+        "height": 486
+      },
+      {
+        "id": "126:2749",
+        "name": "Guides",
+        "x": 78,
+        "y": 2325,
+        "width": 1356,
+        "height": 695
+      },
+      {
+        "id": "126:2757",
+        "name": "Trust strip",
+        "x": 22,
+        "y": 3100,
+        "width": 1468,
+        "height": 124
+      },
+      {
+        "id": "126:2793",
+        "name": "Plan your trip",
+        "x": 78,
+        "y": 3304,
+        "width": 1356,
+        "height": 680
+      },
+      {
+        "id": "126:2840",
+        "name": "Footer",
+        "x": 0,
+        "y": 4129,
+        "width": 1512,
+        "height": 409
+      }
+    ],
+    "title": "About our Tanzania safari guides"
+  }
+]

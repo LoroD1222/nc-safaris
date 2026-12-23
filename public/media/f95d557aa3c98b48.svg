@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Car">
+<path id="Vector" d="M23.75 21.25H26.25C27 21.25 27.5 20.75 27.5 20V16.25C27.5 15.125 26.625 14.125 25.625 13.875C23.375 13.25 20 12.5 20 12.5C20 12.5 18.375 10.75 17.25 9.625C16.625 9.125 15.875 8.75 15 8.75H6.25C5.5 8.75 4.875 9.25 4.5 9.875L2.75 13.5C2.58447 13.9828 2.5 14.4896 2.5 15V20C2.5 20.75 3 21.25 3.75 21.25H6.25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#D8824A"/>
+<path id="Vector_2" d="M11.25 21.25C11.25 22.6307 10.1307 23.75 8.75 23.75C7.36929 23.75 6.25 22.6307 6.25 21.25C6.25 19.8693 7.36929 18.75 8.75 18.75C10.1307 18.75 11.25 19.8693 11.25 21.25Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#D8824A"/>
+<path id="Vector_3" d="M11.25 21.25H18.75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#D8824A"/>
+<path id="Vector_4" d="M23.75 21.25C23.75 22.6307 22.6307 23.75 21.25 23.75C19.8693 23.75 18.75 22.6307 18.75 21.25C18.75 19.8693 19.8693 18.75 21.25 18.75C22.6307 18.75 23.75 19.8693 23.75 21.25Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#D8824A"/>
+</g>
+</svg>

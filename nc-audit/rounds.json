@@ -1,0 +1,17 @@
+[
+ ["Structure","Serengeti and Zanzibar had empty hero areas. Replaced negative image widths with positive dimensions and a horizontal flip. Verified both heroes and retained the measured page heights.","01a/6-1512","01c/6-1512"],
+ ["Typography","Trip descriptions overlapped prices and some single-line prices lost their amounts. Kept short text runs together. The captured cards show all price amounts.","02a/0-1512","02b/0-1512"],
+ ["Spacing","The price and per-person qualifier wrapped in the itinerary menu. Aligned the runs on a shared baseline, corrected answer spacing and let expanded FAQs grow.","02b/3-1512","03b/3-1512"],
+ ["Colour","The destination carousel was too dark in the centre. Moved the radial shade behind its lower caption and restored grey FAQ body text.","04a/0-1512","04b/0-1512"],
+ ["Photography","The adjacent carousel previews were sharper than Figma. Restored the 2.5 px preview blur and adjusted the hero contrast. The active image stays sharp.","04b/0-1512","05b/0-1512"],
+ ["Navigation","The desktop header shrank into unreadable links on phones. Added a keyboard-accessible menu, responsive logo, sticky itinerary links and visible focus. Fixed the large text runs revealed by the first phone retest.","06a/0-390","06b/0-390menu"],
+ ["Buttons and cards","Corrected the catalogue sort label weight and spacing, tidied the card action edge and added press and hover feedback. Nine supplied cards replace the unsupported two-page count.","07a/1-1512","07b/1-1512"],
+ ["Phones","Replaced the scaled desktop view with responsive sections, cards, horizontal rails and a gallery grid. Rechecked all 14 routes and corrected clipped headings and destination captions.","08a/8-390","08b/8-390"],
+ ["Tablets","The catalogue left wide margins around a single column. Added two-column card layouts, tablet navigation and a wider gallery grid.","09a/1-768","09b/1-768"],
+ ["Desktop detail","Difference images showed double cropping in the jeep collage and sunset banner. Removed the second crop from pre-framed assets and checked the subject positions.","10a-detail/0-1512","10b-detail/0-1512"],
+ ["Interactive states","Gallery clicks initially left the grid unchanged. Added a lightbox with keyboard controls. Connected filtering, sorting, carousels, the map, FAQs and draft preparation.","11a/2-390photo","11b/2-390photo"],
+ ["Motion","Added timed hover, press, menu, dialog, photo and section transitions. Compared hover end states, then checked computed button durations in normal and reduced motion modes.","12a/0-1512motion","12b/0-1512motion"],
+ ["Regression","The smaller tree banner still differed on Gallery and Reviews. Corrected its crop and rechecked both frames. The before link shows the whole Gallery and the after link isolates the banner.","13a/2-1512","13b/2-1512"],
+ ["Functional verification","Fixed map initialization during hydration, current-page navigation, hidden draft link handling and clipped directions. Rechecked the menu, map, daily photo controls, form validation and itinerary anchors.","14a/7-390","14b/7-390"],
+ ["Final comparison","Removed editorial placeholders, made credential requests actionable, and darkened low-contrast accent text. Rechecked the trust strip and quote rows and repeated the complete three-width capture.","15a/0-1512","15b/0-1512"]
+]

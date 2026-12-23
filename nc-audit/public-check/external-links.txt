@@ -1,0 +1,4 @@
+200 https://api.whatsapp.com/send/?phone=255755661512&text&type=phone_number&app_absent=0
+200 https://www.instagram.com/ncsafaris/
+200 https://www.facebook.com/ncsafaris/
+403 https://www.tripadvisor.com/Attraction_Review-g297913-d23772703-Reviews-NC_SAFARIS_LIMITED-Arusha_Arusha_Region.html

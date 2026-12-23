@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="347" height="117" viewBox="0 0 347 117" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cut-out corner" clip-path="url(#clip0_0_100)">
+<path id="Vector" d="M347 0H344C344 7.42606 341.05 14.548 335.799 19.799C330.548 25.05 323.426 28 316 28H68C57.3913 28 47.2172 32.2143 39.7157 39.7157C32.2143 47.2172 28 57.3913 28 68V86C28 93.4261 25.05 100.548 19.799 105.799C14.548 111.05 7.42606 114 0 114V117H347V0Z" fill="#FFF7F0"/>
+</g>
+<defs>
+<clipPath id="clip0_0_100">
+<rect width="347" height="117" fill="white"/>
+</clipPath>
+</defs>
+</svg>

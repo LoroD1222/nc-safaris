@@ -1,0 +1,495 @@
+import descriptions from '../../data/descriptions.json'
+import sizes from '../../data/sizes.json'
+import fs from 'node:fs'
+import { notFound } from 'next/navigation'
+import { createElement, CSSProperties, ReactNode } from 'react'
+import pages from '../../data/pages.json'
+import { base } from '../config'
+
+type Layer = {
+  name: string
+  id: string
+  x: number
+  y: number
+  w: number
+  h: number
+  style: CSSProperties
+  children: Layer[]
+  file?: string
+  svg?: boolean
+  link?: string
+  answer?: string
+  variants?: Layer[]
+  photos?: string[]
+  overlay?: string
+  crop?: CSSProperties
+  runs?: { text: string; style: CSSProperties }[]
+}
+type Props = { params: Promise<{ slug?: string[] }> }
+export const dynamicParams = false
+export function generateStaticParams() {
+  return pages.map((p) => ({ slug: p.path.split('/').filter(Boolean) }))
+}
+async function content({ params }: Props) {
+  const path = '/' + ((await params).slug || []).join('/')
+  const page = pages.find((p) => p.path === path)
+  if (!page) notFound()
+  const root: Layer = JSON.parse(fs.readFileSync('data/' + page.id.replace(':', '-') + '.json', 'utf8'))
+  const image = root.children.find((c) => c.name === 'Hero')?.file || '4a80aa5170fad1fc.webp'
+  return { ...page, root, image, url: base + path + (path === '/' ? '' : '/') }
+}
+export async function generateMetadata(props: Props) {
+  const p = await content(props),
+    title = p.title + ' | NC Safaris'
+  return {
+    title,
+    description: p.description,
+    alternates: { canonical: p.url },
+    twitter: { card: 'summary_large_image', title, description: p.description, images: [base + '/media/' + p.image] },
+    openGraph: {
+      title,
+      description: p.description,
+      url: p.url,
+      siteName: 'NC Safaris',
+      type: 'website',
+      images: [base + '/media/' + p.image],
+    },
+  }
+}
+const tripadvisor =
+  'https://www.tripadvisor.com/Attraction_Review-g297913-d23772703-Reviews-NC_SAFARIS_LIMITED-Arusha_Arusha_Region.html'
+const wa = 'https://wa.me/255755661512',
+  email = 'mailto:info@ncsafaris.com'
+const links: Record<string, string> = {
+  Logo: '/',
+  Instagram: 'https://www.instagram.com/ncsafaris/',
+  'Tripadvisor badge': tripadvisor,
+  'Tripadvisor rating': tripadvisor,
+  'Fact / 5.0': tripadvisor,
+  Questions: '/#s35-359',
+  'Email link': email,
+  'WhatsApp link': wa,
+  'Send an email': email,
+  'Chat on WhatsApp': wa,
+  Open: '/gallery',
+  'Offer / Safaris': '/safaris',
+  'Offer / Zanzibar': '/destinations/zanzibar',
+  'Offer / Kilimanjaro': '/destinations/kilimanjaro',
+}
+const label = (n: Layer): string =>
+  n.runs ? n.runs.map((r) => r.text).join('') : n.children.map(label).join(' ').trim()
+const fields: Record<string, string[]> = {
+  'Trip type': ['All trips', 'Safaris', 'Great Migration', 'Kilimanjaro', 'Safari and beach'],
+  Place: ['Everywhere', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar'],
+  Days: ['Any length', '3–4 days', '5–6 days', '7+ days'],
+  Budget: ['Any budget', 'Under $1,000', '$1,000–2,000', 'Over $2,000'],
+}
+function Inquiry() {
+  return (
+    <>
+      <dialog id="planner" aria-labelledby="form-title">
+        <button className="close" aria-label="Close">
+          ×
+        </button>
+        <h2 id="form-title">Plan my safari</h2>
+        <form method="post" action="/api/enquiry/">
+          <label className="trap" aria-hidden="true">
+            Leave blank
+            <input name="website" autoComplete="off" tabIndex={-1} />
+          </label>
+          <label>
+            Trip or destination
+            <input name="trip" pattern=".*\S.*" required maxLength={120} />
+          </label>
+          <label>
+            Your name
+            <input autoComplete="name" name="guest" required maxLength={80} pattern=".*\S.*" />
+          </label>
+          <label>
+            Email
+            <input type="email" autoComplete="email" name="email" required maxLength={180} />
+          </label>
+          <label>
+            Travel plans
+            <textarea
+              name="plans"
+              required
+              maxLength={600}
+              placeholder="Dates, group size and anything you’d like to see"
+            />
+          </label>
+          <p id="delivery-note">Prepare a draft for info@ncsafaris.com. Review it and send it from your email app.</p>
+          <button className="submit">Prepare email</button>
+          <button className="draft-option" type="button" hidden>Prepare an email draft instead</button>
+          <div role="status" aria-live="polite" />
+          <a hidden id="draft" href="mailto:info@ncsafaris.com">
+            Open email app →
+          </a>
+        </form>
+      </dialog>
+      <dialog id="viewer" aria-label="Safari photos">
+        <button className="close" aria-label="Close">
+          ×
+        </button>
+        <img alt="" />
+        <button data-step="-1" aria-label="Previous photo">
+          ‹
+        </button>
+        <button data-step="1" aria-label="Next photo">
+          ›
+        </button>
+        <p aria-live="polite" />
+      </dialog>
+    </>
+  )
+}
+const slug = (id: string) => 's' + id.replace(':', '-')
+export default async function Page(props: Props) {
+  const page = await content(props)
+  const { root } = page
+  const sections = root.children.filter((c) => !c.name.startsWith('Brush')).sort((a, b) => a.y - b.y)
+  const brushes = root.children.filter((c) => c.name.startsWith('Brush'))
+  let h1 = false
+  function render(
+    n: Layer,
+    parent: string,
+    area: string,
+    locked = false,
+    level = 0,
+    extra: CSSProperties = {},
+    variant = false,
+  ): ReactNode {
+    const { name, children: kids } = n
+    const top = level === 0
+    const isText = !!n.runs,
+      size = Number(n.style.fontSize || 0)
+    let tag = top ? 'section' : 'div',
+      href = n.link,
+      action = '',
+      aria = '',
+      value = ''
+    let style = {
+      ...n.style,
+      left: n.x,
+      top: n.y,
+      width: n.w,
+      height: n.h,
+      '--w': n.w + 'px',
+      '--h': n.h + 'px',
+      ...extra,
+    } as CSSProperties
+    const classes = ['layer']
+    const rail = name === 'Animals' || name === 'Animal guide'
+    if (rail) aria = 'Wildlife photos'
+    if (name === 'Portrait') classes.push('guide-photo')
+    if (top) {
+      tag = name === 'Footer' ? 'footer' : 'section'
+      classes.push('section')
+    }
+    if (name === 'Nav') {
+      tag = 'nav'
+      classes.push('nav')
+    }
+    if (isText && parent === 'Portrait' && /^[NJK]$/.test(label(n))) return null
+    if (isText) {
+      tag = 'span'
+      classes.push('copy')
+      if (n.h < size * 1.75) classes.push('line')
+      if (size >= 52 && name !== '5.0' && n.style.fontFamily === 'Caprasimo') {
+        tag = !h1 ? 'h1' : 'h2'
+        h1 = true
+      }
+      if (
+        size >= 28 &&
+        size < 52 &&
+        n.style.fontWeight === 700 &&
+        !locked &&
+        area !== 'Hero' &&
+        area !== 'Ratings'
+      )
+        tag = 'h3'
+      if (tag === 'h2' && area === 'Destinations' && variant) tag = 'h3'
+      if (label(n).includes('info@ncsafaris.com')) href = email
+      if (label(n).startsWith('+255')) href = wa
+      if (name === 'Contact') action = 'plan'
+      if (name === 'Day trips') {
+        action = 'plan'
+        value = name
+      }
+      if (name === 'Privacy policy' || name === 'Terms and conditions') {
+        href = email + '?subject=' + encodeURIComponent('Request for ' + name.toLowerCase())
+        aria = 'Request ' + name.toLowerCase() + ' by email'
+      }
+    }
+    if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
+    if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
+    if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
+    if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {
+      value = name.split(' / ')[1]
+      action = 'plan'
+    }
+    if (name.startsWith('Review /')) href = area === 'Testimonials' ? '/reviews' : tripadvisor
+    if (area === 'Photos band' && n.file && name.startsWith('Photo / ')) {
+      action = 'photo'
+      aria = name.replace('Photo / ', '')
+    }
+    if (name.startsWith('Tab /')) {
+      action = 'tab'
+      value = label(n)
+    }
+    if (name === 'Search' || name === 'Previous trips' || name === 'Next trips') {
+      action = name
+      href = undefined
+    }
+    if (name === 'Previous' || name === 'Next' || (name.startsWith('Card /') && !name.includes('active'))) {
+      action = area === 'Destinations' ? 'destination' : 'slide'
+      value = /previous/i.test(name) ? '-1' : '1'
+      aria = name
+    }
+    if (name.includes('(active)') && name.startsWith('Card /'))
+      href = '/destinations/' + name.split(' ')[2].toLowerCase().replace('ngorongoro', 'ngorongoro-crater')
+    if (name === 'Page numbers')
+      return (
+        <div key={n.id} className="catalog-end">
+          <a href={'#' + slug(sections.find((s) => s.name === 'Filters')!.id)}>Back to filters ↑</a>
+        </div>
+      )
+    if (name === 'Sort')
+      return (
+        <label key={n.id} className="layer sort" style={style}>
+          Sort by{' '}
+          <select aria-label="Sort by">
+            {(area === 'Safaris'
+              ? ['Recommended', 'Price low to high', 'Shortest first']
+              : ['Newest first', 'Oldest first']
+            ).map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+      )
+    if (name === 'Questions' && !isText)
+      return (
+        <div key={n.id} className="layer questions" style={style}>
+          {kids.map((q, i) => (
+            <details key={q.id} name="faq" open={i === 0}>
+              <summary>{label(q.children[0])}</summary>
+              <p>{q.answer}</p>
+            </details>
+          ))}
+        </div>
+      )
+    if (name === 'Destination slider' && n.variants)
+      return (
+        <div key={n.id} className="layer carousel" style={style}>
+          {n.variants.map((v, i) => (
+            <div key={v.id} hidden={i !== 1}>
+              {render(v, name, area, false, level + 1, { left: 0, top: 0 }, true)}
+            </div>
+          ))}
+        </div>
+      )
+    if (variant && name.startsWith('Button /'))
+      href = '/destinations/' + area.toLowerCase().replace('ngorongoro', 'ngorongoro-crater')
+    if (name.startsWith('Destination=')) area = name.split('=')[1]
+    if (
+      (variant && ['Next', 'Previous'].includes(name)) ||
+      (variant && name.startsWith('Card /') && !name.includes('active'))
+    )
+      action = 'destination'
+    if (parent === 'Links (glass)' && !href && !action) href = page.path
+    if (locked) {
+      href = undefined
+      action = ''
+    }
+    if (href || action) {
+      tag = href ? 'a' : 'button'
+      if (!label(n)) aria = aria || (name === 'Logo' ? 'NC Safaris home' : name)
+      if (name.startsWith('Button /') || name.startsWith('Tab /')) classes.push('pill')
+      if (/^(Trip|Place|Review|Route|Park) \/ /.test(name) || action === 'photo') classes.push('card')
+    }
+    if (n.file && !n.svg) classes.push('picture')
+    if (n.photos) classes.push('slides')
+    if (
+      n.w > 700 &&
+      !isText &&
+      !n.file &&
+      !/Nav|slider|Carousel|Track|Day photos|Camp photos|Photo collage|Photos$|Page menu/.test(name)
+    )
+      classes.push('wide')
+    if (name === 'Photos' && area === 'Photos band') classes.push('mosaic')
+    if (n.w >= 350 && !n.file && kids.some((c) => c.runs) && !isText) classes.push('prose')
+    if (name === 'Page menu (sticky)') classes.push('sticky')
+    const children: ReactNode[] = []
+    if (n.file) {
+      const original = (sizes as Record<string, number>)[n.file]
+      const responsive =
+        original && !n.photos
+          ? {
+              srcSet: [480, 800, original]
+                .map((w) => '/media/' + (w === original ? '' : w + '/') + n.file + ' ' + w + 'w')
+                .join(', '),
+              sizes:
+                '(max-width: 600px) ' +
+                (name === 'Hero' || name === 'CTA' ? '790px' : '460px') +
+                ', (max-width: 1100px) 800px, ' +
+                Math.ceil(n.w * Math.max(1, parseFloat(String(n.crop?.width || 100)) / 100)) +
+                'px',
+            }
+          : {}
+      const alt = n.svg
+        ? ''
+        : name === 'Logo'
+          ? 'NC Safaris'
+          : name.startsWith('Photo /')
+            ? name.slice(8)
+            : name === 'Portrait'
+              ? parent.replace('Guide / ', '') + ', NC Safaris guide'
+            : name === 'Hero'
+              ? descriptions[n.file] || page.title
+              : name.startsWith('Animal ')
+                ? label(n).split('Swahili')[0].trim()
+                : descriptions[n.file] || ''
+      children.push(
+        <span className="art" key="art">
+          <img
+            {...responsive}
+            alt={alt}
+            src={'/media/' + n.file}
+            width={Math.round(n.w)}
+            height={Math.round(n.h)}
+            style={n.crop}
+            loading={
+              area === 'Hero' || name === 'Logo' || (n.y < 400 && area === 'Photos band') ? 'eager' : 'lazy'
+            }
+            fetchPriority={name === 'Hero' ? 'high' : 'auto'}
+          />
+          {n.overlay && <span style={{ background: n.overlay }} />}
+        </span>,
+      )
+    }
+    if (isText) {
+      let body: ReactNode = n.runs!.map((r, i) => (
+        <span style={r.style} key={i}>
+          {r.text}
+        </span>
+      ))
+      const replacements: Record<string, string> = {
+        'Showing 9 of 13 trips': 'Showing 9 trips',
+        '5.0': 'Read',
+        '28 reviews on Tripadvisor': 'reviews on Tripadvisor',
+        'from 28 reviews': 'guest reviews',
+        'Read all 28 reviews': 'Read all reviews',
+        'Read all 28 on Tripadvisor': 'Read on Tripadvisor',
+        'Real reviews from people who came on safari with us.': 'Selected guest reviews from Tripadvisor.',
+      }
+      if (Object.hasOwn(replacements,label(n))) body = replacements[label(n)]
+      if (label(n).startsWith('Home  /'))
+        body = label(n)
+          .split('  /  ')
+          .map((v, i, a) =>
+            i === a.length - 1 ? (
+              v
+            ) : (
+              <span key={i}>
+                <a href={i === 0 ? '/' : v === 'Destinations' ? '/destinations' : '/safaris'}>{v}</a> /{' '}
+              </span>
+            ),
+          )
+      children.push(body)
+    } else if (!n.svg)
+      children.push(
+        ...kids.map((c) => render(c, name, area, locked || !!(href || action), level + 1, {}, variant)),
+      )
+    if (name.startsWith('Filter /')) {
+      const field = name.slice(9)
+      children.push(
+        <select key="select" aria-label={field} data-field={field}>
+          {fields[field].map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>,
+      )
+    }
+    if (name === 'Nav')
+      children.push(
+        <button key="menu" className="menu" aria-label="Navigation menu" aria-expanded="false">
+          ☰
+        </button>,
+      )
+    if (name === 'Tabs')
+      children.push(
+        <span key="empty" className="empty" role="status" hidden>
+          No matches. <button data-action="reset">Clear filters</button>
+        </span>,
+      )
+    if (top)
+      for (const b of brushes.filter((b) => b.name.startsWith('Brush edge / ' + name + ' ')))
+        children.push(render(b, name, area, false, 1, { left: b.x - n.x, top: b.y - n.y }))
+    return createElement(
+      tag,
+      {
+        key: n.id,
+        id: top ? slug(n.id) : undefined,
+        className: classes.join(' '),
+        style,
+        'data-name': name,
+        'data-section': top ? name : undefined,
+        'data-action': action || undefined,
+        'data-value': value || undefined,
+        'data-photos': n.photos?.join(','),
+        'data-descriptions': n.photos && JSON.stringify(n.photos.map(file=>descriptions[file] || '')),
+        'aria-label': aria || undefined,
+        role: rail ? 'region' : undefined,
+        tabIndex: rail ? 0 : undefined,
+        rel: href?.startsWith('https://') ? 'noopener noreferrer' : undefined,
+        'aria-pressed': action === 'tab' ? name.includes('active') : undefined,
+        href,
+        'aria-current': href === page.path ? 'page' : undefined,
+      },
+      ...children,
+    )
+  }
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: page.title,
+            url: page.url,
+            description: page.description,
+            publisher: {
+              '@type': 'TravelAgency',
+              name: 'NC Safaris',
+              url: base,
+              email: 'info@ncsafaris.com',
+              telephone: '+255755661512',
+            },
+          }),
+        }}
+      />
+      {page.path !== '/' && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+          '@context':'https://schema.org', '@type':'BreadcrumbList',
+          itemListElement: pages.filter(p=>p.path==='/' || p.path===page.path || page.path.startsWith(p.path+'/'))
+            .sort((a,b)=>a.path.length-b.path.length)
+            .map((p,i)=>({'@type':'ListItem',position:i+1,name:p.path==='/'?'Home':p.title,item:base+p.path+(p.path==='/'?'':'/')}))
+        })}} />
+      )}
+      <main data-page={page.path} id="s93-259-top">
+        {sections.map((n, i) =>
+          render(n, '', n.name, false, 0, {
+            top: 0,
+            left: 0,
+            marginTop: n.y - (i ? sections[i - 1].y + sections[i - 1].h : 0),
+            marginLeft: n.x,
+          }),
+        )}
+      </main>
+      <Inquiry />
+    </>
+  )
+}
