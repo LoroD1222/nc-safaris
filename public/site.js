@@ -357,16 +357,19 @@ if (tripRail) {
   window.addEventListener('pointerup', () => (start = null))
 }
 const destinations = $('.carousel')
-// Request the upcoming homepage sections before a quick scroll exposes them.
+// Observe whole sections so horizontally clipped cards also load before a swipe.
 if (destinations && !navigator.connection?.saveData) {
+  const previewImages = '.art[style*="--placeholder"] > img'
   const upcoming = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
       upcoming.unobserve(entry.target)
-      entry.target.loading = 'eager'
+      for (const img of $$(previewImages, entry.target)) img.loading = 'eager'
     }
   }, {rootMargin: '2800px 0px'})
-  for (const img of $$('main[data-page="/"] .art[style*="--placeholder"] > img')) upcoming.observe(img)
+  for (const section of $$('main[data-page="/"] > [data-section]')) {
+    if (section.querySelector(previewImages)) upcoming.observe(section)
+  }
 }
 if (destinations) {
   const slides = Array.from(destinations.children)
