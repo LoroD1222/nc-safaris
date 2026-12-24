@@ -7,6 +7,7 @@ import trips from '../data/trips.json'
 import guides from '../data/guides.json'
 import media from '../data/recovered-media.json'
 import descriptions from '../data/descriptions.json'
+import sizes from '../data/sizes.json'
 import pages from '../data/pages.json'
 import './library.css'
 import './itinerary-design.css'
@@ -78,6 +79,16 @@ export const tripByPath = (path: string) => trips.find(trip => trip.path === pat
 const groupOf = (t: Trip) => groups.find((g) => g.path === '/' + t.category)!
 const photos = media.filter((m) => m.image)
 const alt = (image: string) => photos.find((m) => m.image === image)?.alt || descriptions[image] || ''
+function tripImageSources(image: string, slot: string) {
+  const original = (sizes as Record<string, number>)[image]
+  if (!original) return {}
+  return {
+    srcSet: [480, 800, original].map(width =>
+      '/media/' + (width === original ? '' : width + '/') + image + ' ' + width + 'w',
+    ).join(', '),
+    sizes: slot,
+  }
+}
 const dollars = (n: number) => '$' + n.toLocaleString('en-US')
 const duration = (t: Trip) => t.duration + (t.duration === '1' ? ' day' : ' days')
 function lowestRate(t: Trip) {
@@ -388,7 +399,8 @@ function TripPage({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[
         </div>
         <div className="adventure-photos">
           {gallery.map(([file, label]) => (
-            <img key={file} src={'/media/' + file} alt={label} loading="lazy" width="680" height="392" />
+            <img key={file} src={'/media/' + file} alt={label} loading="lazy" width="680" height="392"
+              {...tripImageSources(file, '(max-width: 1023px) 90vw, 680px')} />
           ))}
           <a href="/gallery/" className="adventure-secondary">
             See all photos <span><img src="/media/4f2647c180be6a73.svg" alt="" width="16" height="16" /></span>
@@ -437,7 +449,8 @@ export function LibraryPage({ entry, nav, itineraryDesign }: {
   return (
     <article className={trip ? 'journeys adventure-itinerary' : 'journeys'}>
       <header className="journey-hero" data-name={trip ? 'Hero' : undefined}>
-        <img src={'/media/' + entry.image} fetchPriority="high" alt={alt(entry.image)} />
+        <img src={'/media/' + entry.image} fetchPriority="high" alt={alt(entry.image)}
+          {...(trip ? tripImageSources(entry.image, '(max-width: 1023px) calc(100vw - 20px), min(97vw, 1468px)') : {})} />
         {nav}
         <div className="journey-heading">
           <a href="/">Home</a>

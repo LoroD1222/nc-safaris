@@ -596,6 +596,23 @@ function advance(el, step) {
       else d.style.opacity = i === next ? '1' : '.45'
     })
 }
+
+for (const gallery of $$('.adventure-slides.slides')) {
+  let touch
+  gallery.addEventListener('pointerdown', event => {
+    touch = event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button')
+      ? event
+      : null
+  })
+  gallery.addEventListener('pointercancel', () => { touch = null })
+  gallery.addEventListener('pointerup', event => {
+    if (touch?.pointerId !== event.pointerId) return
+    const dx = touch.clientX - event.clientX
+    const dy = touch.clientY - event.clientY
+    touch = null
+    if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.4)) advance(gallery, Math.sign(dx))
+  })
+}
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]')
   if (!b) return
@@ -716,6 +733,10 @@ if (!reduceMotion.matches) {
     [data-name^="Reason /"], [data-name^="Offer /"], [data-name^="Step 0"],
     [data-name="Photo collage"], [data-name="Days"] > [data-name^="Day "],
     .journey-content section > :is(h2, p, .rates, .journey-cta),
+    .adventure-overview > div, .adventure-route > :is(h2, p),
+    .itinerary-sidebar > :is(.adventure-route-map, aside),
+    .adventure-day-list > :is(details, .adventure-outline),
+    .adventure-price-panels > div, .adventure-more-heading,
     .journey-card, .journey-layout li, .field-gallery button
   `
   const observer = new IntersectionObserver(entries => {
