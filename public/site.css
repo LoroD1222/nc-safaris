@@ -531,6 +531,21 @@ html {
   font-weight: 600;
   color: #171717;
 }
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-content: start;
+}
+.review-grid > .card {
+  position: relative;
+  inset: auto !important;
+  width: 100% !important;
+}
+#s121-1355 [data-name='What they said.'],
+#s121-1355 [data-name='More reviews'] .copy {
+  text-rendering: geometricPrecision;
+}
 .pill:hover,
 .card:hover {
   filter: brightness(0.97);
@@ -1217,7 +1232,6 @@ html {
       [data-name^='Trip /'],
       [data-name^='Season /'],
       [data-name^='Guide /'],
-      [data-name='Review cards'] [data-name^='Review /'],
       [data-name^='Thing ']
     ) {
     zoom: min(1, calc((var(--available) - 26px) / (2 * var(--w)))) !important;
@@ -1481,6 +1495,10 @@ form [role='status'] {
   #s121-1460.filtered .listing {
     padding-top: 80px;
   }
+  #s121-1355.filtered .review-grid {
+    display: grid;
+    padding-top: 80px;
+  }
   .filtered [data-name='Tabs'] {
     z-index: 1;
   }
@@ -1497,6 +1515,12 @@ form [role='status'] {
   .filtered > .layer[data-name^='Brush'] {
     display: none;
   }
+  #s121-1355.filtered > [data-name^='Brush edge / Reviews band'] {
+    display: block;
+  }
+  #s121-1355.filtered > [data-name='Brush edge / Reviews band bottom'] {
+    top: calc(100% + 119px) !important;
+  }
   .filtered [data-name='Reviews'] > [data-name='Tabs'] {
     top: 40px !important;
   }
@@ -1510,8 +1534,192 @@ form [role='status'] {
   .filtered .listing > [data-name='Row'] {
     display: contents !important;
   }
+  main > #s115-865.section {
+    min-height: clamp(430px, 65vw, 550px);
+    padding: 128px 22px 44px;
+  }
+  #s115-865 > .art img {
+    object-position: 70% center;
+  }
+  #s115-865 > .art::after {
+    background: linear-gradient(#fff4, transparent 30%, #161009b3);
+  }
+  main > #s115-898.section {
+    padding-block: 22px;
+  }
+  #s115-898.section [data-name='Tripadvisor'] {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    justify-items: start;
+    gap: 12px;
+    padding: 16px;
+  }
+  #s115-898 [data-name='Tripadvisor'] > .layer {
+    position: relative;
+    inset: auto !important;
+    zoom: 1;
+  }
+  #s115-898 [data-name='Tripadvisor'] > [data-name='Tripadvisor logo'] {
+    zoom: .65;
+  }
+  #s115-898 [data-name='5.0'].copy {
+    width: auto !important;
+    height: auto !important;
+    font-size: clamp(32px, 8.5vw, 52px) !important;
+  }
+  #s115-898 [data-name='Tripadvisor'] > [data-name='Text'] {
+    display: grid;
+    gap: 6px;
+    width: auto !important;
+    height: auto !important;
+  }
+  #s115-898 [data-name='Text'] > .layer {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  #s115-898 [data-name='Text'] > [data-name='Five out of five'] {
+    position: relative;
+    inset: auto !important;
+    width: min(112px, 100%) !important;
+    aspect-ratio: 128/20;
+    height: auto !important;
+  }
+  #s115-898 [data-name='Text'] > .copy {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+  #s115-898 [data-name='Tripadvisor'] > .pill {
+    grid-column: 1 / -1;
+    justify-self: center;
+    zoom: .9;
+  }
+  #s121-1355 .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+  }
+  #s121-1355 .review-grid > .card {
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    zoom: 1;
+  }
+  #s121-1355 .card > :is([data-name='Photo'], [data-name='Body']) {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  #s121-1355 .card > [data-name='Photo'] {
+    aspect-ratio: 436/240;
+  }
+  #s121-1355 [data-name='Photo'] > [data-name='Cut-out corner'] {
+    inset: auto -3px -3px auto !important;
+    zoom: .85;
+  }
+  #s121-1355 [data-name='Photo'] > [data-name='Quote mark'] {
+    inset: auto 6px 4px auto !important;
+    zoom: .85;
+  }
+  #s121-1355 .card > [data-name='Body'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 22px;
+    padding: 10px 20px 20px;
+  }
+  #s121-1355 [data-name='Body'] > [data-name='Review'] {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    width: 100% !important;
+    height: auto !important;
+  }
+  #s121-1355 [data-name='Body'] > .layer,
+  #s121-1355 [data-name='Review'] > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  #s121-1355 [data-name='Review'] > .copy {
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  #s121-1355 [data-name='Review'] > [data-name='“Title”'] {
+    font-size: clamp(23px, 6vw, 30px) !important;
+    line-height: 1.1 !important;
+  }
+  #s121-1355 [data-name='What they said.'] {
+    font-size: 16px !important;
+  }
+  #s121-1355 [data-name='More reviews'] {
+    gap: 14px;
+  }
+  #s121-1355 [data-name='More reviews'] > .copy {
+    font-size: 15px !important;
+  }
+  #s121-1355 .sort select {
+    min-height: 44px;
+  }
+  main > #s115-1232.section {
+    width: calc(100% - 20px) !important;
+    margin: 12px auto 20px !important;
+    border-radius: 26px !important;
+  }
+  #s115-1232.section [data-name='Twende!'].copy {
+    font-size: clamp(54px, 13vw, 94px) !important;
+    line-height: 1 !important;
+  }
+  #s115-1254.section [data-name='Legal'] {
+    border-top: 1px solid #ded9d4;
+    padding-top: 16px;
+  }
+  #s115-1254 [data-name='Legal'] > [data-name='Links'] {
+    justify-content: center !important;
+    overflow: visible !important;
+  }
   dialog {
     padding: 22px;
+  }
+}
+@media (700px <= width < 1024px) {
+  #s115-898.section [data-name='Tripadvisor'] {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  #s115-898 [data-name='Tripadvisor'] > .pill {
+    grid-column: auto;
+  }
+  #s121-1355 [data-name='Tabs'] {
+    justify-content: space-between;
+  }
+  #s121-1355 [data-name='Tabs'] > [data-name='Guests'] {
+    width: auto !important;
+  }
+}
+@media (width < 700px) {
+  #s121-1355 .review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #s121-1355 [data-name='Guests'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #s121-1355 [data-name='Guests'] > .pill {
+    display: grid;
+    place-items: center;
+    width: auto !important;
+    height: 44px !important;
+    zoom: 1;
+  }
+  #s121-1355 [data-name='Guests'] .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    font-size: 14px !important;
   }
 }
 @media (width < 1024px) {

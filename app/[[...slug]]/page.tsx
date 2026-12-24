@@ -325,6 +325,7 @@ export default async function Page(props: Props) {
     )
       classes.push('wide')
     if (name === 'Photos' && area === 'Photos band') classes.push('mosaic')
+    if (name === 'Review cards') classes.push('review-grid')
     if (n.w >= 350 && !n.file && kids.some((c) => c.runs) && !isText) classes.push('prose')
     if (name === 'Page menu (sticky)') classes.push('sticky')
     const children: ReactNode[] = []
@@ -399,7 +400,6 @@ export default async function Page(props: Props) {
       ))
       const replacements: Record<string, string> = {
         'Showing 9 of 13 trips': `Showing ${catalogPageSize} of ${catalogTripCount} trips`,
-        'Real reviews from people who came on safari with us.': 'Selected guest reviews from Tripadvisor.',
       }
       if (area === 'Routes' || page.path === '/destinations/kilimanjaro') {
         const route = tripFor(parent)
@@ -420,6 +420,10 @@ export default async function Page(props: Props) {
             ),
           )
       children.push(body)
+    } else if (name === 'Review cards') {
+      children.push(...kids.flatMap(row => row.children).map(card =>
+        render(card, name, area, false, level + 1)
+      ))
     } else if (!n.svg)
       children.push(
         ...kids.map((c) => render(c, name, area, locked || !!(href || action), level + 1, {}, variant)),

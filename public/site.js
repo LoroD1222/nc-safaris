@@ -288,6 +288,7 @@ const catalog = $(
   '[data-name="Safaris"]>[data-name="Trips"],[data-name="Review cards"],[data-name="Place cards"]',
 )
 const cards = catalog ? $$('.card', catalog) : []
+const reviewTypes = page === '/reviews' ? cards.map(card => $('[data-name="Trip"] .copy', card)?.textContent.trim()) : []
 const pagination = $('.catalog-pagination')
 const pageSize = pagination ? Number(pagination.dataset.pageSize) : cards.length
 let catalogPage = 1
@@ -310,7 +311,7 @@ const places = {
 function matches(i, tab) {
   const type = (t) => [true, i < 7, i === 2, i >= 7, i === 5][t]
   if (page === '/reviews')
-    return !tab || cards[i].textContent.includes(['', 'Family', 'Couple', 'Friends'][tab])
+    return !tab || reviewTypes[i]?.split(',')[0] === ['', 'Family', 'Couple', 'Friends'][tab]
   if (page === '/destinations') return [true, i < 5 && i !== 1, i === 5, i === 6][tab]
   const [kind, place, duration, cost] = fields
   const [min, max] = lengths[i]
@@ -340,8 +341,10 @@ function filter(tab = 0, requestedPage = 1) {
   catalog.classList.toggle('listing', active)
   cards.forEach((card, i) => {
     card.hidden = !displayed.includes(i)
-    card.style.order = String(displayed.indexOf(i))
+    if (page !== '/reviews') card.style.order = String(displayed.indexOf(i))
   })
+  // Match keyboard and screen reader order to the visible review sort order.
+  if (page === '/reviews') catalog.append(...displayed.map(i => cards[i]))
   const count = $('[data-name=Count]>.copy,[data-name="7 places"]')
   if (count)
     count.textContent =
