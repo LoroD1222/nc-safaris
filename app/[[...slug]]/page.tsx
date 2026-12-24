@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import { notFound } from 'next/navigation'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
-import { library, LibraryPage, tripFor, ExploreLinks, planner } from '../library'
+import { library, LibraryPage, tripFor, ExploreLinks, planner, relatedTripsFor, serengetiAdventurePath } from '../library'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
@@ -155,7 +155,7 @@ export default async function Page(props: Props) {
   const { root } = page
   const sections = root.children.filter((c) => !c.name.startsWith('Brush')).sort((a, b) => a.y - b.y)
   const brushes = root.children.filter((c) => c.name.startsWith('Brush'))
-  let h1 = false
+  let h1 = !!page.entry
   function render(
     n: Layer,
     parent: string,
@@ -483,6 +483,23 @@ export default async function Page(props: Props) {
       ...children,
     )
   }
+  const itineraryReference: Layer | undefined = page.path === serengetiAdventurePath
+    ? JSON.parse(fs.readFileSync('data/114-655.json', 'utf8'))
+    : undefined
+  const itineraryBanner = itineraryReference?.children.find(n => n.name === 'CTA')
+  const itineraryCards = itineraryReference
+    ? sections.find(n => n.name === 'Safaris')!.children.find(n => n.name === 'Trips')!.children
+    : []
+  const itineraryDesign = itineraryReference && {
+    heroBadge: itineraryReference.children
+      .find(n => n.name === 'Hero')!.children
+      .filter(n => n.name === 'Cut-out corner' || n.name === 'Tripadvisor badge')
+      .map(n => render(n, 'Hero', 'Hero', false, 1)),
+    relatedCards: relatedTripsFor(tripFor('Trip / Serengeti Adventure')!).map(trip => {
+      const card = itineraryCards.find(n => tripFor(n.name)?.path === trip.path)!
+      return render(card, 'Trips', 'More trips', false, 1)
+    }),
+  }
   return (
     <>
       <script
@@ -514,8 +531,14 @@ export default async function Page(props: Props) {
       )}
       <main data-page={page.path} id="s93-259-top">
         {page.entry ? <>
-          <LibraryPage entry={page.entry} nav={render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}/>
-          <ExploreLinks/>
+          <LibraryPage
+            entry={page.entry}
+            nav={render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}
+            itineraryDesign={itineraryDesign}
+          />
+          {itineraryBanner ? render(itineraryBanner, '', 'CTA', false, 0, {
+            top: 0, left: 0, marginLeft: itineraryBanner.x, marginTop: 80, marginBottom: 140,
+          }) : <ExploreLinks/>}
           {render(sections.find(s=>s.name==='Footer')!, '', 'Footer', false, 0, {top:0,left:0})}
         </> : sections.map((n, i) =>
           render(n, '', n.name, false, 0, {

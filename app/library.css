@@ -41,7 +41,7 @@
   background:
     linear-gradient(0deg, #14110ee6, transparent 80%), linear-gradient(110deg, #06050260, transparent 75%);
 }
-.journey-hero > div {
+.journey-hero > .journey-heading {
   color: white;
   max-width: 1000px;
   font-weight: 600;
@@ -180,7 +180,7 @@
   margin: 24px auto 40px;
   box-shadow: 0 4px 25px #341f1117;
 }
-.trip-scroll > div {
+.trip-scroll > [data-name='Links'] {
   display: flex;
   position: relative;
   overflow-x: auto;
@@ -229,7 +229,7 @@
   background: #171717;
   color: #fff;
 }
-.journey-layout aside img {
+.journey-layout aside > img {
   width: 100%;
   height: 260px;
   object-fit: cover;
@@ -341,7 +341,7 @@
     max-width: 580px;
     margin: 32px auto 0;
   }
-  .journey-layout aside img {
+  .journey-layout aside > img {
     height: clamp(168px, 52vw, 260px);
   }
   .trip-scroll a {
@@ -363,7 +363,7 @@
     width: 104%;
     margin-left: -2%;
   }
-  .trip-scroll > div {
+  .trip-scroll > [data-name='Links'] {
     width: 100%;
     justify-content: safe center;
   }

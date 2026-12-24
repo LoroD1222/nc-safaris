@@ -7,6 +7,7 @@ import media from '../data/recovered-media.json'
 import descriptions from '../data/descriptions.json'
 import pages from '../data/pages.json'
 import './library.css'
+import './itinerary-design.css'
 
 const TripPlanner = dynamic(() => import('./plan-your-trip/trip-planner').then(module => module.TripPlanner))
 export const planner = {
@@ -69,13 +70,19 @@ const siteMap = {
 }
 type Entry = typeof directory
 type Trip = (typeof trips)[number]
+type ItineraryDesign = { heroBadge: ReactNode; relatedCards: ReactNode[] }
+export const serengetiAdventurePath = '/tanzania-safari-itineraries/3-day-serengeti-adventure'
 const groupOf = (t: Trip) => groups.find((g) => g.path === '/' + t.category)!
 const photos = media.filter((m) => m.image)
 const alt = (image: string) => photos.find((m) => m.image === image)?.alt || descriptions[image] || ''
 const dollars = (n: number) => '$' + n.toLocaleString('en-US')
 const duration = (t: Trip) => t.duration + (t.duration === '1' ? ' day' : ' days')
+function lowestRate(t: Trip) {
+  const rates = t.rates?.flat().filter(Boolean)
+  return rates?.length ? Math.min(...rates) : t.usd
+}
 function price(t: Trip) {
-  const min = t.rates ? Math.min(...t.rates.flat().filter(Boolean)) : t.usd
+  const min = lowestRate(t)
   return min ? 'From ' + dollars(min) + ' per person' : 'Ask for a price'
 }
 export const library: Entry[] = [
@@ -91,6 +98,9 @@ export const library: Entry[] = [
 export function tripFor(name: string) {
   const key = name.split(' / ')[1]
   return trips.find((t) => t.title === key || t.title === key + ' route')
+}
+export function relatedTripsFor(trip: Trip) {
+  return trips.filter(item => item.category === trip.category && item.path !== trip.path).slice(0, 3)
 }
 export function ExploreLinks() {
   return (
@@ -123,7 +133,7 @@ function Grid({ items }: { items: Entry[] }) {
     </div>
   )
 }
-function Rates({ trip }: { trip: Trip }) {
+function Rates({ trip, showExtras = true }: { trip: Trip; showExtras?: boolean }) {
   if (!trip.rates) return null
   const seasonal = trip.rates[0].length === 2
   return (
@@ -154,7 +164,7 @@ function Rates({ trip }: { trip: Trip }) {
           ))}
         </tbody>
       </table>
-      {trip.extras && (
+      {showExtras && trip.extras && (
         <p>
           Single room supplement from {dollars(Math.min(...trip.extras.singleRoom))}. Optional balloon flight
           from {dollars(trip.extras.balloon[0])}.
@@ -165,7 +175,6 @@ function Rates({ trip }: { trip: Trip }) {
 }
 function TripPage({ trip: t }: { trip: Trip }) {
   const group = groupOf(t)
-  const same = trips.filter((o) => o.category === t.category && o !== t)
   const enquiry = duration(t) + ' · ' + t.title
   const plan = (
     <button className="journey-cta" data-action="plan" data-value={enquiry}>
@@ -237,12 +246,143 @@ function TripPage({ trip: t }: { trip: Trip }) {
       </div>
       <section id="more">
         <h2>More {group.title.toLowerCase()}</h2>
-        <Grid items={same.slice(0, 3)} />
+        <Grid items={relatedTripsFor(t)} />
       </section>
     </>
   )
 }
-export function LibraryPage({ entry, nav }: { entry: Entry; nav: ReactNode }) {
+function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[] }) {
+  const enquiry = duration(trip) + ' · ' + trip.title
+  const rate = lowestRate(trip)
+  const quote = (label: string) => (
+    <button className="journey-cta" type="button" data-action="plan" data-value={enquiry}>
+      <span>{label}</span>
+      <b aria-hidden><img src="/media/61230c57a66dd2de.svg" alt="" width="16" height="16" /></b>
+    </button>
+  )
+  const facts = [
+    ['4bc50fc70d5d67f5.svg', 'How long', duration(trip) + ', 2 nights'],
+    ['5b1953f250df9351.svg', 'Kind of trip', 'Private safari'],
+    ['100b6fd43fad9b14.svg', 'Start and finish', 'Arusha'],
+    ['d6410c308f6966c5.svg', 'Where you sleep', 'Lodge or tented camp'],
+  ]
+  const gallery = [
+    ['059e1563eef24407-v2.webp', 'Safari vehicle and cheetahs on the Serengeti plains'],
+    ['4a80aa5170fad1fc-v2.webp', 'Lions next to an NC Safaris vehicle'],
+    ['a05b64830bd5ce42-v2.webp', 'Lionesses on a road in the Serengeti'],
+  ]
+  return (
+    <>
+      <nav className="sticky trip-scroll" aria-label="Itinerary sections">
+        <div data-name="Links">
+          <a href="#overview">Overview</a>
+          <a href="#route">Day by day</a>
+          <a href="#price">Price</a>
+          <a href="#more">More</a>
+        </div>
+        <div className="adventure-book">
+          {rate && <span>From <strong>{dollars(rate)}</strong> per person</span>}
+          {quote('Plan my safari')}
+        </div>
+      </nav>
+      <section id="overview" className="adventure-overview">
+        <div>
+          <h2>{duration(trip)} <em>in Tanzania</em></h2>
+          <p>{trip.description}</p>
+          <p>{trip.note}</p>
+          <dl className="adventure-facts">
+            {facts.map(([icon, label, value]) => (
+              <div key={label}>
+                <span><img src={'/media/' + icon} alt="" width="24" height="24" /></span>
+                <div><dt>{label}</dt><dd>{value}</dd></div>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="adventure-photos">
+          {gallery.map(([file, label]) => (
+            <img key={file} src={'/media/' + file} alt={label} loading="lazy" width="680" height="392" />
+          ))}
+          <a href="/gallery/" className="adventure-secondary">
+            See all photos <span><img src="/media/4f2647c180be6a73.svg" alt="" width="16" height="16" /></span>
+          </a>
+        </div>
+      </section>
+      <section id="route" className="adventure-route">
+        <h2>Day by <em>day</em></h2>
+        <div className="journey-layout">
+          <ol>
+            {trip.days.map((day, i) => (
+              <li key={day.title}>
+                <span>{i + 1}</span>
+                <div><h3>{day.title}</h3><p>{day.body}</p></div>
+              </li>
+            ))}
+          </ol>
+          <aside aria-label="Customize your safari">
+            <div className="adventure-quote-photo">
+              <img src="/media/7ac4a7411832fc62-v2.webp" alt="NC Safaris guide with guests" loading="lazy" width="380" height="330" />
+            </div>
+            <div className="adventure-quote-text">
+              <h3>Make it <em>yours</em></h3>
+              <p>Tell our team in Arusha when you want to go and who’s coming.</p>
+              {quote('Request a quote')}
+              <a href="https://wa.me/255755661512">
+                <img src="/media/4641f56baa61d512.svg" alt="" width="24" height="24" /> Or chat with us on WhatsApp
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="price" className="adventure-price">
+        <h2>What’s in the <em>price</em></h2>
+        <p className="adventure-price-lead">{price(trip)}</p>
+        <div className="adventure-price-panels">
+          <div className="adventure-rate-panel">
+            <Rates trip={trip} showExtras={false} />
+          </div>
+          <div className="adventure-price-details">
+            <div>
+              <h3>Included</h3>
+              <ul>
+                {['Driver-guide', 'Pop-up roof safari vehicle', 'Park entry', 'Meals listed in the itinerary'].map(item => (
+                  <li key={item}><span><img src="/media/75bf55b46020fd3c.svg" alt="" width="14" height="14" /></span>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Costs extra</h3>
+              <dl>
+                {trip.extras && <>
+                  <div><dt>Single room supplement</dt><dd>from {dollars(Math.min(...trip.extras.singleRoom))}</dd></div>
+                  <div><dt>Optional balloon flight</dt><dd>from {dollars(trip.extras.balloon[0])}</dd></div>
+                </>}
+                <div><dt>Tips and personal expenses</dt><dd>not included</dd></div>
+                <div><dt>Nights outside the itinerary</dt><dd>not included</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <p>Ask us to confirm the current rate and what it covers for your dates and group size.</p>
+        {quote('Request a quote')}
+      </section>
+      <section id="more">
+        <div className="adventure-more-heading">
+          <h2>You might also <em>like</em></h2>
+          <a href="/safaris/" className="adventure-secondary">
+            See all trips <span><img src="/media/4f2647c180be6a73.svg" alt="" width="16" height="16" /></span>
+          </a>
+        </div>
+        <div className="journey-grid adventure-related-grid">
+          {relatedCards.map((card, i) => <div className="adventure-card-slot" key={i}>{card}</div>)}
+        </div>
+      </section>
+    </>
+  )
+}
+export function LibraryPage({ entry, nav, itineraryDesign }: {
+  entry: Entry; nav: ReactNode; itineraryDesign?: ItineraryDesign
+}) {
   if (entry === planner) return (
     <>
       <header className={plannerStyles.header}>{nav}</header>
@@ -262,24 +402,34 @@ export function LibraryPage({ entry, nav }: { entry: Entry; nav: ReactNode }) {
         : directory
   const related = guide && [...pages, ...library].find((p) => p.path === guide.related)
   return (
-    <article className="journeys">
-      <header className="journey-hero">
+    <article className={itineraryDesign ? 'journeys adventure-itinerary' : 'journeys'}>
+      <header className="journey-hero" data-name={itineraryDesign ? 'Hero' : undefined}>
         <img src={'/media/' + entry.image} fetchPriority="high" alt={alt(entry.image)} />
         {nav}
-        <div>
+        <div className="journey-heading">
           <a href="/">Home</a>
           {parent && (
             <>
               {' '}
-              / <a href={parent.path + '/'}>{parent.title}</a>
+              / <a href={parent.path + '/'}>{itineraryDesign ? 'Itineraries' : parent.title}</a>
             </>
           )}
-          <h1>{entry.title}</h1>
-          <p>{trip ? duration(trip) + ' • ' + price(trip) : entry.description}</p>
+          {itineraryDesign && trip ? <>
+            {' / Serengeti Adventure'}
+            <h1>{trip.title.slice(0, -' Adventure'.length)} <em>Adventure</em></h1>
+            <p>{trip.description}</p>
+            <ul className="adventure-tags" aria-label="Trip details">
+              <li>{duration(trip)}</li><li>Private safari</li><li>All year</li>
+            </ul>
+          </> : <>
+            <h1>{entry.title}</h1>
+            <p>{trip ? duration(trip) + ' • ' + price(trip) : entry.description}</p>
+          </>}
         </div>
+        {itineraryDesign?.heroBadge}
       </header>
       <div className="journey-content">
-        {trip && <TripPage trip={trip} />}
+        {trip && (itineraryDesign ? <SerengetiAdventure trip={trip} relatedCards={itineraryDesign.relatedCards} /> : <TripPage trip={trip} />)}
         {groups
           .filter((g) => entry === directory || g === entry)
           .map((g) => (
