@@ -9,7 +9,7 @@
   color: #f6c79c;
 }
 .explore-links a:hover,
-.journeys a:not(.layer):hover {
+.journeys a:not(.layer, .trip-scroll a):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

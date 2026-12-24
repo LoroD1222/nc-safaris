@@ -266,7 +266,7 @@ document.addEventListener('keydown', (e) => {
   if (viewer.open && ['ArrowLeft', 'ArrowRight'].includes(e.key))
     viewPhoto(current + (e.key === 'ArrowRight' ? 1 : -1))
 })
-$$('dialog').forEach((d) => {
+$$('#planner, #viewer').forEach((d) => {
   $('.close', d).onclick = () => d.close()
   d.onclick = (e) => {
     if (e.target !== d) return

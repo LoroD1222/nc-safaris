@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
+import { AdventureItinerary } from './adventure-route-map'
 import plannerStyles from './plan-your-trip/planner.module.css'
 import trips from '../data/trips.json'
 import guides from '../data/guides.json'
@@ -276,39 +277,6 @@ function ItineraryPhotos({ files, label, day }: { files: string[]; label: string
   )
 }
 
-function AdventureRouteMap() {
-  return (
-    <div className="adventure-route-map" data-name="Your route">
-      <div className="adventure-map" data-name="Map" role="group" aria-label="Illustrative route between Arusha and the Serengeti">
-        <img className="adventure-map-background" src="/media/c397a61f6c93ea94.svg" alt="" width="675" height="634" />
-        <svg className="adventure-map-route" viewBox="0 0 348 400" aria-hidden="true">
-          <path d="M253 313 Q157 255 52 208" fill="none" stroke="white" strokeWidth="8" />
-          <path d="M253 313 Q157 255 52 208" fill="none" stroke="#171717" strokeWidth="4" strokeDasharray="1 8" strokeLinecap="round" />
-        </svg>
-        <span className="adventure-map-point adventure-map-serengeti"><b>2</b>Serengeti</span>
-        <span className="adventure-map-point adventure-map-arusha"><b>1</b>Arusha</span>
-        <span className="adventure-map-label" style={{ left: '29%', top: '70%' }}>Ngorongoro</span>
-        <span className="adventure-map-label" style={{ left: '77%', top: '62%' }}>Kilimanjaro</span>
-        <span className="adventure-map-credit">Map: Natural Earth, stepps00 (CC BY 4.0)</span>
-        <button type="button" data-name="Expand map">
-          <img src="/media/6aff6357f87ec344.svg" alt="" width="17" height="17" />
-          <span className="copy">Expand map</span>
-        </button>
-        <button type="button" data-name="Fit route">Fit route</button>
-        <div data-name="Zoom">
-          <button type="button" data-name="Zoom in" aria-label="Zoom in">+</button>
-          <button type="button" data-name="Zoom out" aria-label="Zoom out">−</button>
-        </div>
-      </div>
-      <h3>Your route</h3>
-      <dl>
-        <div><dt><b>1</b> Arusha</dt><dd>Days 1, 3</dd></div>
-        <div><dt><b>2</b> Serengeti</dt><dd>Days 1–3</dd></div>
-      </dl>
-    </div>
-  )
-}
-
 function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[] }) {
   const enquiry = duration(trip) + ' · ' + trip.title
   const rate = lowestRate(trip)
@@ -379,30 +347,28 @@ function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: 
       <section id="route" className="adventure-route">
         <h2>Day by <em>day</em></h2>
         <p>Three days from Arusha, with two nights near the Serengeti.</p>
-        <div className="journey-layout">
-          <AdventureRouteMap />
-          <ol>
-            {trip.days.map((day, i) => (
-              <li key={day.title} className={i < 2 ? 'adventure-day with-stay' : 'adventure-day'}>
-                <ItineraryPhotos files={dayPhotos[i]} label={'Day ' + (i + 1) + ' safari photo'} day={i + 1} />
-                <div className="adventure-day-copy">
-                  <h3>{day.title}</h3>
-                  <p>{day.body}</p>
-                  <span className="adventure-meals">
-                    <img src="/media/42e0dc5c9e2ebc28.svg" alt="" width="21" height="21" /> {meals[i]}
-                  </span>
+        <AdventureItinerary days={trip.days.map((day, i) => ({
+          title: day.title,
+          content: (
+            <div className={i < 2 ? 'adventure-day with-stay' : 'adventure-day'}>
+              <ItineraryPhotos files={dayPhotos[i]} label={'Day ' + (i + 1) + ' safari photo'} day={i + 1} />
+              <div className="adventure-day-copy">
+                <p>{day.body}</p>
+                <span className="adventure-meals">
+                  <img src="/media/42e0dc5c9e2ebc28.svg" alt="" width="21" height="21" /> {meals[i]}
+                </span>
+              </div>
+              {i < 2 && <div className="adventure-accommodation">
+                <ItineraryPhotos files={campPhotos[i]} label={'Night ' + (i + 1) + ' camp example photo'} />
+                <span className="adventure-stay-caption">Example stay</span>
+                <div className="adventure-stay-details">
+                  <span><img src="/media/d6410c308f6966c5.svg" alt="" width="24" height="24" /></span>
+                  <div><small>Where you sleep</small><strong>Lodge or tented camp</strong></div>
                 </div>
-                {i < 2 && <div className="adventure-accommodation">
-                  <ItineraryPhotos files={campPhotos[i]} label={'Night ' + (i + 1) + ' camp example photo'} />
-                  <span className="adventure-stay-caption">Example stay</span>
-                  <div className="adventure-stay-details">
-                    <span><img src="/media/d6410c308f6966c5.svg" alt="" width="24" height="24" /></span>
-                    <div><small>Where you sleep</small><strong>Lodge or tented camp</strong></div>
-                  </div>
-                </div>}
-              </li>
-            ))}
-          </ol>
+              </div>}
+            </div>
+          ),
+        }))} quote={
           <aside aria-label="Customize your safari">
             <div className="adventure-quote-photo">
               <img src="/media/7ac4a7411832fc62-v2.webp" alt="NC Safaris guide with guests" loading="lazy" width="380" height="330" />
@@ -416,7 +382,7 @@ function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: 
               </a>
             </div>
           </aside>
-        </div>
+        } />
       </section>
       <section id="price" className="adventure-price">
         <h2>What’s in the <em>price</em></h2>

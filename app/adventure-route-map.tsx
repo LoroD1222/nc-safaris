@@ -1,0 +1,364 @@
+"use client";
+
+import "leaflet/dist/leaflet.css";
+import { useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
+import type { FeatureCollection } from "geojson";
+
+const stops = [
+  { name: "Arusha", point: [-3.3869, 36.683], label: "Days 1, 3", dayIndex: 0 },
+  { name: "Serengeti", point: [-2.442, 34.821], label: "Days 1–3", dayIndex: 1 },
+] as const;
+
+type Selection = { index: number; openPopup?: boolean };
+
+type MapControls = {
+  select: (index: number, showPopup?: boolean) => void;
+  reset: () => void;
+  setPanning: (enabled: boolean) => void;
+};
+
+// Adapted from AAA Express Adventure’s SafariRouteMap, including the local geography fallback.
+function SafariRouteMap({ selection, onSelect, onExplore, expanded = false, fullRoute }: {
+  selection: Selection;
+  onSelect: (index: number) => void;
+  onExplore?: (index: number) => void;
+  expanded?: boolean;
+  fullRoute?: { id: string; onOpen: MouseEventHandler<HTMLButtonElement> };
+}) {
+  const canvas = useRef<HTMLDivElement>(null);
+  const controls = useRef<MapControls | null>(null);
+  const currentSelection = useRef(selection);
+  const callbacks = useRef({ onSelect, onExplore });
+  const [ready, setReady] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const [panning, setPanningSelected] = useState(false);
+
+  useEffect(() => { callbacks.current = { onSelect, onExplore }; }, [onSelect, onExplore]);
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    const surface = canvas.current;
+    const abort = new AbortController();
+    let cleanup: (() => void) | undefined;
+
+    async function mount() {
+      const L = await import("leaflet");
+      if (abort.signal.aborted) return;
+      const coordinates = stops.map(({ point }) => L.latLng(point[0], point[1]));
+      const touchPointer = window.matchMedia("(pointer: coarse)");
+      const instance = L.map(surface, {
+        scrollWheelZoom: false,
+        dragging: !touchPointer.matches,
+        touchZoom: !touchPointer.matches,
+        attributionControl: true,
+        zoomControl: false,
+        minZoom: 4,
+        maxZoom: 17,
+      });
+      L.control.zoom({ position: "bottomleft" }).addTo(instance);
+      function setPanning(enabled: boolean) {
+        if (enabled) {
+          instance.dragging.enable();
+          instance.touchZoom.enable();
+        } else {
+          instance.dragging.disable();
+          instance.touchZoom.disable();
+        }
+      }
+      function updatePointer() {
+        setPanning(!touchPointer.matches);
+        setPanningSelected(false);
+      }
+      const resize = new ResizeObserver(() => instance.invalidateSize({ animate: false, pan: false }));
+      cleanup = () => {
+        resize.disconnect();
+        touchPointer.removeEventListener("change", updatePointer);
+        instance.remove();
+      };
+      touchPointer.addEventListener("change", updatePointer);
+      resize.observe(surface);
+      const style = getComputedStyle(surface);
+      const forest = style.getPropertyValue("--forest").trim();
+      const cream = style.getPropertyValue("--cream").trim();
+      const sage = style.getPropertyValue("--sage").trim();
+      instance.createPane("local-geography").style.zIndex = "190";
+      const attribution = '<a href="https://www.naturalearthdata.com/">Natural Earth</a>';
+      const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+        maxZoom: 17,
+        referrerPolicy: "strict-origin",
+      });
+      let tilesLoaded = false;
+      tiles.on("tileload", () => {
+        if (!tilesLoaded) setOffline(false);
+        tilesLoaded = true;
+      });
+      tiles.on("tileerror", () => { if (!tilesLoaded) setOffline(true); });
+      tiles.addTo(instance);
+      void fetch("/itinerary-assets/east-africa.geojson", { signal: abort.signal })
+        .then(async (response) => response.ok ? await response.json() as FeatureCollection : null)
+        .then((data) => {
+          if (data && !abort.signal.aborted) {
+            L.geoJSON(data, {
+              pane: "local-geography", interactive: false, attribution,
+              style: (feature) => feature?.properties?.water
+                ? { stroke: false, fillColor: sage, fillOpacity: 0.52 }
+                : { color: sage, weight: 1, fillColor: cream, fillOpacity: 1 },
+            }).addTo(instance).bringToFront();
+          }
+        }).catch(() => undefined);
+
+      L.polyline(coordinates, {
+        className: "itinerary-map-route",
+        color: forest,
+        weight: expanded ? 6 : 3,
+        dashArray: expanded ? "12 10" : "4 7",
+        lineCap: "round",
+        interactive: false,
+      }).addTo(instance);
+      const pinSize = expanded ? 36 : 32;
+      const routeBounds = L.latLngBounds(coordinates);
+      function reset() {
+        instance.closePopup();
+        instance.fitBounds(routeBounds, {
+          padding: expanded ? [52, 52] : [34, 50],
+          maxZoom: 13,
+          animate: false,
+        });
+      }
+      reset();
+      const popup = L.popup({
+        minWidth: 135,
+        autoPanPadding: [12, 12],
+        autoPanPaddingTopLeft: [62, 56],
+      });
+      const markers = coordinates.map((point, index) => {
+        const number = document.createElement("span");
+        number.textContent = String(index + 1);
+        number.setAttribute("aria-hidden", "true");
+        const marker = L.marker(point, {
+          icon: L.divIcon({
+            className: "itinerary-pin",
+            iconSize: [pinSize, pinSize],
+            iconAnchor: [pinSize / 2, pinSize / 2],
+            html: number,
+          }),
+          keyboard: true,
+          title: stops[index].name,
+        }).addTo(instance);
+        const selectMarker = () => callbacks.current.onSelect(index);
+        marker.on("click", selectMarker);
+        marker.getElement()?.addEventListener("keydown", (event) => {
+          if (event.key === " " || event.key === "Enter") {
+            event.preventDefault();
+            event.stopPropagation();
+            selectMarker();
+          }
+        });
+        return marker;
+      });
+
+      function showStop(index: number, showPopup = false) {
+        markers.forEach((marker, markerIndex) => {
+          const element = marker.getElement();
+          if (!element) return;
+          const selected = markerIndex === index;
+          const visit = stops[markerIndex];
+          marker.setZIndexOffset(selected ? 1000 : 0);
+          element.classList.toggle("is-active", selected);
+          element.setAttribute("aria-label", "Map stop " + (markerIndex + 1) + ": " + visit.name);
+          element.setAttribute("aria-pressed", String(selected));
+        });
+        const stop = stops[index];
+        if (!stop || !expanded || !showPopup) {
+          instance.closePopup();
+          return;
+        }
+        const content = document.createElement("div");
+        const title = document.createElement("strong");
+        const action = document.createElement("button");
+        title.textContent = stop.name;
+        action.type = "button";
+        action.textContent = "Explore this stop →";
+        action.addEventListener("click", () => {
+          instance.closePopup();
+          callbacks.current.onExplore?.(index);
+        });
+        instance.panInside(coordinates[index], { padding: [26, 26], animate: false });
+        popup.options.maxWidth = Math.min(240, surface.clientWidth - 118);
+        popup.options.offset = L.point(0, -pinSize / 2);
+        content.append(title, action);
+        popup.setLatLng(coordinates[index]).setContent(content).openOn(instance);
+      }
+
+      controls.current = { select: showStop, reset, setPanning };
+      showStop(currentSelection.current.index, currentSelection.current.openPopup);
+      setReady(true);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+      observer.disconnect();
+      void mount().catch(() => { if (!abort.signal.aborted) setOffline(true); });
+    }, { rootMargin: "120px" });
+    observer.observe(surface);
+    return () => {
+      abort.abort();
+      observer.disconnect();
+      controls.current = null;
+      cleanup?.();
+    };
+  }, [expanded]);
+
+  useEffect(() => {
+    currentSelection.current = selection;
+    controls.current?.select(selection.index, selection.openPopup);
+  }, [selection]);
+
+  return (
+    <div className="itinerary-map-shell" data-map-ready={ready} data-local-map={offline && ready}>
+      <div ref={canvas} className="itinerary-map-canvas" data-map-runtime="" role="region"
+        aria-label="Interactive trip route map" />
+      <div className="itinerary-map-controls">
+        {fullRoute && (
+          <button type="button" className="itinerary-expand-map" aria-haspopup="dialog"
+            aria-controls={fullRoute.id} onClick={fullRoute.onOpen}>
+            <img src="/media/6aff6357f87ec344.svg" alt="" width="17" height="17" />
+            Expand map
+          </button>
+        )}
+        <button type="button" disabled={!ready} onClick={() => controls.current?.reset()}>Fit route</button>
+      </div>
+      <button type="button" className="itinerary-map-pan" disabled={!ready} aria-pressed={panning}
+        onClick={() => {
+          controls.current?.setPanning(!panning);
+          setPanningSelected(!panning);
+        }}>
+        Pan map
+      </button>
+      {offline && !ready && <span className="itinerary-map-unavailable" role="status">Map unavailable</span>}
+    </div>
+  );
+}
+
+type Day = { title: string; content: ReactNode }
+type DaySelection = Selection & { dayIndex: number }
+const dayStops = [0, 1, 0] as const;
+
+function AdventureRouteMap({ days, selection, onSelectStop, onExploreDay }: {
+  days: Day[];
+  selection: DaySelection;
+  onSelectStop: (index: number) => void;
+  onExploreDay: (index: number) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const expandButton = useRef<HTMLButtonElement>(null);
+  const stopToExplore = useRef<number>(null);
+  const [fullRoute, setFullRoute] = useState<Selection>();
+
+  return (
+    <div className="adventure-route-map">
+      <h3>Your route</h3>
+      <SafariRouteMap selection={selection} onSelect={onSelectStop} fullRoute={{
+        id: "adventure-expanded-route",
+        onOpen: (event) => {
+          expandButton.current = event.currentTarget;
+          setFullRoute(selection);
+          dialog.current?.showModal();
+        },
+      }} />
+      <div className="adventure-map-days">
+        <p className="adventure-map-note">Route lines show the order of stops.</p>
+        <div className="itinerary-day-links" role="group" aria-label="Itinerary days">
+          {days.map((day, index) => (
+            <button type="button" key={day.title} title={day.title} aria-controls={"adventure-day-" + (index + 1)}
+              aria-current={selection.dayIndex === index ? "true" : undefined}
+              onClick={() => onExploreDay(index)}>Day {index + 1}</button>
+          ))}
+        </div>
+        <p className="itinerary-route-selection" aria-live="polite">{stops[selection.index].name}</p>
+      </div>
+      <dialog id="adventure-expanded-route" className="adventure-map-dialog" ref={dialog} aria-label="Route map"
+        onClose={() => {
+          setFullRoute(undefined);
+          const stop = stopToExplore.current;
+          stopToExplore.current = null;
+          if (stop === null) expandButton.current?.focus();
+          else onExploreDay(stops[stop].dayIndex);
+        }}>
+        <div className="adventure-map-dialog-header">
+          <strong>Your route</strong>
+          <button type="button" onClick={() => dialog.current?.close()}>Close map</button>
+        </div>
+        {fullRoute && (
+          <SafariRouteMap selection={fullRoute} onSelect={(index) => setFullRoute({ index, openPopup: true })}
+            onExplore={(index) => {
+              stopToExplore.current = index;
+              dialog.current?.close();
+            }} expanded />
+        )}
+      </dialog>
+    </div>
+  );
+}
+
+export function AdventureItinerary({ days, quote }: { days: Day[]; quote: ReactNode }) {
+  const [selection, setSelection] = useState<DaySelection>({ index: 0, dayIndex: 0 });
+  const [opened, setOpened] = useState(() => new Set(days.keys()));
+  const summaries = useRef<(HTMLElement | null)[]>([]);
+  const allOpen = opened.size === days.length;
+
+  function selectDay(dayIndex: number) {
+    setSelection({ index: dayStops[dayIndex], dayIndex });
+  }
+
+  function exploreDay(dayIndex: number) {
+    selectDay(dayIndex);
+    setOpened((current) => current.has(dayIndex) ? current : new Set(current).add(dayIndex));
+    requestAnimationFrame(() => {
+      const summary = summaries.current[dayIndex];
+      summary?.focus({ preventScroll: true });
+      summary?.parentElement?.scrollIntoView({ block: "start" });
+    });
+  }
+
+  function toggleDay(dayIndex: number) {
+    const isOpen = opened.has(dayIndex);
+    setOpened((current) => {
+      const next = new Set(current);
+      if (isOpen) next.delete(dayIndex);
+      else next.add(dayIndex);
+      return next;
+    });
+    if (!isOpen) selectDay(dayIndex);
+  }
+
+  return (
+    <div className="journey-layout">
+      <AdventureRouteMap days={days} selection={selection} onExploreDay={exploreDay}
+        onSelectStop={(index) => setSelection({ index, dayIndex: stops[index].dayIndex })} />
+      <div className="adventure-day-list">
+        <div className="adventure-day-toolbar">
+          <p>{days.length} days</p>
+          <button type="button" onClick={() => setOpened(allOpen ? new Set() : new Set(days.keys()))}>
+            {allOpen ? "Collapse all days" : "Show all days"}
+          </button>
+        </div>
+        {days.map((day, index) => (
+          <details id={"adventure-day-" + (index + 1)} key={day.title} open={opened.has(index)}>
+            <summary ref={node => { summaries.current[index] = node; }} onClick={(event) => {
+              event.preventDefault();
+              toggleDay(index);
+            }}>
+              <small>Day {index + 1}</small>
+              <h3>{day.title}</h3>
+              <img src="/itinerary-assets/itinerary-chevron.svg" width="28" height="28" alt="" />
+            </summary>
+            {day.content}
+          </details>
+        ))}
+      </div>
+      {quote}
+    </div>
+  );
+}
