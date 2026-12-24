@@ -254,12 +254,21 @@ select {
 #s89-235 [data-name='Stay title'] span:last-child,
 #s113-769 [data-name='Plan your trip with us'] span:last-child,
 #s121-1565 [data-name='Which park suits you?'] span:last-child,
-#s121-1615 [data-name='Plan your trip with us'] span:last-child {
+#s121-1615 [data-name='Plan your trip with us'] span:last-child,
+#s126-2712 [data-name='Why travel with us'] span:last-child,
+#s126-2793 [data-name='Plan your trip with us'] span:last-child {
   color: #d57f4a !important;
+}
+#s126-2681 [data-name='Overview title'] span:last-child,
+#s126-2749 [data-name='Meet your guides'] span:last-child {
+  color: #d07945 !important;
 }
 #s121-1460 [data-name='Caption'] > .copy,
 #s121-1565 :is([data-name='Park'], [data-name='Drive']) .copy,
-#s121-1615 [data-name='Our team is in Arusha'] {
+#s121-1615 [data-name='Our team is in Arusha'],
+#s126-2712 [data-name='Reasons'] .copy,
+#s126-2749 [data-name='Guide cards'] .copy,
+#s126-2793 [data-name='Our team is in Arusha'] {
   text-rendering: geometricPrecision;
 }
 .destination-heading-accent {
@@ -1799,7 +1808,7 @@ form [role='status'] {
     position: relative;
     inset: auto !important;
   }
-  main > #s121-1615.section {
+  main > :is(#s121-1615, #s126-2793).section {
     --available: calc(100cqw - 2 * var(--space) - 32px);
     width: calc(100% - 2 * var(--space)) !important;
     margin: 20px auto 36px !important;
@@ -1886,6 +1895,200 @@ form [role='status'] {
 @media (700px <= width < 1024px) {
   main[data-page^='/destinations/'] > .section[data-name='Facts'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (width < 1024px) {
+  main > #s126-2648.section {
+    min-height: clamp(500px, 65vw, 570px);
+    padding-bottom: 92px;
+  }
+  #s126-2648 > .art img {
+    object-position: 62% 56%;
+  }
+  #s126-2681 > [data-name='Text'] > .copy,
+  #s126-2793 [data-name='Ways to reach us'] > .copy {
+    text-align: left !important;
+  }
+  main > :is(#s126-2699, #s126-2757).section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: calc(100% - 2 * var(--space)) !important;
+    margin: 8px auto 16px !important;
+    padding: 18px;
+    gap: 20px 16px;
+    border-radius: 26px !important;
+  }
+  :is(#s126-2699, #s126-2757).section > .layer:not([data-name='Divider']) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    width: auto !important;
+    height: auto !important;
+    gap: 10px;
+    zoom: 1;
+  }
+  :is(#s126-2699, #s126-2757) :is([data-name='Picture'], [data-name='Text'], [data-name='Score']),
+  #s126-2757 [data-name='Icon'] {
+    position: relative;
+    inset: auto !important;
+  }
+  #s126-2699 [data-name='Picture'] {
+    zoom: .65;
+  }
+  #s126-2699 [data-name='Score'] {
+    zoom: .72;
+  }
+  #s126-2757 [data-name='Icon'] {
+    zoom: .8;
+  }
+  :is(#s126-2699, #s126-2757) [data-name='Text'],
+  :is(#s126-2699, #s126-2757) [data-name='Text'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  #s126-2699 [data-name='Text'] > .copy:first-child {
+    font-size: clamp(19px, 4.6vw, 28px) !important;
+    line-height: 1.1 !important;
+  }
+  :is(#s126-2699, #s126-2757) [data-name='Text'] > .copy:last-child {
+    font-size: 15px !important;
+  }
+  #s126-2712 [data-name='Reasons'],
+  #s126-2749 [data-name='Guide cards'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+  }
+  #s126-2712 [data-name='Reasons'] > .layer,
+  #s126-2749 [data-name='Guide cards'] > .layer {
+    width: 100% !important;
+    height: auto !important;
+    zoom: 1 !important;
+  }
+  #s126-2712 [data-name='Reasons'] > .layer {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 20px;
+  }
+  #s126-2712 [data-name='Reasons'] > .layer > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  #s126-2712 [data-name='Reasons'] [data-name='Icon'] {
+    zoom: .8;
+  }
+  #s126-2712 [data-name='Reasons'] .copy,
+  #s126-2749 [data-name='About'].copy,
+  #s126-2793 [data-name='Photo'] > .copy {
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  #s126-2712 [data-name='Reasons'] .copy:not([data-name='Text']) {
+    font-size: clamp(22px, 5vw, 28px) !important;
+  }
+  #s126-2712 [data-name='Reasons'] [data-name='Text'].copy,
+  #s126-2749 [data-name='About'].copy {
+    font-size: 16px !important;
+  }
+  #s126-2749 .guide-photo {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 436/440;
+    container-type: inline-size;
+  }
+  #s126-2749 .guide-photo > :is([data-name='PHOTO - replace fill'], [data-name='Cut-out corner']) {
+    height: 100% !important;
+    width: 100% !important;
+  }
+  #s126-2749 .guide-photo > [data-name='Cut-out corner'] {
+    inset: auto auto -2px -2px !important;
+    width: 56cqw !important;
+    height: 22cqw !important;
+  }
+  #s126-2749 .guide-photo > [data-name='Name'] {
+    inset: auto auto 5px 4px !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: clamp(24px, 10cqw, 44px) !important;
+  }
+  #s126-2749 [data-name='About'].copy {
+    position: static;
+    margin-top: 12px;
+  }
+  #s126-2793.section [data-name='Photo'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: min(540px, 100%) !important;
+    height: auto !important;
+    aspect-ratio: 540/640;
+    gap: 6px;
+    padding: 16px;
+    zoom: 1;
+  }
+  #s126-2793.section [data-name='Photo'] > .copy {
+    position: relative;
+    inset: auto !important;
+    font-size: 16px !important;
+  }
+  #s126-2793.section [data-name='Photo'] > [data-name='Our team is in Arusha'] {
+    font-size: clamp(22px, 4vw, 34px) !important;
+    line-height: 1.1 !important;
+  }
+  #s126-2793 [data-name='Options'] > .layer > [data-name='Text'] {
+    min-width: 0;
+  }
+  #s126-2793 [data-name='Options'] [data-name='Text'] > .copy {
+    overflow-wrap: anywhere;
+  }
+  #s126-2793 [data-name='Options'] > .layer > [data-name='Icon'] {
+    zoom: .85;
+  }
+}
+@media (width < 600px) {
+  #s126-2699.section > .layer:not([data-name='Divider']) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  main > #s126-2757.section,
+  #s126-2712 [data-name='Reasons'],
+  #s126-2749 [data-name='Guide cards'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (760px <= width < 1024px) {
+  #s126-2749 [data-name='Guide cards'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  main > #s126-2793.section {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  }
+  #s126-2793.section [data-name='Photo'] {
+    align-self: stretch;
+    min-height: 380px;
+    aspect-ratio: auto;
+  }
+  #s126-2793.section [data-name='Plan your trip with us'] {
+    font-size: clamp(38px, 5.4vw, 52px) !important;
+  }
+}
+@media (width < 360px) {
+  #s126-2793 [data-name='Options'] > .layer {
+    gap: 8px;
+    padding: 12px;
+  }
+  #s126-2793 [data-name='Options'] > .layer > [data-name='Icon'] {
+    zoom: .8;
+  }
+  #s126-2793 [data-name='Options'] [data-name='Text'] > .copy:last-child {
+    font-size: 14px !important;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
