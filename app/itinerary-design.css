@@ -172,6 +172,10 @@
   grid-column: span 2;
   aspect-ratio: 680 / 392;
 }
+.adventure-photos > img:nth-child(2):nth-last-child(2) {
+  grid-column: span 2;
+  aspect-ratio: 680 / 230;
+}
 .adventure-photos .adventure-secondary {
   position: absolute;
   right: 0;
@@ -228,12 +232,48 @@
 }
 .adventure-route .journey-layout {
   grid-template-columns: 380px minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
   align-items: start;
   gap: 20px 32px;
 }
+.adventure-route-framed {
+  width: min(calc(100% - 2 * clamp(22px, 5.15vw, 78px)), 1356px);
+  margin: clamp(32px, 5vw, 76px) auto;
+}
+.adventure-route-framed h2 {
+  margin-bottom: 14px;
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.02;
+}
+.adventure-route-framed :is(h2, .adventure-day-list h3, .adventure-quote-text h3) {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+}
+.adventure-route-framed h2 em {
+  color: #b9632c;
+  font-style: normal;
+}
+.adventure-route-framed .adventure-quote-text em {
+  color: #f6c79c;
+  font-style: normal;
+}
+.itinerary-sidebar {
+  grid-column: 1;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  position: sticky;
+  top: 112px;
+  max-height: calc(100dvh - 128px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.adventure-outline {
+  border-radius: 28px;
+  background: #fff7f0;
+  padding: clamp(18px, 3vw, 36px);
+}
+.adventure-outline p { margin-top: 12px }
 .adventure-route-map {
-  grid-area: 1 / 1;
   padding: 16px;
   border-radius: 36px;
   background: #fff7f0;
@@ -431,9 +471,9 @@ body:has(.adventure-map-dialog[open]) {
 }
 .adventure-day-list {
   grid-column: 2;
-  grid-row: 1 / span 2;
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
 .adventure-day-toolbar {
   display: flex;
@@ -505,6 +545,10 @@ body:has(.adventure-map-dialog[open]) {
 }
 .adventure-route .adventure-day.with-stay {
   grid-template-columns: minmax(0, 310fr) minmax(0, 276fr) minmax(0, 262fr);
+}
+.adventure-route .journey-layout .adventure-day.text-day {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
 }
 .adventure-day-copy {
   align-self: center;
@@ -656,9 +700,7 @@ body:has(.adventure-map-dialog[open]) {
   font-size: 18px;
 }
 .adventure-route aside {
-  grid-area: 2 / 1;
-  top: 110px;
-  position: sticky;
+  position: static;
   isolation: isolate;
 }
 .adventure-route aside > .adventure-quote-photo {
@@ -797,6 +839,22 @@ body:has(.adventure-map-dialog[open]) {
   inset: auto !important;
   zoom: min(1, calc(100cqw / 420px));
 }
+.adventure-fallback-cards .journey-card {
+  min-height: clamp(290px, 32vw, 520px);
+}
+.adventure-fallback-cards .journey-card i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #171717;
+  background: #f6c79c;
+  font-style: normal;
+}
+.adventure-fallback-cards .journey-card > div {
+  padding-right: 65px;
+}
 
 @media (width < 1024px) {
   .adventure-itinerary .journey-hero {
@@ -844,12 +902,22 @@ body:has(.adventure-map-dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .adventure-route :is(.adventure-route-map, .adventure-day-list, aside) {
-    grid-area: auto;
+  .itinerary-sidebar {
+    display: contents;
+    position: static;
+    max-height: none;
+    overflow: visible;
   }
   .adventure-route-map {
+    grid-area: 1 / 1;
     width: min(100%, 380px);
     margin-inline: auto;
+  }
+  .adventure-day-list {
+    grid-area: 2 / 1;
+  }
+  .adventure-route aside {
+    grid-area: 3 / 1;
   }
   .adventure-route .journey-layout .adventure-day {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

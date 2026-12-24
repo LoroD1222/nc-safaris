@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import { notFound } from 'next/navigation'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
-import { library, LibraryPage, tripFor, ExploreLinks, planner, relatedTripsFor, serengetiAdventurePath } from '../library'
+import { library, LibraryPage, tripFor, tripByPath, ExploreLinks, planner, relatedTripsFor, ItineraryRouteSection } from '../library'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
@@ -152,6 +152,7 @@ function Inquiry() {
 const slug = (id: string) => 's' + id.replace(':', '-')
 export default async function Page(props: Props) {
   const page = await content(props)
+  const pageTrip = tripByPath(page.path)
   const { root } = page
   const sections = root.children.filter((c) => !c.name.startsWith('Brush')).sort((a, b) => a.y - b.y)
   const brushes = root.children.filter((c) => c.name.startsWith('Brush'))
@@ -167,6 +168,28 @@ export default async function Page(props: Props) {
   ): ReactNode {
     const { name, children: kids } = n
     if (n.id === '122:1605') return <SerengetiGallery key={n.id}/>
+    if (n.id === '114:828' && pageTrip) {
+      // Keep the copy and photography from the approved Northern Serengeti frame.
+      const columns = kids.find(child => child.name === 'Columns')!
+      const days = columns.children.find(child => child.name === 'Days')!.children
+      const quote = columns.children[0].children.find(child => child.name === 'Make it yours')!
+      return <ItineraryRouteSection key={n.id} sectionId={slug(n.id)} trip={pageTrip} framed
+        intro={label(kids.find(child => child.name === 'Heading')!.children[1])}
+        quoteNote={label(quote.children.find(child => child.runs && child.name !== 'Make it yours')!)}
+        days={days.map((day, index) => {
+          const nodes = (node: Layer): Layer[] => [node, ...node.children.flatMap(nodes)]
+          const photo = nodes(day.children[0]).find(child => child.photos)?.photos
+          const text = nodes(day.children[1]).filter(child => child.runs).map(label)
+          const accommodation = day.children.find(child => child.name === 'Accommodation')
+          const stayNodes = accommodation ? nodes(accommodation) : []
+          const stayPhotos = stayNodes.find(child => child.photos)?.photos
+          const [, stayName, detail] = stayNodes.filter(child => child.runs).map(label)
+          return {
+            title: text[0], body: text[1], meals: text[2], photos: photo,
+            stay: stayPhotos && { name: stayName, detail, photos: stayPhotos.map((_, i) => stayPhotos[(index + i) % stayPhotos.length]) },
+          }
+        })} />
+    }
     const top = level === 0
     const isText = !!n.runs,
       size = Number(n.style.fontSize || 0)
@@ -483,7 +506,7 @@ export default async function Page(props: Props) {
       ...children,
     )
   }
-  const itineraryReference: Layer | undefined = page.path === serengetiAdventurePath
+  const itineraryReference: Layer | undefined = page.entry && pageTrip
     ? JSON.parse(fs.readFileSync('data/114-655.json', 'utf8'))
     : undefined
   const itineraryBanner = itineraryReference?.children.find(n => n.name === 'CTA')
@@ -495,9 +518,9 @@ export default async function Page(props: Props) {
       .find(n => n.name === 'Hero')!.children
       .filter(n => n.name === 'Cut-out corner' || n.name === 'Tripadvisor badge')
       .map(n => render(n, 'Hero', 'Hero', false, 1)),
-    relatedCards: relatedTripsFor(tripFor('Trip / Serengeti Adventure')!).map(trip => {
-      const card = itineraryCards.find(n => tripFor(n.name)?.path === trip.path)!
-      return render(card, 'Trips', 'More trips', false, 1)
+    relatedCards: relatedTripsFor(pageTrip!).map(trip => {
+      const card = itineraryCards.find(n => tripFor(n.name)?.path === trip.path)
+      return card && render(card, 'Trips', 'More trips', false, 1)
     }),
   }
   return (
