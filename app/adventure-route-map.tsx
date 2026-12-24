@@ -314,7 +314,30 @@ export function AdventureItinerary({ days, route, quote, children }: {
   const [selection, setSelection] = useState<DaySelection>({ index: route.dayStops[0] ?? 0, dayIndex: 0 });
   const [opened, setOpened] = useState(() => new Set(days.keys()));
   const summaries = useRef<(HTMLElement | null)[]>([]);
+  const sidebar = useRef<HTMLDivElement>(null);
   const allOpen = opened.size === days.length;
+
+  useEffect(() => {
+    const rail = sidebar.current;
+    if (!rail) return;
+
+    function fitSidebar() {
+      if (!rail?.offsetWidth) return;
+      const { width, height } = rail.getBoundingClientRect();
+      const scale = width / rail.offsetWidth;
+      // A tall sidebar travels with the page until its bottom fits in the viewport.
+      rail.style.setProperty("--itinerary-sidebar-fit-top", (window.innerHeight - height - 16) / scale + "px");
+    }
+
+    const resize = new ResizeObserver(fitSidebar);
+    resize.observe(rail);
+    window.addEventListener("resize", fitSidebar);
+    fitSidebar();
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("resize", fitSidebar);
+    };
+  }, []);
 
   function selectDay(dayIndex: number) {
     setSelection({ index: route.dayStops[dayIndex] ?? -1, dayIndex });
@@ -343,7 +366,7 @@ export function AdventureItinerary({ days, route, quote, children }: {
 
   return (
     <div className="journey-layout">
-      <div className="itinerary-sidebar">
+      <div className="itinerary-sidebar" ref={sidebar}>
         <AdventureRouteMap days={days} route={route} selection={selection} onExploreDay={exploreDay}
           onSelectStop={(index) => {
             const dayIndex = route.stops[index].dayIndex;

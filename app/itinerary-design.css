@@ -262,10 +262,7 @@
   align-content: start;
   gap: 20px;
   position: sticky;
-  top: 112px;
-  max-height: calc(100dvh - 128px);
-  overflow-y: auto;
-  scrollbar-width: thin;
+  top: min(112px, var(--itinerary-sidebar-fit-top, 112px));
 }
 .adventure-outline {
   border-radius: 28px;
@@ -905,8 +902,6 @@ body:has(.adventure-map-dialog[open]) {
   .itinerary-sidebar {
     display: contents;
     position: static;
-    max-height: none;
-    overflow: visible;
   }
   .adventure-route-map {
     grid-area: 1 / 1;
