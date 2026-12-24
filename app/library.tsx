@@ -251,6 +251,64 @@ function TripPage({ trip: t }: { trip: Trip }) {
     </>
   )
 }
+function ItineraryPhotos({ files, label, day }: { files: string[]; label: string; day?: number }) {
+  return (
+    <div className="adventure-slides slides" role="group" aria-label={label}
+      data-photos={files.join(',')} data-descriptions={JSON.stringify(files.map(alt))}>
+      <img className="adventure-slide-image" src={'/media/' + files[0]} alt={alt(files[0])} loading="lazy" />
+      {day && <div className="adventure-day-number">
+        <img src="/media/387f806cab2073a8.svg" alt="" width="103" height="103" />
+        <span>{day}</span>
+      </div>}
+      <div className="adventure-slide-dots" aria-hidden="true">
+        {files.map((file, i) => <i key={file} data-name={'Dot ' + (i + 1)} data-active={i === 0} />)}
+      </div>
+      <div className="adventure-slide-buttons">
+        <button type="button" data-action="slide" data-value="-1" data-name="Previous" aria-label={'Previous ' + label}>
+          <img src="/media/10121b6ea89b6780.svg" alt="" width="18" height="18" />
+        </button>
+        <button type="button" data-action="slide" data-value="1" data-name="Next" aria-label={'Next ' + label}>
+          <img src="/media/f8b4b7cbdacd2499.svg" alt="" width="18" height="18" />
+        </button>
+      </div>
+      <span className="adventure-slide-status" data-slide-status="" aria-live="polite">1 of {files.length}</span>
+    </div>
+  )
+}
+
+function AdventureRouteMap() {
+  return (
+    <div className="adventure-route-map" data-name="Your route">
+      <div className="adventure-map" data-name="Map" role="group" aria-label="Illustrative route between Arusha and the Serengeti">
+        <img className="adventure-map-background" src="/media/c397a61f6c93ea94.svg" alt="" width="675" height="634" />
+        <svg className="adventure-map-route" viewBox="0 0 348 400" aria-hidden="true">
+          <path d="M253 313 Q157 255 52 208" fill="none" stroke="white" strokeWidth="8" />
+          <path d="M253 313 Q157 255 52 208" fill="none" stroke="#171717" strokeWidth="4" strokeDasharray="1 8" strokeLinecap="round" />
+        </svg>
+        <span className="adventure-map-point adventure-map-serengeti"><b>2</b>Serengeti</span>
+        <span className="adventure-map-point adventure-map-arusha"><b>1</b>Arusha</span>
+        <span className="adventure-map-label" style={{ left: '29%', top: '70%' }}>Ngorongoro</span>
+        <span className="adventure-map-label" style={{ left: '77%', top: '62%' }}>Kilimanjaro</span>
+        <span className="adventure-map-credit">Map: Natural Earth, stepps00 (CC BY 4.0)</span>
+        <button type="button" data-name="Expand map">
+          <img src="/media/6aff6357f87ec344.svg" alt="" width="17" height="17" />
+          <span className="copy">Expand map</span>
+        </button>
+        <button type="button" data-name="Fit route">Fit route</button>
+        <div data-name="Zoom">
+          <button type="button" data-name="Zoom in" aria-label="Zoom in">+</button>
+          <button type="button" data-name="Zoom out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <h3>Your route</h3>
+      <dl>
+        <div><dt><b>1</b> Arusha</dt><dd>Days 1, 3</dd></div>
+        <div><dt><b>2</b> Serengeti</dt><dd>Days 1–3</dd></div>
+      </dl>
+    </div>
+  )
+}
+
 function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[] }) {
   const enquiry = duration(trip) + ' · ' + trip.title
   const rate = lowestRate(trip)
@@ -271,6 +329,16 @@ function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: 
     ['4a80aa5170fad1fc-v2.webp', 'Lions next to an NC Safaris vehicle'],
     ['a05b64830bd5ce42-v2.webp', 'Lionesses on a road in the Serengeti'],
   ]
+  const dayPhotos = [
+    ['3131b838b69206bc-v2.webp', 'e64bb33d125a7148-v2.webp', 'a05b64830bd5ce42-v2.webp'],
+    ['47c7aa12474f4596-v2.webp', '771c827d3c88d089-v2.webp', 'ff3730a5e6ac84d5-v2.webp'],
+    ['2a0be4f849acde05-v2.webp', '8e7ce86235664585-v2.webp', '458dd4e556a4829e.webp'],
+  ]
+  const campPhotos = [
+    ['30e75395bae835ac-v2.webp', '94f0eb0bea98e173-v2.webp', '72510f321615687d-v2.webp'],
+    ['94f0eb0bea98e173-v2.webp', '72510f321615687d-v2.webp', '30e75395bae835ac-v2.webp'],
+  ]
+  const meals = ['Lunch and dinner', 'Breakfast, lunch and dinner', 'Breakfast and lunch']
   return (
     <>
       <nav className="sticky trip-scroll" aria-label="Itinerary sections">
@@ -310,12 +378,28 @@ function SerengetiAdventure({ trip, relatedCards }: { trip: Trip; relatedCards: 
       </section>
       <section id="route" className="adventure-route">
         <h2>Day by <em>day</em></h2>
+        <p>Three days from Arusha, with two nights near the Serengeti.</p>
         <div className="journey-layout">
+          <AdventureRouteMap />
           <ol>
             {trip.days.map((day, i) => (
-              <li key={day.title}>
-                <span>{i + 1}</span>
-                <div><h3>{day.title}</h3><p>{day.body}</p></div>
+              <li key={day.title} className={i < 2 ? 'adventure-day with-stay' : 'adventure-day'}>
+                <ItineraryPhotos files={dayPhotos[i]} label={'Day ' + (i + 1) + ' safari photo'} day={i + 1} />
+                <div className="adventure-day-copy">
+                  <h3>{day.title}</h3>
+                  <p>{day.body}</p>
+                  <span className="adventure-meals">
+                    <img src="/media/42e0dc5c9e2ebc28.svg" alt="" width="21" height="21" /> {meals[i]}
+                  </span>
+                </div>
+                {i < 2 && <div className="adventure-accommodation">
+                  <ItineraryPhotos files={campPhotos[i]} label={'Night ' + (i + 1) + ' camp example photo'} />
+                  <span className="adventure-stay-caption">Example stay</span>
+                  <div className="adventure-stay-details">
+                    <span><img src="/media/d6410c308f6966c5.svg" alt="" width="24" height="24" /></span>
+                    <div><small>Where you sleep</small><strong>Lodge or tented camp</strong></div>
+                  </div>
+                </div>}
               </li>
             ))}
           </ol>

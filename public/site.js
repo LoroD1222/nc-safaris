@@ -587,9 +587,14 @@ function advance(el, step) {
     img.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
   img.alt = JSON.parse(box.dataset.descriptions || '[]')[next] || ('Itinerary photo ' + (next+1))
   img.removeAttribute('style')
+  const status = $('[data-slide-status]', box)
+  if (status) status.textContent = (next + 1) + ' of ' + set.length
   $$('[data-name^=Dot]', box)
     .filter((t) => t.dataset.name !== 'Dots')
-    .forEach((d, i) => (d.style.opacity = i === next ? '1' : '.45'))
+    .forEach((d, i) => {
+      if (d.hasAttribute('data-active')) d.dataset.active = String(i === next)
+      else d.style.opacity = i === next ? '1' : '.45'
+    })
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]')
@@ -654,12 +659,14 @@ if (map) {
   let scale = 1
   const expanded = document.createElement('dialog')
   expanded.className = 'map-dialog'
+  expanded.setAttribute('aria-label', 'Route map')
   document.body.append(expanded)
   const holder = map.parentElement
   const expand = controls.find((c) => c.dataset.name === 'Expand map')
   expanded.onclose = () => {
     holder.prepend(map)
     expand.firstElementChild?.nextElementSibling?.replaceChildren('Expand map')
+    expand.ariaLabel = 'Expand map'
     expand.focus()
   }
   for (const button of [
@@ -682,6 +689,7 @@ if (map) {
           else {
             expanded.append(map)
             $('.copy', button).textContent = 'Close map'
+            button.ariaLabel = 'Close map'
             expanded.showModal()
           }
           break
