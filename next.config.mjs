@@ -1,3 +1,6 @@
+import imageVersions from './data/image-versions.json' with { type: 'json' }
+import imageWidths from './data/sizes.json' with { type: 'json' }
+
 const security = [
   ['X-Content-Type-Options', 'nosniff'],
   ['X-Frame-Options', 'DENY'],
@@ -9,7 +12,7 @@ if (process.env.VERCEL_ENV === 'preview') security.push({ key: 'X-Robots-Tag', v
 export default {
   trailingSlash: true, devIndicators: false, poweredByHeader: false, experimental: {cpus:3},
   async redirects() {
-    return Object.entries({
+    const routeRedirects = Object.entries({
       '/about-us/':'/about/',
       '/destinations/serengeti-national-park/':'/destinations/serengeti/',
       '/destinations/tarangire-national-park/':'/destinations/tarangire/',
@@ -21,6 +24,15 @@ export default {
       '/sitemap_index.xml':'/sitemap.xml',
       '/wp-sitemap.xml':'/sitemap.xml',
     }).map(([source,destination])=>({source,destination,permanent:true}))
+    const imageRedirects = Object.entries(imageVersions).flatMap(([previous, current]) => {
+      const folders = imageWidths[current] ? ['', '480/', '800/'] : ['']
+      return folders.map(folder => ({
+        source: '/media/' + folder + previous,
+        destination: '/media/' + folder + current,
+        permanent: true,
+      }))
+    })
+    return [...routeRedirects, ...imageRedirects]
   },
   async headers() {
     return process.env.NODE_ENV === 'development' ? [] : [

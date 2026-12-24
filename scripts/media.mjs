@@ -1,8 +1,10 @@
 import fs from 'node:fs'
 import sharp from 'sharp'
+import imageVersions from '../data/image-versions.json' with { type: 'json' }
 const root = '.work/source/'
 for (const file of fs.readdirSync(root)) {
-  const dest = 'public/media/' + file.replace('.png', '.webp')
+  const name = file.replace('.png', '.webp')
+  const dest = 'public/media/' + (imageVersions[name] || name)
   if (fs.existsSync(dest)) continue
   try {
     if (file.endsWith('.svg')) fs.copyFileSync(root + file, dest)

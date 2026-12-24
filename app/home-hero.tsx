@@ -6,7 +6,7 @@ export function HeroOpening() {
     <div className="safari-opening" aria-hidden="true">
       <picture>
         <source media="(max-width:699px)" srcSet="/media/serengeti-mobile-poster.webp" />
-        <img className="opening-scene" src="/media/serengeti-wide-poster.webp" alt="" />
+        <img className="opening-scene" src="/media/serengeti-wide-poster.webp" fetchPriority="high" alt="" />
       </picture>
       <svg width="100%" height="100%">
         <defs>

@@ -126,7 +126,11 @@ function font(f) {
 }
 const miss = new Set(),
   unused = new Set(fs.readdirSync('public/media'))
-const url = (v) => v?.replace('.png', '.webp')
+const imageVersions = JSON.parse(fs.readFileSync('data/image-versions.json', 'utf8'))
+const url = (v) => {
+  const name = v?.replace('.png', '.webp')
+  return imageVersions[name] || name
+}
 function tree({ rows, dict }, page) {
   const nodes = []
   let question = 0,

@@ -13,7 +13,7 @@ export const planner = {
   path: '/plan-your-trip',
   title: 'Plan your Tanzania safari',
   description: 'Choose your safari, Kilimanjaro trek or Zanzibar stay and share your dates, group and budget with our team in Arusha.',
-  image: 'a1971bcc9c44ffcc.webp',
+  image: 'a1971bcc9c44ffcc-v2.webp',
 }
 
 const groups = [
@@ -22,14 +22,14 @@ const groups = [
     title: 'Tanzania safaris',
     description:
       'Choose a short stay in one park or follow a longer route from Lake Eyasi to the Serengeti, Ngorongoro and Tarangire.',
-    image: '9f70f37def8e226e.webp',
+    image: '9f70f37def8e226e-v2.webp',
   },
   {
     path: '/mt-kilimanjaro',
     title: 'Kilimanjaro routes',
     description:
       'Compare six ways up Kilimanjaro, from nights in the Marangu huts to a long traverse of the northern slopes.',
-    image: 'fe4e8edc5ea79969.webp',
+    image: 'fe4e8edc5ea79969-v2.webp',
   },
   {
     path: '/day-trips',
@@ -51,14 +51,14 @@ const experiences = {
   title: 'Safari experiences',
   description:
     'Spend a morning looking for birds, follow the big cats with a camera or add a few nights on the coast.',
-  image: '3131b838b69206bc.webp',
+  image: '3131b838b69206bc-v2.webp',
 }
 const field = {
   path: '/gallery/from-the-field',
   title: 'From the field',
   description:
     'Wildlife and landscapes from the NC Safaris photo collection. Select a photograph to see it in full.',
-  image: '9c470015899ec19e.webp',
+  image: '9c470015899ec19e-v2.webp',
 }
 const siteMap = {
   path: '/sitemap',
@@ -223,7 +223,7 @@ function TripPage({ trip: t }: { trip: Trip }) {
           <img
             src={
               '/media/' +
-              (t.category === 'mt-kilimanjaro' ? '139e431a389a7344.webp' : '7ac4a7411832fc62.webp')
+              (t.category === 'mt-kilimanjaro' ? '139e431a389a7344.webp' : '7ac4a7411832fc62-v2.webp')
             }
             alt={t.category === 'mt-kilimanjaro' ? 'Snow on the summit' : 'NC Safaris guide with guests'}
           />

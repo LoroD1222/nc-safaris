@@ -3,11 +3,11 @@ import { useState } from 'react'
 import './serengeti-gallery.css'
 
 const photos = [
-  ['4a80aa5170fad1fc', 'Lions next to our jeep', '125.12%', '-25.02%', '181.82%', '133.93%', '0%', '-24.11%'],
-  ['f3146becf110b3b9', 'Wildebeest at the river', '125.12%', '-6.26%', '142.86%', '105.23%', '-7.14%', '-5.23%'],
-  ['a05b64830bd5ce42', 'Lionesses on the road', '249.93%', '-69.98%', '105.26%', '154.89%', '0%', '-46.47%'],
-  ['85c7eeadadef521d', 'Balloon over the plains', '250.23%', '-50.05%', '125%', '184.15%', '-18.75%', '-36.83%'],
-  ['8e7ce86235664585', 'Zebra in the evening light', '348.96%', '-157.03%', '117.65%', '241.7%', '0%', '-132.94%'],
+  ['4a80aa5170fad1fc-v2', 'Lions next to our jeep', '125.12%', '-25.02%', '181.82%', '133.93%', '0%', '-24.11%'],
+  ['f3146becf110b3b9-v2', 'Wildebeest at the river', '125.12%', '-6.26%', '142.86%', '105.23%', '-7.14%', '-5.23%'],
+  ['a05b64830bd5ce42-v2', 'Lionesses on the road', '249.93%', '-69.98%', '105.26%', '154.89%', '0%', '-46.47%'],
+  ['85c7eeadadef521d-v2', 'Balloon over the plains', '250.23%', '-50.05%', '125%', '184.15%', '-18.75%', '-36.83%'],
+  ['8e7ce86235664585-v2', 'Zebra in the evening light', '348.96%', '-157.03%', '117.65%', '241.7%', '0%', '-132.94%'],
 ]
 
 export function SerengetiGallery(){

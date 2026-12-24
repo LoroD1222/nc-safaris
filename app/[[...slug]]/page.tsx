@@ -40,7 +40,7 @@ async function content({ params }: Props) {
   const page = pages.find((p) => p.path === (entry ? '/safaris' : path))
   if (!page) notFound()
   const root: Layer = JSON.parse(fs.readFileSync('data/' + page.id.replace(':', '-') + '.json', 'utf8'))
-  const image = root.children.find((c) => c.name === 'Hero')?.file || '4a80aa5170fad1fc.webp'
+  const image = root.children.find((c) => c.name === 'Hero')?.file || '4a80aa5170fad1fc-v2.webp'
   return { ...page, ...entry, entry, root, image: entry?.image || image, url: base + path + (path === '/' ? '' : '/') }
 }
 export async function generateMetadata(props: Props) {

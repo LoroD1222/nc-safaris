@@ -1,19 +1,19 @@
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min';
 
 export const experiences = {
-  safari: { label: 'Wildlife safari', photo: '/media/a1971bcc9c44ffcc.webp' },
-  kilimanjaro: { label: 'Kilimanjaro trek', photo: '/media/fe4e8edc5ea79969.webp' },
-  zanzibar: { label: 'Zanzibar beach', photo: '/media/321cb03056309b27.webp' },
-  other: { label: 'Other tours', photo: '/media/85c7eeadadef521d.webp' },
+  safari: { label: 'Wildlife safari', photo: '/media/a1971bcc9c44ffcc-v2.webp' },
+  kilimanjaro: { label: 'Kilimanjaro trek', photo: '/media/fe4e8edc5ea79969-v2.webp' },
+  zanzibar: { label: 'Zanzibar beach', photo: '/media/321cb03056309b27-v2.webp' },
+  other: { label: 'Other tours', photo: '/media/85c7eeadadef521d-v2.webp' },
 } as const;
 
 export type Experience = keyof typeof experiences;
 
 export const parties = [
-  { value: 'solo', label: 'Solo', photo: '/media/f131cc24760bfd2f.webp' },
+  { value: 'solo', label: 'Solo', photo: '/media/f131cc24760bfd2f-v2.webp' },
   { value: 'partner', label: 'With a partner', photo: '/media/d0ff303d841709c3.webp' },
-  { value: 'family', label: 'As a family', photo: '/media/0b562516adea7f97.webp' },
-  { value: 'group', label: 'With a group', photo: '/media/ff4c20a3073ac726.webp' },
+  { value: 'family', label: 'As a family', photo: '/media/0b562516adea7f97-v2.webp' },
+  { value: 'group', label: 'With a group', photo: '/media/ff4c20a3073ac726-v2.webp' },
 ] as const;
 
 export const durationOptions: Record<Experience, readonly (readonly [string, string])[]> = {

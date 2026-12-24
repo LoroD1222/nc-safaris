@@ -27,11 +27,15 @@ document.addEventListener('keydown', (e) => {
 
 const opening = $('.safari-opening')
 if (opening) {
+  let posterTimeout
   const finish = () => {
     if (opening.hidden) return
+    clearTimeout(posterTimeout)
+    opening.classList.remove('preparing')
     opening.hidden = true
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
+    opening.removeEventListener('pointerdown', skip)
     opening.dispatchEvent(new Event('openingend'))
   }
   const skip = () => {
@@ -45,6 +49,17 @@ if (opening) {
     document.addEventListener('focusin', skip)
     opening.addEventListener('pointerdown', skip, { once: true })
     entrance.finished.then(finish, skip)
+    const poster = $('.opening-scene', opening)
+    if (!poster.complete) {
+      opening.classList.add('preparing')
+      const reveal = () => {
+        clearTimeout(posterTimeout)
+        opening.classList.remove('preparing')
+      }
+      // Hold the reveal briefly on a cold load so the windows have a photo to open onto.
+      posterTimeout = setTimeout(reveal, 1400)
+      poster.decode().then(reveal, reveal)
+    }
   }
 }
 
