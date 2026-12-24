@@ -2527,6 +2527,82 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 }
 
 @media (width < 1024px) {
+  main > #s24-80 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px 12px;
+    width: calc(100% - 20px) !important;
+    margin: 10px auto 0 !important;
+    padding: 10px;
+    border-radius: 20px !important;
+  }
+
+  #s24-80 > .layer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    width: auto !important;
+    height: auto !important;
+    padding: 6px;
+    zoom: 1;
+  }
+
+  #s24-80 > .layer > [data-name='Icon'] {
+    position: relative;
+    inset: auto;
+    flex: 0 0 20px;
+    height: 20px !important;
+  }
+
+  #s24-80 > .layer > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    font-size: clamp(13px, 2.7vw, 15px) !important;
+    line-height: 1.25 !important;
+    white-space: normal;
+  }
+
+  #s24-80 > .layer:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding: 9px 6px;
+    border-radius: 12px;
+    background: #fff3e8;
+  }
+
+  #s24-80 > .layer:last-child > .copy {
+    font-weight: 700 !important;
+  }
+}
+
+@media (700px <= width < 1024px) {
+  main > #s24-80 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #s24-80 > .layer {
+    flex-direction: column;
+    padding: 9px 6px;
+  }
+
+  #s24-80 > .layer > [data-name='Icon'] {
+    width: 20px !important;
+  }
+
+  #s24-80 > .layer > .copy {
+    text-align: center !important;
+  }
+
+  #s24-80 > .layer:last-child {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (width < 1024px) {
   main > [data-section='Testimonials'].section {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
