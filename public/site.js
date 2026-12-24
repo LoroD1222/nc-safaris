@@ -642,6 +642,17 @@ document.addEventListener('click', (e) => {
     case 'slide':
       advance(b, +value)
       break
+    case 'testimonial-scroll': {
+      const rail = document.getElementById(b.getAttribute('aria-controls'))
+      const max = rail.scrollWidth - rail.clientWidth
+      if (max <= 0) break
+      const forward = Number(value) > 0
+      const step = $('.card', rail).getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap)
+      const start = rail.scrollLeft
+      const next = forward ? (start >= max - 2 ? 0 : start + step) : (start < 2 ? max : start - step)
+      rail.scrollTo({ left: next, behavior: reduceMotion.matches ? 'instant' : 'smooth' })
+      break
+    }
     case 'Previous trips':
     case 'Next trips': {
       const max = tripRail.scrollWidth - tripRail.clientWidth,

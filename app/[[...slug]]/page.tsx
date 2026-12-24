@@ -209,8 +209,13 @@ export default async function Page(props: Props) {
       ...extra,
     } as CSSProperties
     const classes = ['layer']
-    const rail = name === 'Animals' || name === 'Animal guide'
-    if (rail) aria = 'Wildlife photos'
+    const testimonialRail = name === 'Reviews' && area === 'Testimonials'
+    const wildlifeRail = name === 'Animals' || name === 'Animal guide'
+    if (testimonialRail) {
+      classes.push('testimonial-rail')
+      aria = 'Guest reviews'
+    }
+    if (wildlifeRail) aria = 'Wildlife photos'
     if (name === 'Portrait') classes.push('guide-photo')
     if (top) {
       tag = name === 'Footer' ? 'footer' : 'section'
@@ -471,6 +476,19 @@ export default async function Page(props: Props) {
       )
     if (name === 'Trips' && area === 'Safaris')
       children.push(<ExtraClimbs key="extra-climbs" />)
+    if (name === 'More reviews' && area === 'Testimonials')
+      children.push(
+        <div key="controls" className="testimonial-controls" role="group" aria-label="Browse guest reviews">
+          <button type="button" aria-label="Previous guest review" aria-controls="testimonial-reviews"
+            data-action="testimonial-scroll" data-value="-1">
+            <img src="/media/10121b6ea89b6780.svg" alt="" width="18" height="18" />
+          </button>
+          <button type="button" aria-label="Next guest review" aria-controls="testimonial-reviews"
+            data-action="testimonial-scroll" data-value="1">
+            <img src="/media/f8b4b7cbdacd2499.svg" alt="" width="18" height="18" />
+          </button>
+        </div>,
+      )
     if (name === 'Tabs')
       children.push(
         <span key="empty" className="empty" role="status" hidden>
@@ -484,7 +502,7 @@ export default async function Page(props: Props) {
       tag,
       {
         key: n.id,
-        id: top ? slug(n.id) : undefined,
+        id: top ? slug(n.id) : testimonialRail ? 'testimonial-reviews' : undefined,
         className: classes.join(' '),
         style,
         'data-name': name,
@@ -496,8 +514,8 @@ export default async function Page(props: Props) {
         'data-photos': n.photos?.join(','),
         'data-descriptions': n.photos && JSON.stringify(n.photos.map(file=>descriptions[file] || '')),
         'aria-label': aria || undefined,
-        role: rail ? 'region' : undefined,
-        tabIndex: rail ? 0 : undefined,
+        role: testimonialRail || wildlifeRail ? 'region' : undefined,
+        tabIndex: wildlifeRail ? 0 : undefined,
         rel: href?.startsWith('https://') ? 'noopener noreferrer' : undefined,
         'aria-pressed': action === 'tab' ? name.includes('active') : undefined,
         href,
