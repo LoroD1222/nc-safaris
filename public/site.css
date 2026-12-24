@@ -275,6 +275,9 @@ select {
   height: auto !important;
   white-space: normal;
 }
+#s121-1460 [data-name='Place / Zanzibar'] [data-name='What it is known for'] {
+  text-wrap: balance;
+}
 #s121-1565 [data-name^='Park /'] > [data-name='Open'] {
   outline: none;
 }
