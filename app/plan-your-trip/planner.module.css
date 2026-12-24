@@ -153,6 +153,7 @@ main:has(> .header) {
 .error { max-width: 42rem; margin: 1.5rem auto 0; padding: .8rem 1rem; border: 1px solid #ad4d32; border-radius: .75rem; background: #fff4eb; color: #7d2b16; }
 .error a { display: inline-block; margin-top: .4rem; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
 .help { margin-top: 1.75rem; color: var(--ink-body); text-align: center; }
+.help a { display: inline-block; }
 .help a { color: var(--accent-small); font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
 
 @media (hover: hover) and (pointer: fine) {

@@ -1,0 +1,38 @@
+.park-gallery { position:absolute; left:632px; top:0; width:724px; container-type:inline-size; font-weight:700; line-height:1.3 }
+.park-view { position:relative; aspect-ratio:724/434 }
+.park-view > img:not(.park-corner) { position:absolute; left:0; width:100%; clip-path:inset(0); }
+.park-view { overflow:hidden; border-radius:36px }
+.park-view > img[aria-hidden=true] { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .park-view > img[aria-hidden] { transition:opacity .35s ease }
+}
+.park-view > div { position:absolute; inset:0; background:linear-gradient(transparent 62%,#1717179e) }
+.park-view strong { position:absolute; bottom:26px; left:30px; font-size:20px; color:white }
+.park-view span { position:absolute; top:24px; left:24px; border-radius:18px; background:white; padding:7px 14px; font-size:15px }
+.park-corner { position:absolute; bottom:-3px; right:-3px }
+.park-view button,.park-thumbs a img { display:grid; place-items:center; background:#f6c79c; border-radius:50% }
+.park-view button { position:absolute; right:0; bottom:0; width:54px; height:54px }
+.park-view button:first-of-type { right:62px; background:#fde9d8 }
+.park-gallery button:focus-visible { outline-offset:-4px }
+.park-thumbs { margin-top:14px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12.8px }
+.park-thumbs > * { position:relative; border-radius:22px; overflow:hidden; aspect-ratio:110/112; background:white }
+.park-thumbs button > img { position:absolute }
+.park-thumbs [aria-pressed=true]::after { content:''; position:absolute; inset:0; border:4px solid #d8824a; border-radius:inherit }
+.park-thumbs a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-size:15px; text-decoration:none }
+.park-thumbs a img { padding:11px }
+@media(max-width:1100px){
+  .park-gallery { position:relative; left:auto; width:min(724px,100%); margin:auto }
+}
+@container(max-width:590px) {
+  .park-view { border-radius:20px }
+  .park-view span { top:12px; left:12px; font-size:13px; padding:5px 10px }
+  .park-view strong { left:14px; right:112px; bottom:12px; font-size:clamp(14px,4cqw,18px); text-shadow:0 1px 3px #171717 }
+  .park-view .park-corner { width:129px; height:80px }
+  .park-view button { width:44px; height:44px }
+  .park-view button:first-of-type { right:50px }
+  .park-thumbs { gap:5px; margin-top:8px }
+  .park-thumbs > * { border-radius:10px; min-height:48px }
+  .park-thumbs a { font-size:11px; gap:1px; text-align:center }
+  .park-thumbs a img { display:none }
+  .park-thumbs [aria-pressed=true]::after { border-width:2px }
+}

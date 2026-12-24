@@ -59,6 +59,10 @@ main {
 .copy {
   white-space: pre-wrap;
 }
+.copy:is(h1, h2, h3),
+[data-section='Testimonials'] .copy {
+  text-rendering: geometricPrecision;
+}
 .art,
 .art > span,
 .art > img {
@@ -1473,7 +1477,7 @@ form [role='status'] {
 }
 
 @media (min-width: 1101px) {
-  .art > img[src*='3896c4'] {
+  .art > img:is([src*='3896c4'],[src*='a3889b88']) {
     width: 100% !important;
     height: 100% !important;
     inset: 0 !important;
@@ -1594,7 +1598,6 @@ form [role='status'] {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  font-size: 14px !important;
 }
 [data-name='Request details'] {
   text-decoration: underline;
@@ -1779,7 +1782,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   color: white;
   border-radius: 24px;
 }
-[data-page='/'] [data-name='Hero'] > .art > span {
+[data-page='/'] [data-name='Hero'] > .art > .hero-film.started ~ span {
   background-image: linear-gradient(90deg, #0e0b0680, transparent 65%),linear-gradient(0deg,#100c08b3,transparent 65%),linear-gradient(#fff7,transparent 21%) !important;
 }
 @media (max-width:699px) {
@@ -1787,6 +1790,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   [data-page='/'] [data-name='Hero'] > .art:after {
     background:linear-gradient(#fff6,transparent 18%,transparent 28%,#0f0905a8 63%,#0f090591);
   }
+  [data-page='/'] [data-name='Hero'] > .art > .hero-film.started ~ span,
   [data-page='/'] [data-name='Hero'] > .art > span {
     background-image:linear-gradient(90deg,#0c080326,transparent),linear-gradient(0deg,#100c084d,transparent 72%) !important;
   }
@@ -1794,7 +1798,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce) {
   .hero-film { transition:none }
 }
-[data-page='/'] [data-name='Hero'] > .art::before {
+[data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started)::before {
   content:'';
   position:absolute;
   z-index:1;
@@ -1802,7 +1806,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   background:radial-gradient(ellipse 390px 175px at 120px 36px,#fff7eec7,transparent);
 }
 @media(max-width: 699px) {
-  [data-page='/'] [data-name='Hero'] > .art::before {
+  [data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started)::before {
     background:radial-gradient(ellipse 210px 100px at 65px 38px,#fff7eeb3,transparent);
   }
   [data-page='/'] [data-name='Hero'] > .art {background:#231d14}

@@ -533,6 +533,8 @@ document.addEventListener('click', (e) => {
   const { action, value } = b.dataset
   switch (action) {
     case 'plan':
+      // A collapsed contact link cannot receive the native dialog's return focus.
+      if (nav.contains(b) && menu.offsetWidth) menu.focus({ preventScroll: true })
       plan(value)
       break
     case 'tab':

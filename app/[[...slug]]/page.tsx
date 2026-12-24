@@ -7,6 +7,7 @@ import pages from '../../data/pages.json'
 import { library, LibraryPage, tripFor, ExploreLinks, planner } from '../library'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
+import { SerengetiGallery } from '../serengeti-gallery'
 
 type Layer = {
   name: string
@@ -163,6 +164,7 @@ export default async function Page(props: Props) {
     variant = false,
   ): ReactNode {
     const { name, children: kids } = n
+    if (n.id === '122:1605') return <SerengetiGallery key={n.id}/>
     const top = level === 0
     const isText = !!n.runs,
       size = Number(n.style.fontSize || 0)
@@ -458,6 +460,7 @@ export default async function Page(props: Props) {
         className: classes.join(' '),
         style,
         'data-name': name,
+        'data-node-id': isText || href || action ? n.id : undefined,
         'data-section': top ? name : undefined,
         'data-action': action || undefined,
         'data-value': value || undefined,
@@ -510,7 +513,7 @@ export default async function Page(props: Props) {
           {render(sections.find(s=>s.name==='Footer')!, '', 'Footer', false, 0, {top:0,left:0})}
         </> : sections.map((n, i) =>
           n.name==='Footer' ? [
-            <ExploreLinks key="explore"/>,
+            <ExploreLinks key="explore" gap={n.y - sections[i-1].y - sections[i-1].h}/>,
             render(n,'',n.name,false,0,{top:0,left:0,marginLeft:n.x})
           ] : render(n, '', n.name, false, 0, {
             top: 0,

@@ -14,6 +14,16 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+@media (min-width: 1101px) {
+  main > .section + .explore-links {
+    min-height: var(--footer-gap);
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    color: #713b1c;
+    background: transparent;
+  }
+}
 .all-trips {
   margin-right: 30px;
 }
@@ -341,7 +351,12 @@
     display: block;
   }
   .journey-layout aside {
-    display: none;
+    position: static;
+    max-width: 580px;
+    margin: 32px auto 0;
+  }
+  .journey-layout aside img {
+    height: clamp(168px, 52vw, 260px);
   }
   .trip-scroll a {
     font-size: 16px;
