@@ -81,6 +81,10 @@ main {
   border-radius: inherit;
   pointer-events: none;
 }
+.art[style*="--placeholder"] > img {
+  /* The placeholder shares the final image's crop and position. */
+  background: var(--placeholder) center / cover no-repeat;
+}
 [data-name^='Brush edge'] {
   pointer-events: none;
 }
@@ -104,6 +108,10 @@ main {
 }
 .questions {
   height: auto !important;
+}
+[data-name='Tripadvisor rating'] {
+  /* Allow the Caprasimo score's ink to extend past its 73px line box. */
+  overflow: visible !important;
 }
 details {
   background: white;
@@ -275,7 +283,7 @@ html {
   outline: 3px solid #176580;
   outline-offset: 3px;
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main {
     zoom: 1;
     width: 100%;
@@ -420,7 +428,7 @@ html {
 .card:active {
   translate: none;
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   .copy > span {
     font-size: inherit !important;
     line-height: inherit !important;
@@ -433,7 +441,7 @@ html {
     justify-content: flex-start;
   }
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main {
     --space: clamp(16px, 4vw, 38px);
     --available: calc(100cqw - var(--space) * 2);
@@ -876,7 +884,7 @@ html {
     order: -2;
   }
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main
     .section
     .wide:not(
@@ -1018,7 +1026,7 @@ html {
     height: auto !important;
   }
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main .section .layer.copy:is(h3, h2, h1) {
     white-space: pre-line;
   }
@@ -1087,7 +1095,7 @@ html {
     display: none;
   }
 }
-@media (min-width: 700px) and (max-width: 1100px) {
+@media (min-width: 700px) and (width < 1024px) {
   main
     .section
     :is(
@@ -1139,7 +1147,7 @@ html {
 .art > img[src*='c10a83'] {
   object-fit: fill;
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main .section .carousel [data-name='Location caption'] {
     bottom: 22px !important;
     top: auto !important;
@@ -1323,7 +1331,7 @@ form [role='status'] {
 [role='button'] {
   cursor: pointer;
 }
-@media (min-width: 1101px) {
+@media (min-width: 1024px) {
   .filtered,
   .filtered > [data-name='Reviews'] {
     height: auto !important;
@@ -1376,7 +1384,7 @@ form [role='status'] {
     width: 100%;
   }
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   .filtered .listing > [data-name='Row'] {
     display: contents !important;
   }
@@ -1427,7 +1435,7 @@ form [role='status'] {
       translate 0.28s,
       visibility 0.28s;
   }
-  @media (max-width: 1100px) {
+  @media (width < 1024px) {
     .nav:not(.open) > [data-name='Links (glass)'] {
       translate: 0 -9px;
     }
@@ -1479,7 +1487,7 @@ form [role='status'] {
   }
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1024px) {
   .art > img:is([src*='3896c4'],[src*='a3889b88']) {
     width: 100% !important;
     height: 100% !important;
@@ -1487,7 +1495,7 @@ form [role='status'] {
     object-fit: fill;
   }
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   main .section[data-name='Getting there'] :is([data-name^='By '], [data-name='Where to stay']):not(.copy) {
     display: flex;
     align-items: flex-start;
@@ -1603,13 +1611,14 @@ form [role='status'] {
   height: 100% !important;
 }
 [data-name='Request details'] {
+  color: #ac480c !important;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 .copy[data-name='TATO member'] {
   width: 180px !important;
 }
-@media (max-width: 1100px) {
+@media (width < 1024px) {
   .nav > [data-name='Links (glass)'] {
     max-height: calc(100dvh - 110px);
     overflow-y: auto !important;
@@ -1712,18 +1721,6 @@ form [role='status'] {
   }
 }
 
-/* Keep decorative score graphics out of the live review summaries. */
-[data-name='Tripadvisor badge'] [data-name='Bubbles'],
-[data-name='Tripadvisor rating'] [data-name='Bubbles'],
-[data-name='Tripadvisor'] [data-name='Five out of five'],
-[data-name='Fact / 5.0'] [data-name='Five out of five'] {display:none}
-main .copy[data-name='5.0'] {font-size: 36px !important; width: 109px !important; line-height:1.02 !important}
-main [data-name='Tripadvisor badge'] .copy[data-name='5.0'],
-main [data-name='Fact / 5.0'] .copy[data-name='5.0'] {font-size:32px !important}
-main [data-name='Tripadvisor rating'] .copy[data-name='5.0'],
-main [data-name='Ratings'] .copy[data-name='5.0'] {display:grid; align-items:center}
-main [data-name='Tripadvisor rating'] [data-name='Source'],
-main [data-name='Tripadvisor'] [data-name='28 reviews on Tripadvisor'] {top: 50% !important; transform:translateY(-50%)}
 main .section[data-name='CTA'] > [data-name='Text'] {overflow:visible !important}
 @media (max-width: 400px) {
   main .section [data-name^='Season /'] [data-name='Tag']:not(.copy) {

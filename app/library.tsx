@@ -92,10 +92,9 @@ export function tripFor(name: string) {
   const key = name.split(' / ')[1]
   return trips.find((t) => t.title === key || t.title === key + ' route')
 }
-export function ExploreLinks({ gap }: { gap?: number }) {
+export function ExploreLinks() {
   return (
-    <nav className="explore-links" aria-label="More from NC Safaris"
-      style={gap ? { '--footer-gap': gap + 'px' } as React.CSSProperties : undefined}>
+    <nav className="explore-links" aria-label="More from NC Safaris">
       {[directory, groups[2], groups[1], experiences, field, siteMap].map((g) => (
         <a key={g.path} href={g.path + '/'}>
           {g.title} ↗

@@ -357,6 +357,17 @@ if (tripRail) {
   window.addEventListener('pointerup', () => (start = null))
 }
 const destinations = $('.carousel')
+// Request the upcoming homepage sections before a quick scroll exposes them.
+if (destinations && !navigator.connection?.saveData) {
+  const upcoming = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      upcoming.unobserve(entry.target)
+      entry.target.loading = 'eager'
+    }
+  }, {rootMargin: '2800px 0px'})
+  for (const img of $$('main[data-page="/"] .art[style*="--placeholder"] > img')) upcoming.observe(img)
+}
 if (destinations) {
   const slides = Array.from(destinations.children)
   const center = slide => $('[data-name*="(active)"]', slide)
@@ -369,7 +380,7 @@ if (destinations) {
   // Let the hero load first. Warm the two neighbouring slides as the gallery approaches.
   function warmNeighbours() {
     if (navigator.connection?.saveData) return
-    const compact = matchMedia('(max-width: 1100px)').matches
+    const compact = matchMedia('(width < 1024px)').matches
     for (const step of [-1, 1]) {
       const next = slides[adjacent(step)]
       for (const img of $$('img', compact ? center(next) : next)) img.loading = 'eager'

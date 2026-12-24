@@ -1,4 +1,5 @@
 import descriptions from '../../data/descriptions.json'
+import homePreviews from '../../data/home-previews.json'
 import sizes from '../../data/sizes.json'
 import fs from 'node:fs'
 import { notFound } from 'next/navigation'
@@ -334,6 +335,8 @@ export default async function Page(props: Props) {
     const children: ReactNode[] = []
     if (n.file) {
       const original = (sizes as Record<string, number>)[n.file]
+      const preview = page.path === '/' && (homePreviews as Record<string, string>)[n.file]
+      const slot = Math.ceil(n.w * Math.max(1, parseFloat(String(n.crop?.width || 100)) / 100))
       const responsive =
         original && !n.photos
           ? {
@@ -343,9 +346,9 @@ export default async function Page(props: Props) {
               sizes:
                 '(max-width: 600px) ' +
                 (name === 'Hero' || name === 'CTA' ? '790px' : '460px') +
-                ', (max-width: 1100px) 800px, ' +
-                Math.ceil(n.w * Math.max(1, parseFloat(String(n.crop?.width || 100)) / 100)) +
-                'px',
+                ', (width < 1024px) 800px, ' +
+                (page.path === '/' ? `(max-width: 1512px) ${Math.ceil(slot * 100 / 1512)}vw, ` : '') +
+                slot + 'px',
             }
           : {}
       const alt = n.svg
@@ -363,7 +366,9 @@ export default async function Page(props: Props) {
                 : descriptions[n.file] || ''
       const homeHero = top && name === 'Hero' && page.path === '/'
       children.push(
-        <span className="art" key="art">
+        <span className="art" key="art" style={preview ? {
+          '--placeholder': `url(data:image/webp;base64,${preview})`,
+        } as CSSProperties : undefined}>
           <img
             {...responsive}
             alt={alt}
@@ -372,7 +377,8 @@ export default async function Page(props: Props) {
             height={Math.round(n.h)}
             style={n.crop}
             loading={
-              area === 'Hero' || name === 'Logo' || (n.y < 400 && area === 'Photos band') ? 'eager' : 'lazy'
+              area === 'Hero' || name === 'Logo' || (n.y < 400 && area === 'Photos band') ||
+              (page.path === '/' && n.svg && !variant) ? 'eager' : 'lazy'
             }
             fetchPriority={name === 'Hero' ? 'high' : 'auto'}
           />
@@ -393,11 +399,6 @@ export default async function Page(props: Props) {
       ))
       const replacements: Record<string, string> = {
         'Showing 9 of 13 trips': 'Showing 9 trips',
-        '5.0': 'Read',
-        '28 reviews on Tripadvisor': 'reviews on Tripadvisor',
-        'from 28 reviews': 'guest reviews',
-        'Read all 28 reviews': 'Read all reviews',
-        'Read all 28 on Tripadvisor': 'Read on Tripadvisor',
         'Real reviews from people who came on safari with us.': 'Selected guest reviews from Tripadvisor.',
       }
       if (area === 'Routes' || page.path === '/destinations/kilimanjaro') {
@@ -512,10 +513,7 @@ export default async function Page(props: Props) {
           <ExploreLinks/>
           {render(sections.find(s=>s.name==='Footer')!, '', 'Footer', false, 0, {top:0,left:0})}
         </> : sections.map((n, i) =>
-          n.name==='Footer' ? [
-            <ExploreLinks key="explore" gap={n.y - sections[i-1].y - sections[i-1].h}/>,
-            render(n,'',n.name,false,0,{top:0,left:0,marginLeft:n.x})
-          ] : render(n, '', n.name, false, 0, {
+          render(n, '', n.name, false, 0, {
             top: 0,
             left: 0,
             marginTop: n.y - (i ? sections[i - 1].y + sections[i - 1].h : 0),
