@@ -252,8 +252,31 @@ select {
 }
 /* Keep the Figma accent close to the original while meeting contrast on white. */
 #s89-235 [data-name='Stay title'] span:last-child,
-#s113-769 [data-name='Plan your trip with us'] span:last-child {
+#s113-769 [data-name='Plan your trip with us'] span:last-child,
+#s121-1565 [data-name='Which park suits you?'] span:last-child,
+#s121-1615 [data-name='Plan your trip with us'] span:last-child {
   color: #d57f4a !important;
+}
+#s121-1460 [data-name='Caption'] > .copy,
+#s121-1565 :is([data-name='Park'], [data-name='Drive']) .copy,
+#s121-1615 [data-name='Our team is in Arusha'] {
+  text-rendering: geometricPrecision;
+}
+#s121-1460 [data-name='Place / Zanzibar'] > [data-name='Caption'] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 280px !important;
+}
+#s121-1460 [data-name='Place / Zanzibar'] > [data-name='Caption'] > .copy {
+  position: static;
+  width: auto !important;
+  height: auto !important;
+  white-space: normal;
+}
+#s121-1565 [data-name^='Park /'] > [data-name='Open'] {
+  outline: none;
 }
 [hidden] {
   display: none !important;
@@ -1446,6 +1469,9 @@ form [role='status'] {
     gap: 48px;
     padding-top: 134px;
   }
+  #s121-1460.filtered .listing {
+    padding-top: 80px;
+  }
   .filtered [data-name='Tabs'] {
     z-index: 1;
   }
@@ -1477,6 +1503,91 @@ form [role='status'] {
   }
   dialog {
     padding: 22px;
+  }
+}
+@media (width < 1024px) {
+  #s121-1565 [data-name^='Park /'] {
+    display: grid;
+    grid-template-columns: minmax(76px, 30%) minmax(0, 1fr) 44px;
+    grid-template-areas: 'photo name name' 'months months months' 'drive drive open';
+    gap: 14px 12px;
+  }
+  #s121-1565 [data-name^='Park /'] > .layer {
+    zoom: 1;
+  }
+  #s121-1565 [data-name^='Park /'] > [data-name='Photo'] {
+    grid-area: photo;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 190 / 116;
+    border-radius: 16px !important;
+  }
+  #s121-1565 [data-name^='Park /'] > :is([data-name='Park'], [data-name='Best months']) {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  #s121-1565 [data-name='Park'] {
+    grid-area: name;
+  }
+  #s121-1565 [data-name='Park'] > .copy,
+  #s121-1565 [data-name='Months text'] {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  #s121-1565 [data-name='Park'] > .copy:first-child {
+    font-size: clamp(20px, 4.7vw, 26px) !important;
+    margin-bottom: 3px;
+  }
+  #s121-1565 [data-name='Park'] > .copy:last-child {
+    font-size: 15px !important;
+  }
+  #s121-1565 [data-name='Best months'] {
+    grid-area: months;
+  }
+  #s121-1565 [data-name='Year'] {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 391px;
+    width: 100% !important;
+    height: auto !important;
+    margin-top: 6px;
+  }
+  #s121-1565 [data-name='Year'] > .layer {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+  #s121-1565 [data-name='Year'] .copy {
+    font-size: clamp(10px, 3vw, 13px) !important;
+  }
+  #s121-1565 [data-name='Drive'] {
+    grid-area: drive;
+    zoom: min(1, calc((var(--available) - 88px) / 230px));
+  }
+  #s121-1565 [data-name^='Park /'] > [data-name='Open'] {
+    grid-area: open;
+    width: 44px !important;
+    height: 44px !important;
+    display: grid;
+    place-items: center;
+  }
+  #s121-1565 [data-name='Open'] > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  main > #s121-1615.section {
+    --available: calc(100cqw - 2 * var(--space) - 32px);
+    width: calc(100% - 2 * var(--space)) !important;
+    margin: 20px auto 36px !important;
+    padding: 16px;
+    border-radius: 26px !important;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
