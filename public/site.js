@@ -261,7 +261,7 @@ function viewPhoto(index) {
   $('p', viewer).textContent = image.alt + ' · ' + (current + 1) + ' / ' + photos.length
   if (!viewer.open) viewer.showModal()
 }
-$$('[data-step]').forEach((b) => (b.onclick = () => viewPhoto(current + Number(b.dataset.step))))
+$$('[data-step]', viewer).forEach((b) => (b.onclick = () => viewPhoto(current + Number(b.dataset.step))))
 document.addEventListener('keydown', (e) => {
   if (viewer.open && ['ArrowLeft', 'ArrowRight'].includes(e.key))
     viewPhoto(current + (e.key === 'ArrowRight' ? 1 : -1))
@@ -288,9 +288,12 @@ const catalog = $(
   '[data-name="Safaris"]>[data-name="Trips"],[data-name="Review cards"],[data-name="Place cards"]',
 )
 const cards = catalog ? $$('.card', catalog) : []
+const pagination = $('.catalog-pagination')
+const pageSize = pagination ? Number(pagination.dataset.pageSize) : cards.length
+let catalogPage = 1
 const prices = cards.map((c) => Number(c.textContent.match(/From \$([0-9,]+)/)?.[1].replace(',', '')))
 const lengths = cards.map(c => {
-  const [, min, max] = c.textContent.match(/^(\d+)(?:[–-](\d+))? days/) || []
+  const [, min, max] = c.textContent.trim().match(/^(\d+)(?:[–-](\d+))? days/) || []
   return [Number(min), Number(max || min)]
 })
 const places = {
@@ -311,7 +314,7 @@ function matches(i, tab) {
   if (page === '/destinations') return [true, i < 5 && i !== 1, i === 5, i === 6][tab]
   const [kind, place, duration, cost] = fields
   const [min, max] = lengths[i]
-  const stops = places[cards[i].dataset.name.slice(7)] || ''
+  const stops = places[cards[i].dataset.name.slice(7)] || (i >= 7 ? 'Kilimanjaro' : '')
   return (
     type(tab) &&
     type(kind.selectedIndex) &&
@@ -320,7 +323,7 @@ function matches(i, tab) {
     [true, prices[i] < 1000, prices[i] >= 1000 && prices[i] <= 2000, prices[i] > 2000][cost.selectedIndex]
   )
 }
-function filter(tab = 0) {
+function filter(tab = 0, requestedPage = 1) {
   tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === tab)))
   const indices = cards.map((_, i) => i).filter((i) => matches(i, tab))
   if (sort?.selectedIndex === 1) {
@@ -328,26 +331,55 @@ function filter(tab = 0) {
     else indices.sort((i, j) => prices[i] - prices[j])
   }
   if (sort?.selectedIndex === 2) indices.sort((i, j) => lengths[i][0] - lengths[j][0])
-  const active = !!(tab || fields.some((f) => f.selectedIndex) || sort?.selectedIndex)
+  const totalPages = pagination ? Math.max(1, Math.ceil(indices.length / pageSize)) : 1
+  catalogPage = Math.min(totalPages, Math.max(1, requestedPage))
+  const start = (catalogPage - 1) * pageSize
+  const displayed = indices.slice(start, start + pageSize)
+  const active = !!(catalogPage > 1 || tab || fields.some((f) => f.selectedIndex) || sort?.selectedIndex)
   catalog.closest('.section').classList.toggle('filtered', active)
   catalog.classList.toggle('listing', active)
   cards.forEach((card, i) => {
-    card.hidden = !indices.includes(i)
-    card.style.order = String(indices.indexOf(i))
+    card.hidden = !displayed.includes(i)
+    card.style.order = String(displayed.indexOf(i))
   })
   const count = $('[data-name=Count]>.copy,[data-name="7 places"]')
   if (count)
     count.textContent =
       (page === '/safaris' ? 'Showing ' : '') +
-      indices.length +
+      displayed.length +
+      (totalPages > 1 ? ' of ' + indices.length : '') +
       (page === '/safaris' ? ' trip' : ' place') +
       (indices.length !== 1 ? 's' : '')
   $('.empty').hidden = !!indices.length
+  if (pagination) {
+    pagination.hidden = totalPages <= 1
+    for (const button of $$('[data-catalog-page]', pagination)) {
+      const number = Number(button.dataset.catalogPage)
+      button.hidden = number > totalPages
+      if (number === catalogPage) button.setAttribute('aria-current', 'page')
+      else button.removeAttribute('aria-current')
+    }
+    $('[data-catalog-step="-1"]', pagination).disabled = catalogPage === 1
+    $('[data-catalog-step="1"]', pagination).disabled = catalogPage === totalPages
+  }
   fields.forEach((field) => {
     const display = $('[data-name=Text]>.copy:last-child', field.parentElement)
     if (display) display.textContent = field.value
   })
 }
+pagination?.addEventListener('click', (event) => {
+  const button = event.target.closest('button')
+  if (!button || button.disabled) return
+  const next = button.dataset.catalogPage
+    ? Number(button.dataset.catalogPage)
+    : catalogPage + Number(button.dataset.catalogStep)
+  if (next === catalogPage) return
+  filter(fields[0].selectedIndex, next)
+  const count = $('[data-name="Count"]')
+  count.tabIndex = -1
+  count.focus({ preventScroll: true })
+  catalog.closest('.section').scrollIntoView({ block: 'start' })
+})
 if (sort) sort.onchange = () => filter(tabs.findIndex((t) => t.ariaPressed === 'true'))
 fields.forEach((field) => (field.onchange = () => filter(fields[0].selectedIndex)))
 const tripRail = $('[data-name="Trips slider (drag)"]')

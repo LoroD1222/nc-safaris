@@ -9,6 +9,7 @@ import { library, LibraryPage, tripFor, ExploreLinks, planner } from '../library
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
+import { CatalogPagination, catalogPageSize, catalogTripCount, ExtraClimbs } from '../safari-catalog'
 
 type Layer = {
   name: string
@@ -259,13 +260,7 @@ export default async function Page(props: Props) {
     }
     if (name.includes('(active)') && name.startsWith('Card /'))
       href = '/destinations/' + name.split(' ')[2].toLowerCase().replace('ngorongoro', 'ngorongoro-crater')
-    if (name === 'Page numbers')
-      return (
-        <div key={n.id} className="catalog-end">
-          {page.path==='/safaris'&&<a className="all-trips" href="/itineraries/">All itineraries ↗</a>}
-          <a href={'#' + slug(sections.find((s) => s.name === 'Filters')!.id)}>Back to filters ↑</a>
-        </div>
-      )
+    if (name === 'Page numbers' && page.path === '/safaris') return <CatalogPagination key={n.id} />
     if (name === 'Sort')
       return (
         <label key={n.id} className="layer sort" style={style}>
@@ -398,7 +393,7 @@ export default async function Page(props: Props) {
         </span>
       ))
       const replacements: Record<string, string> = {
-        'Showing 9 of 13 trips': 'Showing 9 trips',
+        'Showing 9 of 13 trips': `Showing ${catalogPageSize} of ${catalogTripCount} trips`,
         'Real reviews from people who came on safari with us.': 'Selected guest reviews from Tripadvisor.',
       }
       if (area === 'Routes' || page.path === '/destinations/kilimanjaro') {
@@ -442,8 +437,8 @@ export default async function Page(props: Props) {
           ☰
         </button>,
       )
-    if (name === 'Count' && page.path === '/safaris')
-      children.push(<a className="full-directory" key="directory" href="/itineraries/">All itineraries, climbs and day trips ↗</a>)
+    if (name === 'Trips' && area === 'Safaris')
+      children.push(<ExtraClimbs key="extra-climbs" />)
     if (name === 'Tabs')
       children.push(
         <span key="empty" className="empty" role="status" hidden>
@@ -461,6 +456,7 @@ export default async function Page(props: Props) {
         className: classes.join(' '),
         style,
         'data-name': name,
+        'aria-live': name === 'Count' && area === 'Safaris' ? 'polite' : undefined,
         'data-node-id': isText || href || action ? n.id : undefined,
         'data-section': top ? name : undefined,
         'data-action': action || undefined,

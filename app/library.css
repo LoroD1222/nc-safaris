@@ -9,13 +9,9 @@
   color: #f6c79c;
 }
 .explore-links a:hover,
-.journeys a:not(.layer):hover,
-.all-trips:hover {
+.journeys a:not(.layer):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.all-trips {
-  margin-right: 30px;
 }
 .journeys {
   background: #fff;
@@ -418,28 +414,8 @@
   }
 }
 
-.full-directory {
-  font-size: 17px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  pointer-events: auto;
-}
 .journey-hero .nav [data-name='Logo'] {
   filter: drop-shadow(0 0 10px #fff9);
-}
-@media (min-width: 1024px) {
-  .full-directory {
-    position: absolute;
-    left: 194px;
-    top: 1px;
-  }
-}
-@media (width < 1024px) {
-  .full-directory {
-    margin: 0 auto;
-    text-align: center;
-  }
 }
 @media (max-width: 760px) {
   .trip-scroll a {

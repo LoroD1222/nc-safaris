@@ -165,12 +165,95 @@ select {
   height: 100%;
   opacity: 0;
 }
-.catalog-end {
+.catalog-pagination {
   position: absolute;
-  bottom: 16px;
-  width: 100%;
-  text-align: center;
-  font-weight: bold;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+  height: 76px;
+}
+.catalog-pagination button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 3px 14px #59331417;
+}
+.catalog-pagination button[aria-current='page'],
+.catalog-pagination button:hover:not(:disabled) {
+  background: #f6c79c;
+}
+.catalog-pagination button:disabled {
+  cursor: default;
+}
+.extra-climb {
+  width: 420px;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 26px;
+  color: #fff;
+}
+.extra-climb > .art > span {
+  background: linear-gradient(0deg, #17130ee8, transparent 65%);
+}
+.climb-days {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: #fff;
+  color: #171717;
+  font-weight: 700;
+}
+.climb-caption {
+  position: absolute;
+  left: 24px;
+  right: 34px;
+  bottom: 24px;
+  display: grid;
+  gap: 8px;
+  font-size: 18px;
+}
+.climb-caption strong {
+  font: 30px/1.08 Caprasimo, serif;
+}
+.climb-caption b {
+  font-size: 24px;
+  color: #f6c79c;
+}
+.climb-corner {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 111px;
+  height: 111px;
+}
+.climb-open {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f6c79c;
+}
+.climb-open img {
+  width: 32px;
+  height: 32px;
+}
+/* Keep the Figma accent close to the original while meeting contrast on white. */
+#s89-235 [data-name='Stay title'] span:last-child,
+#s113-769 [data-name='Plan your trip with us'] span:last-child {
+  color: #d57f4a !important;
 }
 [hidden] {
   display: none !important;
@@ -866,9 +949,9 @@ html {
     width: auto !important;
     inset: auto !important;
   }
-  main .catalog-end {
+  main .catalog-pagination {
     position: static;
-    margin: 8px auto;
+    margin: 8px auto 0;
   }
   main .section[data-name='Safaris'] [data-name='Trips'] {
     height: auto !important;
@@ -1359,6 +1442,10 @@ form [role='status'] {
     position: relative;
     inset: auto !important;
   }
+  #s93-319.filtered .listing {
+    gap: 48px;
+    padding-top: 134px;
+  }
   .filtered [data-name='Tabs'] {
     z-index: 1;
   }
@@ -1367,7 +1454,7 @@ form [role='status'] {
     pointer-events: none;
   }
   .filtered [data-name='More reviews'],
-  .filtered .catalog-end {
+  .filtered .catalog-pagination {
     position: relative;
     top: 0 !important;
     margin-top: 32px;
@@ -1747,7 +1834,6 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 #planner h2 {padding-right:30px}
 [role=region]:focus-visible {outline-offset:-4px}
 @media (max-width: 360px) {
-  main .full-directory {font-size: 15px}
 }
 
 .hero-film {
@@ -1798,15 +1884,18 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce) {
   .hero-film { transition:none }
 }
-[data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started)::before {
+:is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art)::before {
   content:'';
   position:absolute;
   z-index:1;
   inset:0;
   background:radial-gradient(ellipse 390px 175px at 120px 36px,#fff7eec7,transparent);
 }
+#s93-260 > .art {
+  isolation: isolate;
+}
 @media(max-width: 699px) {
-  [data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started)::before {
+  :is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art)::before {
     background:radial-gradient(ellipse 210px 100px at 65px 38px,#fff7eeb3,transparent);
   }
   [data-page='/'] [data-name='Hero'] > .art {background:#231d14}
