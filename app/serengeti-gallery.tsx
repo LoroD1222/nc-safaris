@@ -3,11 +3,11 @@ import { useState } from 'react'
 import './serengeti-gallery.css'
 
 const photos = [
-  ['4a80aa5170fad1fc-v2', 'Lions next to our jeep', '125.12%', '-25.02%', '181.82%', '133.93%', '0%', '-24.11%'],
-  ['f3146becf110b3b9-v2', 'Wildebeest at the river', '125.12%', '-6.26%', '142.86%', '105.23%', '-7.14%', '-5.23%'],
-  ['a05b64830bd5ce42-v2', 'Lionesses on the road', '249.93%', '-69.98%', '105.26%', '154.89%', '0%', '-46.47%'],
-  ['85c7eeadadef521d-v2', 'Balloon over the plains', '250.23%', '-50.05%', '125%', '184.15%', '-18.75%', '-36.83%'],
-  ['8e7ce86235664585-v2', 'Zebra in the evening light', '348.96%', '-157.03%', '117.65%', '241.7%', '0%', '-132.94%'],
+  ['lions-jeep', 'Lions next to our jeep'],
+  ['wildebeest-river', 'Wildebeest at the river'],
+  ['lionesses-road', 'Lionesses on the road'],
+  ['balloon-plains', 'Balloon over the plains'],
+  ['zebra-evening', 'Zebra in the evening light'],
 ]
 
 export function SerengetiGallery(){
@@ -20,8 +20,8 @@ export function SerengetiGallery(){
     }
   }}>
     <div className="park-view">
-      {photos.map(([file,label,height,top],i)=><img key={file} src={'/media/'+file+'.webp'} alt={label}
-        aria-hidden={i!==index} loading="lazy" style={{height,top}}/>)}
+      {photos.map(([file,label],i)=><img key={file} src={'/media/serengeti-gallery-'+file+'.webp'} alt={label}
+        aria-hidden={i!==index} loading="lazy" width={724} height={434}/>)}
       <div aria-live="polite" aria-atomic="true">
         <strong>{photos[index][1]}</strong>
         <span>{index+1} of {photos.length}</span>
@@ -31,9 +31,9 @@ export function SerengetiGallery(){
       <button aria-label="Next photo" onClick={()=>next(1)}><img alt="" src="/media/27bff8c4ca8e64a1.svg"/></button>
     </div>
     <div className="park-thumbs">
-      {photos.map(([file,label,,,width,height,left,top],i)=><button key={file} aria-label={label}
+      {photos.map(([file,label],i)=><button key={file} aria-label={label}
         onClick={()=>select(i)} aria-pressed={index===i}>
-        <img src={'/media/'+file+'.webp'} alt="" loading="lazy" style={{width,height,left,top}}/>
+        <img src={'/media/serengeti-thumb-'+file+'.webp'} alt="" loading="lazy" width={110} height={112}/>
       </button>)}
       <a href="/gallery/" data-node-id="I173:3673;173:3540"><img src="/media/0879012c154bf10d.svg" alt=""/>All photos</a>
     </div>

@@ -262,6 +262,12 @@ select {
 #s121-1615 [data-name='Our team is in Arusha'] {
   text-rendering: geometricPrecision;
 }
+.destination-heading-accent {
+  color: #d07945 !important;
+}
+:is([data-name='When to go'], [data-name='Trips']) .destination-heading-accent {
+  color: #d57f4a !important;
+}
 #s121-1460 [data-name='Place / Zanzibar'] > [data-name='Caption'] {
   display: flex;
   flex-direction: column;
@@ -1591,6 +1597,87 @@ form [role='status'] {
     margin: 20px auto 36px !important;
     padding: 16px;
     border-radius: 26px !important;
+  }
+  main[data-page^='/destinations/'] > .section[data-name='Facts'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    width: calc(100% - 2 * var(--space)) !important;
+    margin: 16px auto 0 !important;
+    padding: 16px;
+    border-radius: 24px !important;
+  }
+  main[data-page^='/destinations/'] [data-name='Facts'] > .layer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    width: auto !important;
+    height: auto !important;
+    zoom: 1;
+  }
+  main[data-page^='/destinations/'] [data-name='Facts'] [data-name='Icon'] {
+    position: relative;
+    inset: auto !important;
+    zoom: .7;
+  }
+  main[data-page^='/destinations/'] [data-name='Facts'] [data-name='Text'],
+  main[data-page^='/destinations/'] [data-name='Facts'] .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+  }
+  main[data-page^='/destinations/'] [data-name='Facts'] .copy:first-child {
+    font-size: 12px !important;
+  }
+  main[data-page^='/destinations/'] [data-name='Facts'] .copy:last-child {
+    font-size: 15px !important;
+    overflow-wrap: anywhere;
+  }
+  main[data-page^='/destinations/'] [data-name='Overview'] > [data-name='Text'] > .copy {
+    text-align: left !important;
+  }
+  #s122-1674 [data-name='Months'] > .layer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    width: min(100%, 756px) !important;
+    height: auto !important;
+    padding: 14px;
+    zoom: 1;
+  }
+  #s122-1674 [data-name='Months'] [data-name='Number'] {
+    position: relative;
+    inset: auto !important;
+    zoom: .72;
+  }
+  #s122-1674 [data-name='Months'] [data-name='Text'] {
+    display: grid;
+    gap: 3px;
+  }
+  #s122-1674 [data-name='Months'] [data-name='Text'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    text-align: left !important;
+    white-space: normal;
+    font-size: 15px !important;
+  }
+  #s122-1674 [data-name='Months'] [data-name='Text'] > .copy:first-child {
+    font-size: 20px !important;
+  }
+  main[data-page^='/destinations/'] > .section[data-name='CTA'] {
+    width: calc(100% - 20px) !important;
+    margin: 10px auto 20px !important;
+    padding-inline: 16px;
+    border-radius: 26px !important;
+  }
+}
+@media (700px <= width < 1024px) {
+  main[data-page^='/destinations/'] > .section[data-name='Facts'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: no-preference) {

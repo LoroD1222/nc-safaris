@@ -388,7 +388,12 @@ export default async function Page(props: Props) {
     }
     if (isText) {
       let body: ReactNode = n.runs!.map((r, i) => (
-        <span style={r.style} key={i}>
+        <span
+          className={page.path.startsWith('/destinations/') && n.style.fontFamily === 'Caprasimo' &&
+            r.style.color === '#c16d34' ? 'destination-heading-accent' : undefined}
+          style={r.style}
+          key={i}
+        >
           {r.text}
         </span>
       ))

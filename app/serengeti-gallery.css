@@ -1,6 +1,8 @@
 .park-gallery { position:absolute; left:632px; top:0; width:724px; container-type:inline-size; font-weight:700; line-height:1.3 }
 .park-view { position:relative; aspect-ratio:724/434 }
-.park-view > img:not(.park-corner) { position:absolute; left:0; width:100%; clip-path:inset(0); }
+.park-view > img:not(.park-corner),.park-thumbs button > img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover
+}
 .park-view { overflow:hidden; border-radius:36px }
 .park-view > img[aria-hidden=true] { opacity:0 }
 @media (prefers-reduced-motion:no-preference) {
@@ -16,7 +18,6 @@
 .park-gallery button:focus-visible { outline-offset:-4px }
 .park-thumbs { margin-top:14px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12.8px }
 .park-thumbs > * { position:relative; border-radius:22px; overflow:hidden; aspect-ratio:110/112; background:white }
-.park-thumbs button > img { position:absolute }
 .park-thumbs [aria-pressed=true]::after { content:''; position:absolute; inset:0; border:4px solid #d8824a; border-radius:inherit }
 .park-thumbs a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-size:15px; text-decoration:none }
 .park-thumbs a img { padding:11px }
