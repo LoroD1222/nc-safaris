@@ -994,23 +994,6 @@ body:has(.adventure-map-dialog[open]) {
   inset: auto !important;
   zoom: min(1, calc(100cqw / 420px));
 }
-.adventure-fallback-cards .journey-card {
-  min-height: clamp(290px, 32vw, 520px);
-}
-.adventure-fallback-cards .journey-card i {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: #171717;
-  background: #f6c79c;
-  font-style: normal;
-}
-.adventure-fallback-cards .journey-card > div {
-  padding-right: 65px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :is(.adventure-itinerary, .adventure-route) .reveal:not(.card, .journey-card) {
     animation: itinerary-rise .48s cubic-bezier(.2, .72, .22, 1) var(--stagger, 0ms) backwards;

@@ -131,11 +131,11 @@ export function ExploreLinks() {
     </nav>
   )
 }
-function Grid({ items, trips, itinerary = false, directoryCards = false }: {
-  items: Entry[]; trips: Trip[]; itinerary?: boolean; directoryCards?: boolean
+function Grid({ items, trips, variant }: {
+  items: Entry[]; trips: Trip[]; variant?: 'directory' | 'related'
 }) {
   return (
-    <div className={itinerary ? "journey-grid adventure-related-grid adventure-fallback-cards" : "journey-grid"}>
+    <div className={'journey-grid' + (variant ? ' safari-card-grid' : '') + (variant === 'related' ? ' adventure-related-grid' : '')}>
       {items.map((item) => {
         const trip = trips.find((t) => t.path === item.path)
         return (
@@ -146,7 +146,7 @@ function Grid({ items, trips, itinerary = false, directoryCards = false }: {
               {trip && <span>{duration(trip)}</span>}
               <h3>{item.title}</h3>
               {trip && <p>{price(trip)}</p>}
-              <i aria-hidden>{!directoryCards && '↗'}</i>
+              <i aria-hidden>{!variant && '↗'}</i>
             </div>
           </a>
         )
@@ -436,7 +436,7 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
           <div className="journey-grid adventure-related-grid">
             {relatedCards.map((card, i) => <div className="adventure-card-slot" key={relatedTrips[i].path}>{card}</div>)}
           </div>
-        ) : <Grid items={relatedTrips} trips={trips} itinerary />}
+        ) : <Grid items={relatedTrips} trips={trips} variant="related" />}
       </section>
     </>
   )
@@ -502,7 +502,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
               <h2>{entry === g ? 'Choose your trip' : (
                 <a className="journey-category-link" href={g.path + '/'}>{g.title}<i aria-hidden /></a>
               )}</h2>
-              <Grid items={trips.filter((t) => groupOf(t) === g)} trips={trips} directoryCards={entry === directory} />
+              <Grid items={trips.filter((t) => groupOf(t) === g)} trips={trips} variant={entry === directory ? 'directory' : undefined} />
             </section>
           ))}
         {entry === experiences && (

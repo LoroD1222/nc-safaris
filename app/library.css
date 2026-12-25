@@ -9,7 +9,7 @@
   color: #f6c79c;
 }
 .explore-links a:hover,
-.journeys a:not(.layer, .trip-scroll a, .journey-category-link, .journey-directory .journey-card):hover {
+.journeys a:not(.layer, .trip-scroll a, .journey-category-link, .safari-card-grid .journey-card):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -168,10 +168,10 @@
   color: #973d0d;
   text-decoration: none;
 }
-.journey-directory .journey-grid {
+.safari-card-grid {
   gap: clamp(18px, 3.17vw, 48px);
 }
-.journey-directory .journey-card {
+.safari-card-grid .journey-card {
   --card-action-size: clamp(46px, 5vw, 72px);
   --card-inset: clamp(18px, 1.6vw, 24px);
   height: auto;
@@ -179,7 +179,7 @@
   border-radius: 26px;
   text-decoration: none;
 }
-.journey-directory .journey-card::before {
+.safari-card-grid .journey-card::before {
   content: '';
   position: absolute;
   z-index: 1;
@@ -190,13 +190,13 @@
   background: url('/media/905bde88322a9e18.svg') right bottom / contain no-repeat;
   pointer-events: none;
 }
-.journey-directory .journey-card > div {
+.safari-card-grid .journey-card > div {
   padding: var(--card-inset) calc(var(--card-action-size) + var(--card-inset)) var(--card-inset) var(--card-inset);
 }
-.journey-directory .journey-card[href='/day-trips/1-day-trip-to-arusha-national-park/'] > img {
+.safari-card-grid .journey-card[href='/day-trips/1-day-trip-to-arusha-national-park/'] > img {
   object-position: 74% center;
 }
-.journey-directory .journey-card i {
+.safari-card-grid .journey-card i {
   z-index: 2;
   right: 0;
   bottom: 0;
@@ -204,24 +204,25 @@
   height: var(--card-action-size);
   background: #f6c79c url('/media/1534b8bfb277dd91.svg') center / 45% no-repeat;
 }
-.journey-directory .journey-card span {
+.safari-card-grid .journey-card span {
   top: var(--card-inset);
   left: var(--card-inset);
   background: white;
 }
-.journey-directory .journey-card p {
+.safari-card-grid .journey-card p {
   color: #f6c79c;
   font-weight: 700;
 }
-.journey-directory a.journey-card:hover {
+.safari-card-grid a.journey-card:hover {
   text-decoration: none;
 }
-.journey-directory :is(.journey-category-link, .journey-card):focus-visible {
+.journey-directory .journey-category-link:focus-visible,
+.safari-card-grid .journey-card:focus-visible {
   outline: 2px solid #973d0d;
   outline-offset: 4px;
 }
 @media (max-width: 760px) {
-  .journey-directory .journey-card {
+  .safari-card-grid .journey-card {
     height: clamp(306px, 104vw, 420px);
     aspect-ratio: auto;
   }
