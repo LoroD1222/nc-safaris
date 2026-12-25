@@ -407,16 +407,9 @@ html {
   outline: 3px solid #176580;
   outline-offset: 3px;
 }
-footer .copy:is(a, button) {
-  text-underline-offset: 0.22em;
-}
-footer .copy:is(a, button):focus-visible {
-  text-decoration: underline;
-}
 @media (hover: hover) {
   footer .copy:is(a, button):hover {
     color: #914210 !important;
-    text-decoration: underline;
   }
   footer [data-name='Social'] > a:hover {
     box-shadow: 0 5px 12px #5d320e38;
