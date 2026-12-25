@@ -469,7 +469,7 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
     --chat-inset: 16px;
     --chat-size: 54px;
   }
-  body:has(form :is(input, textarea, select):focus) .whatsapp-widget {
+  body:has(form :is(input, textarea, select, button):focus) .whatsapp-widget {
     display: none;
   }
 }
