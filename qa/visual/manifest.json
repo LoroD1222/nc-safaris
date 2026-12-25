@@ -1,0 +1,5351 @@
+{
+  "fileKey": "TPnB5Qrjf8BMFHVnenI6qQ",
+  "source": "NC Safaris original 1x exports. File dates are local export timestamps in UTC. No separate state or phone page PNGs supplied.",
+  "tolerance": {
+    "channel": 32,
+    "percent": 5,
+    "provisional": true
+  },
+  "widths": [
+    1512,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "height": 900,
+  "states": "default is required at the frame width. Other states have no full-page reference. Menu is compact-only. See interactions.txt for component triggers.",
+  "pages": [
+    {
+      "route": "/",
+      "frameId": "24:56",
+      "reference": {
+        "file": "reference/24-56-current.png",
+        "exported": "2026-12-24T06:32:39.715Z",
+        "sha256": "a3effdd982abfa67c04c1673397865f69dfeb908c077d88dc6a04e24269effdd",
+        "width": 1512,
+        "height": 10803,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "24:58",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s24-57",
+          "ref": {
+            "id": "24:57",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 800
+          }
+        },
+        {
+          "name": "Facts strip",
+          "selector": "#s24-80",
+          "ref": {
+            "id": "24:80",
+            "name": "Facts strip",
+            "x": 22,
+            "y": 845,
+            "width": 1468,
+            "height": 88
+          }
+        },
+        {
+          "name": "About",
+          "selector": "#s24-169",
+          "ref": {
+            "id": "24:169",
+            "name": "About",
+            "x": 0,
+            "y": 933,
+            "width": 1512,
+            "height": 1122
+          }
+        },
+        {
+          "name": "Destinations",
+          "selector": "#s24-113",
+          "ref": {
+            "id": "24:113",
+            "name": "Destinations",
+            "x": 0,
+            "y": 2055,
+            "width": 1512,
+            "height": 895
+          }
+        },
+        {
+          "name": "Destination slider",
+          "selector": ".carousel",
+          "ref": null
+        },
+        {
+          "name": "Why NC Safaris",
+          "selector": "#s24-130",
+          "ref": {
+            "id": "24:130",
+            "name": "Why NC Safaris",
+            "x": 22,
+            "y": 2950,
+            "width": 1468,
+            "height": 1177
+          }
+        },
+        {
+          "name": "Trips and prices",
+          "selector": "#s26-125",
+          "ref": {
+            "id": "26:125",
+            "name": "Trips and prices",
+            "x": 0,
+            "y": 4127,
+            "width": 1512,
+            "height": 1399
+          }
+        },
+        {
+          "name": "How it works",
+          "selector": "#s11-564",
+          "ref": {
+            "id": "11:564",
+            "name": "How it works",
+            "x": 78,
+            "y": 5666,
+            "width": 1314,
+            "height": 660
+          }
+        },
+        {
+          "name": "Guides",
+          "selector": "#s84-218",
+          "ref": {
+            "id": "84:218",
+            "name": "Guides",
+            "x": 78,
+            "y": 6456,
+            "width": 1356,
+            "height": 695
+          }
+        },
+        {
+          "name": "Testimonials",
+          "selector": "#s35-241",
+          "ref": {
+            "id": "35:241",
+            "name": "Testimonials",
+            "x": 0,
+            "y": 7291,
+            "width": 1512,
+            "height": 936
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s37-441",
+          "ref": {
+            "id": "37:441",
+            "name": "CTA",
+            "x": 22,
+            "y": 8367,
+            "width": 1468,
+            "height": 880
+          }
+        },
+        {
+          "name": "Trust strip",
+          "selector": "#s88-242",
+          "ref": {
+            "id": "88:242",
+            "name": "Trust strip",
+            "x": 22,
+            "y": 9269,
+            "width": 1468,
+            "height": 124
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s35-359",
+          "ref": {
+            "id": "35:359",
+            "name": "FAQ",
+            "x": 78,
+            "y": 9513,
+            "width": 1356,
+            "height": 741
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s36-364",
+          "ref": {
+            "id": "36:364",
+            "name": "Footer",
+            "x": 0,
+            "y": 10394,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq",
+        "tarangire",
+        "kilimanjaro",
+        "zanzibar",
+        "ngorongoro",
+        "trips"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 34,
+      "navigation": [
+        {
+          "id": "24:62",
+          "selector": "[data-node-id=\"24:62\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "24:63",
+          "selector": "[data-node-id=\"24:63\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "24:64",
+          "selector": "[data-node-id=\"24:64\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "24:65",
+          "selector": "[data-node-id=\"24:65\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "113:574",
+          "selector": "[data-node-id=\"113:574\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "73:356",
+          "selector": "[data-node-id=\"73:356\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "I96:802;96:524",
+          "selector": ".carousel [data-name=\"Destination=Serengeti\"] .pill",
+          "destination": "/destinations/serengeti"
+        },
+        {
+          "id": "70:374",
+          "selector": "[data-node-id=\"70:374\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "30:270",
+          "selector": "[data-node-id=\"30:270\"]",
+          "destination": "/safaris/northern-serengeti-river-crossing"
+        },
+        {
+          "id": "95:435",
+          "selector": "[data-node-id=\"95:435\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "89:278",
+          "selector": "[data-node-id=\"89:278\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "70:398",
+          "selector": "[data-node-id=\"70:398\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "36:371",
+          "selector": "[data-node-id=\"36:371\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "36:372",
+          "selector": "[data-node-id=\"36:372\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "36:373",
+          "selector": "[data-node-id=\"36:373\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "36:377",
+          "selector": "[data-node-id=\"36:377\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "36:378",
+          "selector": "[data-node-id=\"36:378\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "36:379",
+          "selector": "[data-node-id=\"36:379\"]",
+          "destination": "/gallery"
+        }
+      ],
+      "components": {
+        "default": {
+          "id": "96:500",
+          "file": "reference/96-500.png",
+          "width": 1512,
+          "height": 696,
+          "selector": ".carousel",
+          "sha256": "d243fc78c4414055bc14f7d72dc30fc7696ff6b975e821ef0d6395c3503e4ae0",
+          "exported": "2026-12-24T06:30:22.976Z"
+        },
+        "tarangire": {
+          "id": "96:569",
+          "file": "reference/96-569.png",
+          "width": 1512,
+          "height": 696,
+          "selector": ".carousel",
+          "sha256": "4ebb9f1fef74e44dcd0b40d83282eab8cc880219080808c0d892c83e7740f9a0",
+          "exported": "2026-12-24T06:30:16.679Z"
+        },
+        "kilimanjaro": {
+          "id": "96:638",
+          "file": "reference/96-638.png",
+          "width": 1512,
+          "height": 696,
+          "selector": ".carousel",
+          "sha256": "742635360497c50b8e989dd38b19589fe3aa7598f0b836be163d9f4f615d0dfc",
+          "exported": "2026-12-24T06:30:21.900Z"
+        },
+        "zanzibar": {
+          "id": "96:707",
+          "file": "reference/96-707.png",
+          "width": 1512,
+          "height": 696,
+          "selector": ".carousel",
+          "sha256": "83c001b532ce1bd1242647cbd3fe9011ebaaae1b5ff53349ab4b34d7dddf8b89",
+          "exported": "2026-12-24T06:30:26.401Z"
+        },
+        "ngorongoro": {
+          "id": "96:431",
+          "file": "reference/96-431.png",
+          "width": 1512,
+          "height": 696,
+          "selector": ".carousel",
+          "sha256": "424284d112ccf08acf34510230ece00106d30eb1bcf6bc5f82391471f039f514",
+          "exported": "2026-12-24T06:30:19.325Z"
+        }
+      }
+    },
+    {
+      "route": "/safaris/",
+      "frameId": "93:259",
+      "reference": {
+        "file": "reference/93-259-current.png",
+        "exported": "2026-12-24T06:32:23.041Z",
+        "sha256": "04ac59125cfd68fcc93c93e6e62130889f881be443f00de1d4b63108c3c30f5c",
+        "width": 1512,
+        "height": 5010,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "93:261",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s93-260",
+          "ref": {
+            "id": "93:260",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 600
+          }
+        },
+        {
+          "name": "Filters",
+          "selector": "#s93-294",
+          "ref": {
+            "id": "93:294",
+            "name": "Filters",
+            "x": 78,
+            "y": 657,
+            "width": 1356,
+            "height": 92
+          }
+        },
+        {
+          "name": "Safaris",
+          "selector": "#s93-319",
+          "ref": {
+            "id": "93:319",
+            "name": "Safaris",
+            "x": 78,
+            "y": 777,
+            "width": 1356,
+            "height": 2014
+          }
+        },
+        {
+          "name": "Stay",
+          "selector": "#s89-235",
+          "ref": {
+            "id": "89:235",
+            "name": "Stay",
+            "x": 0,
+            "y": 2931,
+            "width": 1512,
+            "height": 700
+          }
+        },
+        {
+          "name": "Plan your trip",
+          "selector": "#s113-769",
+          "ref": {
+            "id": "113:769",
+            "name": "Plan your trip",
+            "x": 78,
+            "y": 3781,
+            "width": 1356,
+            "height": 680
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s93-627",
+          "ref": {
+            "id": "93:627",
+            "name": "Footer",
+            "x": 0,
+            "y": 4601,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "filtered"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 19,
+      "navigation": [
+        {
+          "id": "93:263",
+          "selector": "[data-node-id=\"93:263\"]",
+          "destination": "/"
+        },
+        {
+          "id": "93:266",
+          "selector": "[data-node-id=\"93:266\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "93:267",
+          "selector": "[data-node-id=\"93:267\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "93:268",
+          "selector": "[data-node-id=\"93:268\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "113:575",
+          "selector": "[data-node-id=\"113:575\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "93:386",
+          "selector": "[data-node-id=\"93:386\"]",
+          "destination": "/safaris/northern-serengeti-river-crossing"
+        },
+        {
+          "id": "113:720",
+          "selector": "[data-node-id=\"113:720\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "113:738",
+          "selector": "[data-node-id=\"113:738\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "93:635",
+          "selector": "[data-node-id=\"93:635\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "93:636",
+          "selector": "[data-node-id=\"93:636\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "93:640",
+          "selector": "[data-node-id=\"93:640\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "93:641",
+          "selector": "[data-node-id=\"93:641\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "93:642",
+          "selector": "[data-node-id=\"93:642\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/gallery/",
+      "frameId": "95:456",
+      "reference": {
+        "file": "reference/95-456-current.png",
+        "exported": "2026-12-24T06:32:39.242Z",
+        "sha256": "701bfd7ff56fd7328bde2eebd0260283c74357c3063a110bf509fec22f34c4fe",
+        "width": 1512,
+        "height": 5292,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Nav",
+          "selector": "#s95-457",
+          "ref": {
+            "id": "95:457",
+            "name": "Nav",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Gallery",
+          "selector": "#s89-256",
+          "ref": {
+            "id": "89:256",
+            "name": "Gallery",
+            "x": 78,
+            "y": 180,
+            "width": 800,
+            "height": 73
+          }
+        },
+        {
+          "name": "Photos band",
+          "selector": "#s121-1371",
+          "ref": {
+            "id": "121:1371",
+            "name": "Photos band",
+            "x": 0,
+            "y": 373,
+            "width": 1512,
+            "height": 3580
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s121-1372",
+          "ref": {
+            "id": "121:1372",
+            "name": "CTA",
+            "x": 22,
+            "y": 4103,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s95-471",
+          "ref": {
+            "id": "95:471",
+            "name": "Footer",
+            "x": 0,
+            "y": 4883,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "gallery"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 14,
+      "navigation": [
+        {
+          "id": "95:459",
+          "selector": "[data-node-id=\"95:459\"]",
+          "destination": "/"
+        },
+        {
+          "id": "95:461",
+          "selector": "[data-node-id=\"95:461\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "95:462",
+          "selector": "[data-node-id=\"95:462\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "95:463",
+          "selector": "[data-node-id=\"95:463\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "95:464",
+          "selector": "[data-node-id=\"95:464\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "113:576",
+          "selector": "[data-node-id=\"113:576\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "95:478",
+          "selector": "[data-node-id=\"95:478\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "95:479",
+          "selector": "[data-node-id=\"95:479\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "95:480",
+          "selector": "[data-node-id=\"95:480\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "95:484",
+          "selector": "[data-node-id=\"95:484\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "95:485",
+          "selector": "[data-node-id=\"95:485\"]",
+          "destination": "/reviews"
+        }
+      ]
+    },
+    {
+      "route": "/safaris/northern-serengeti-river-crossing/",
+      "frameId": "114:655",
+      "reference": {
+        "file": "reference/114-655-current.png",
+        "exported": "2026-12-24T06:32:37.539Z",
+        "sha256": "33a17a4a846d05409d33b004c3552d2f9fb5a6c9f814ab42ade14464a3c1c468",
+        "width": 1512,
+        "height": 8292,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "114:657",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s114-656",
+          "ref": {
+            "id": "114:656",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Page menu (sticky)",
+          "selector": "#s114-696",
+          "ref": {
+            "id": "114:696",
+            "name": "Page menu (sticky)",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 88
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s114-716",
+          "ref": {
+            "id": "114:716",
+            "name": "Overview",
+            "x": 78,
+            "y": 925,
+            "width": 1356,
+            "height": 640
+          }
+        },
+        {
+          "name": "Highlights",
+          "selector": "#s114-788",
+          "ref": {
+            "id": "114:788",
+            "name": "Highlights",
+            "x": 78,
+            "y": 1637,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Day by day",
+          "selector": "#s114-828",
+          "ref": {
+            "id": "114:828",
+            "name": "Day by day",
+            "x": 0,
+            "y": 1901,
+            "width": 1512,
+            "height": 1737
+          }
+        },
+        {
+          "name": "Price",
+          "selector": "#s114-925",
+          "ref": {
+            "id": "114:925",
+            "name": "Price",
+            "x": 78,
+            "y": 3783,
+            "width": 1356,
+            "height": 446
+          }
+        },
+        {
+          "name": "Testimonials",
+          "selector": "#s114-991",
+          "ref": {
+            "id": "114:991",
+            "name": "Testimonials",
+            "x": 0,
+            "y": 4369,
+            "width": 1512,
+            "height": 936
+          }
+        },
+        {
+          "name": "More trips",
+          "selector": "#s114-1064",
+          "ref": {
+            "id": "114:1064",
+            "name": "More trips",
+            "x": 78,
+            "y": 5445,
+            "width": 1356,
+            "height": 677
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s114-1129",
+          "ref": {
+            "id": "114:1129",
+            "name": "FAQ",
+            "x": 78,
+            "y": 6242,
+            "width": 1356,
+            "height": 741
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": {
+            "id": "114:1145",
+            "name": "CTA",
+            "x": 22,
+            "y": 7103,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s114-1172",
+          "ref": {
+            "id": "114:1172",
+            "name": "Footer",
+            "x": 0,
+            "y": 7883,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq",
+        "map",
+        "daily"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 45,
+      "navigation": [
+        {
+          "id": "114:659",
+          "selector": "[data-node-id=\"114:659\"]",
+          "destination": "/"
+        },
+        {
+          "id": "114:661",
+          "selector": "[data-node-id=\"114:661\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "114:662",
+          "selector": "[data-node-id=\"114:662\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "114:663",
+          "selector": "[data-node-id=\"114:663\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "114:664",
+          "selector": "[data-node-id=\"114:664\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "114:665",
+          "selector": "[data-node-id=\"114:665\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "114:779",
+          "selector": "[data-node-id=\"114:779\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "114:1062",
+          "selector": "[data-node-id=\"114:1062\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "114:1067",
+          "selector": "[data-node-id=\"114:1067\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "114:1179",
+          "selector": "[data-node-id=\"114:1179\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "114:1180",
+          "selector": "[data-node-id=\"114:1180\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "114:1181",
+          "selector": "[data-node-id=\"114:1181\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "114:1185",
+          "selector": "[data-node-id=\"114:1185\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "114:1186",
+          "selector": "[data-node-id=\"114:1186\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "114:1187",
+          "selector": "[data-node-id=\"114:1187\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/reviews/",
+      "frameId": "115:864",
+      "reference": {
+        "file": "reference/115-864-current.png",
+        "exported": "2026-12-24T06:32:38.102Z",
+        "sha256": "3d37508a5338f7fe774c7d42f026055f1025b94c90ab887389d80403c404b37c",
+        "width": 1512,
+        "height": 4565,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "115:866",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s115-865",
+          "ref": {
+            "id": "115:865",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 560
+          }
+        },
+        {
+          "name": "Ratings",
+          "selector": "#s115-898",
+          "ref": {
+            "id": "115:898",
+            "name": "Ratings",
+            "x": 78,
+            "y": 621,
+            "width": 1356,
+            "height": 148
+          }
+        },
+        {
+          "name": "Reviews band",
+          "selector": "#s121-1355",
+          "ref": {
+            "id": "121:1355",
+            "name": "Reviews band",
+            "x": 0,
+            "y": 909,
+            "width": 1512,
+            "height": 2322
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s115-1232",
+          "ref": {
+            "id": "115:1232",
+            "name": "CTA",
+            "x": 22,
+            "y": 3376,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s115-1254",
+          "ref": {
+            "id": "115:1254",
+            "name": "Footer",
+            "x": 0,
+            "y": 4156,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "filtered"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 15,
+      "navigation": [
+        {
+          "id": "115:868",
+          "selector": "[data-node-id=\"115:868\"]",
+          "destination": "/"
+        },
+        {
+          "id": "115:870",
+          "selector": "[data-node-id=\"115:870\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "115:871",
+          "selector": "[data-node-id=\"115:871\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "115:872",
+          "selector": "[data-node-id=\"115:872\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "115:874",
+          "selector": "[data-node-id=\"115:874\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "115:1261",
+          "selector": "[data-node-id=\"115:1261\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "115:1262",
+          "selector": "[data-node-id=\"115:1262\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "115:1263",
+          "selector": "[data-node-id=\"115:1263\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "115:1267",
+          "selector": "[data-node-id=\"115:1267\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "115:1269",
+          "selector": "[data-node-id=\"115:1269\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/",
+      "frameId": "121:1426",
+      "reference": {
+        "file": "reference/121-1426-current.png",
+        "exported": "2026-12-24T06:32:51.342Z",
+        "sha256": "5cdc35729c48487d0250ad97d8f3e6da47ca16fe2210ecb049685d48dc281040",
+        "width": 1512,
+        "height": 4681,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "121:1428",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s121-1427",
+          "ref": {
+            "id": "121:1427",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 600
+          }
+        },
+        {
+          "name": "Places",
+          "selector": "#s121-1460",
+          "ref": {
+            "id": "121:1460",
+            "name": "Places",
+            "x": 78,
+            "y": 661,
+            "width": 1356,
+            "height": 1508
+          }
+        },
+        {
+          "name": "Compare parks",
+          "selector": "#s121-1565",
+          "ref": {
+            "id": "121:1565",
+            "name": "Compare parks",
+            "x": 0,
+            "y": 2309,
+            "width": 1512,
+            "height": 993
+          }
+        },
+        {
+          "name": "Plan your trip",
+          "selector": "#s121-1615",
+          "ref": {
+            "id": "121:1615",
+            "name": "Plan your trip",
+            "x": 78,
+            "y": 3452,
+            "width": 1356,
+            "height": 680
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s121-1662",
+          "ref": {
+            "id": "121:1662",
+            "name": "Footer",
+            "x": 0,
+            "y": 4272,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "filtered"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 28,
+      "navigation": [
+        {
+          "id": "121:1430",
+          "selector": "[data-node-id=\"121:1430\"]",
+          "destination": "/"
+        },
+        {
+          "id": "121:1432",
+          "selector": "[data-node-id=\"121:1432\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "121:1434",
+          "selector": "[data-node-id=\"121:1434\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "121:1435",
+          "selector": "[data-node-id=\"121:1435\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "121:1436",
+          "selector": "[data-node-id=\"121:1436\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "121:1479",
+          "selector": "[data-node-id=\"121:1479\"]",
+          "destination": "/destinations/serengeti"
+        },
+        {
+          "id": "121:1491",
+          "selector": "[data-node-id=\"121:1491\"]",
+          "destination": "/destinations/ngorongoro-crater"
+        },
+        {
+          "id": "121:1504",
+          "selector": "[data-node-id=\"121:1504\"]",
+          "destination": "/destinations/tarangire"
+        },
+        {
+          "id": "121:1516",
+          "selector": "[data-node-id=\"121:1516\"]",
+          "destination": "/destinations/lake-manyara"
+        },
+        {
+          "id": "121:1528",
+          "selector": "[data-node-id=\"121:1528\"]",
+          "destination": "/destinations/arusha-national-park"
+        },
+        {
+          "id": "121:1541",
+          "selector": "[data-node-id=\"121:1541\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "121:1553",
+          "selector": "[data-node-id=\"121:1553\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "153:3722",
+          "selector": "[data-node-id=\"153:3722\"]",
+          "destination": "/destinations/serengeti"
+        },
+        {
+          "id": "153:3768",
+          "selector": "[data-node-id=\"153:3768\"]",
+          "destination": "/destinations/ngorongoro-crater"
+        },
+        {
+          "id": "153:3814",
+          "selector": "[data-node-id=\"153:3814\"]",
+          "destination": "/destinations/tarangire"
+        },
+        {
+          "id": "153:3860",
+          "selector": "[data-node-id=\"153:3860\"]",
+          "destination": "/destinations/lake-manyara"
+        },
+        {
+          "id": "153:3906",
+          "selector": "[data-node-id=\"153:3906\"]",
+          "destination": "/destinations/arusha-national-park"
+        },
+        {
+          "id": "121:1669",
+          "selector": "[data-node-id=\"121:1669\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "121:1670",
+          "selector": "[data-node-id=\"121:1670\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "121:1671",
+          "selector": "[data-node-id=\"121:1671\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "121:1675",
+          "selector": "[data-node-id=\"121:1675\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "121:1676",
+          "selector": "[data-node-id=\"121:1676\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "121:1677",
+          "selector": "[data-node-id=\"121:1677\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/serengeti/",
+      "frameId": "122:1503",
+      "reference": {
+        "file": "reference/122-1503-current.png",
+        "exported": "2026-12-24T06:30:04.648Z",
+        "sha256": "40b8e28f7b9d10530960b883f1ec715ffbea6dd4a12357a03d90b56849e1c92d",
+        "width": 1512,
+        "height": 6938,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "122:1505",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s122-1504",
+          "ref": {
+            "id": "122:1504",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s122-1557",
+          "ref": {
+            "id": "122:1557",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s122-1600",
+          "ref": {
+            "id": "122:1600",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Photo gallery",
+          "selector": ".park-gallery",
+          "ref": null
+        },
+        {
+          "name": "When to go",
+          "selector": "#s122-1674",
+          "ref": {
+            "id": "122:1674",
+            "name": "When to go",
+            "x": 0,
+            "y": 1666,
+            "width": 1512,
+            "height": 861
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s122-1616",
+          "ref": {
+            "id": "122:1616",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 2672,
+            "width": 1512,
+            "height": 541
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s122-1690",
+          "ref": {
+            "id": "122:1690",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3323,
+            "width": 1512,
+            "height": 600
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s122-1755",
+          "ref": {
+            "id": "122:1755",
+            "name": "Trips",
+            "x": 0,
+            "y": 4068,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s122-1765",
+          "ref": {
+            "id": "122:1765",
+            "name": "FAQ",
+            "x": 78,
+            "y": 4970,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s122-1781",
+          "ref": {
+            "id": "122:1781",
+            "name": "CTA",
+            "x": 22,
+            "y": 5744,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s122-1808",
+          "ref": {
+            "id": "122:1808",
+            "name": "Footer",
+            "x": 0,
+            "y": 6529,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq",
+        "photo2",
+        "photo3",
+        "photo4",
+        "photo5"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 32,
+      "navigation": [
+        {
+          "id": "122:1507",
+          "selector": "[data-node-id=\"122:1507\"]",
+          "destination": "/"
+        },
+        {
+          "id": "122:1509",
+          "selector": "[data-node-id=\"122:1509\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "122:1510",
+          "selector": "[data-node-id=\"122:1510\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "122:1511",
+          "selector": "[data-node-id=\"122:1511\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "122:1512",
+          "selector": "[data-node-id=\"122:1512\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "122:1513",
+          "selector": "[data-node-id=\"122:1513\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "122:1551",
+          "selector": "[data-node-id=\"122:1551\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "I173:3673;173:3540",
+          "selector": "[data-node-id=\"I173:3673;173:3540\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "122:1758",
+          "selector": "[data-node-id=\"122:1758\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "123:1621",
+          "selector": "[data-node-id=\"123:1621\"]",
+          "destination": "/safaris/northern-serengeti-river-crossing"
+        },
+        {
+          "id": "122:1815",
+          "selector": "[data-node-id=\"122:1815\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "122:1816",
+          "selector": "[data-node-id=\"122:1816\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "122:1817",
+          "selector": "[data-node-id=\"122:1817\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "122:1821",
+          "selector": "[data-node-id=\"122:1821\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "122:1822",
+          "selector": "[data-node-id=\"122:1822\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "122:1823",
+          "selector": "[data-node-id=\"122:1823\"]",
+          "destination": "/gallery"
+        }
+      ],
+      "components": {
+        "default": {
+          "id": "173:3522",
+          "file": "reference/173-3522.png",
+          "width": 727,
+          "height": 560,
+          "selector": ".park-gallery",
+          "sha256": "41dc1105ea892551959442098562ae7f89ffbf465fafa27368312da87655c929",
+          "exported": "2026-12-24T06:30:09.852Z"
+        },
+        "photo2": {
+          "id": "173:3545",
+          "file": "reference/173-3545.png",
+          "width": 727,
+          "height": 560,
+          "selector": ".park-gallery",
+          "sha256": "ff08c4c2c709e51bc66ed7c1b29f3c349205a3af953f2325a324bb5a503c1d88",
+          "exported": "2026-12-24T06:30:10.962Z"
+        },
+        "photo3": {
+          "id": "173:3568",
+          "file": "reference/173-3568.png",
+          "width": 727,
+          "height": 560,
+          "selector": ".park-gallery",
+          "sha256": "4a3ac4ce84ec6419332fc1f46de8b0e924cb6ecdd42f13d8982802d605bafcaf",
+          "exported": "2026-12-24T06:30:11.878Z"
+        },
+        "photo4": {
+          "id": "173:3591",
+          "file": "reference/173-3591.png",
+          "width": 727,
+          "height": 560,
+          "selector": ".park-gallery",
+          "sha256": "ef0b932b91f9c5b108e94782765021a2f14414bd82fa8c38125bf3f900fa5ef4",
+          "exported": "2026-12-24T06:30:12.913Z"
+        },
+        "photo5": {
+          "id": "173:3614",
+          "file": "reference/173-3614.png",
+          "width": 727,
+          "height": 560,
+          "selector": ".park-gallery",
+          "sha256": "c0df8f06af6d5a67c4d0bac7627aef5827c40cf11e7bfcca33f2a21db34c217a",
+          "exported": "2026-12-24T06:30:15.483Z"
+        }
+      }
+    },
+    {
+      "route": "/destinations/ngorongoro-crater/",
+      "frameId": "124:1658",
+      "reference": {
+        "file": "reference/124-1658-current.png",
+        "exported": "2026-12-24T06:32:54.378Z",
+        "sha256": "866a9e33d5ecc36a3258a9116dc2ffbec6d549dc0cb27810271cc188be4cafb4",
+        "width": 1512,
+        "height": 7070,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:1660",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-1659",
+          "ref": {
+            "id": "124:1659",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-1695",
+          "ref": {
+            "id": "124:1695",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-1738",
+          "ref": {
+            "id": "124:1738",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s124-1749",
+          "ref": {
+            "id": "124:1749",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 1631,
+            "width": 1512,
+            "height": 541
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-1797",
+          "ref": {
+            "id": "124:1797",
+            "name": "When to go",
+            "x": 0,
+            "y": 2317,
+            "width": 1512,
+            "height": 737
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-1813",
+          "ref": {
+            "id": "124:1813",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3199,
+            "width": 1512,
+            "height": 856
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-1890",
+          "ref": {
+            "id": "124:1890",
+            "name": "Trips",
+            "x": 0,
+            "y": 4200,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-1898",
+          "ref": {
+            "id": "124:1898",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5102,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-1913",
+          "ref": {
+            "id": "124:1913",
+            "name": "CTA",
+            "x": 22,
+            "y": 5876,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-1935",
+          "ref": {
+            "id": "124:1935",
+            "name": "Footer",
+            "x": 0,
+            "y": 6661,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 25,
+      "navigation": [
+        {
+          "id": "124:1662",
+          "selector": "[data-node-id=\"124:1662\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:1664",
+          "selector": "[data-node-id=\"124:1664\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:1665",
+          "selector": "[data-node-id=\"124:1665\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:1666",
+          "selector": "[data-node-id=\"124:1666\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:1667",
+          "selector": "[data-node-id=\"124:1667\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:1668",
+          "selector": "[data-node-id=\"124:1668\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:1678",
+          "selector": "[data-node-id=\"124:1678\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:1748",
+          "selector": "[data-node-id=\"124:1748\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:1893",
+          "selector": "[data-node-id=\"124:1893\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:1942",
+          "selector": "[data-node-id=\"124:1942\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:1943",
+          "selector": "[data-node-id=\"124:1943\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:1944",
+          "selector": "[data-node-id=\"124:1944\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "124:1948",
+          "selector": "[data-node-id=\"124:1948\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:1949",
+          "selector": "[data-node-id=\"124:1949\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:1950",
+          "selector": "[data-node-id=\"124:1950\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/tarangire/",
+      "frameId": "124:2235",
+      "reference": {
+        "file": "reference/124-2235-current.png",
+        "exported": "2026-12-24T06:32:48.608Z",
+        "sha256": "b7cc237bf133ec6f81f52a7afa601810e6dae6475b721f39e8f9a1e1a7590c61",
+        "width": 1512,
+        "height": 7041,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:2237",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-2236",
+          "ref": {
+            "id": "124:2236",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-2272",
+          "ref": {
+            "id": "124:2272",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-2315",
+          "ref": {
+            "id": "124:2315",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s124-2326",
+          "ref": {
+            "id": "124:2326",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 1631,
+            "width": 1512,
+            "height": 541
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-2374",
+          "ref": {
+            "id": "124:2374",
+            "name": "When to go",
+            "x": 0,
+            "y": 2317,
+            "width": 1512,
+            "height": 737
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-2390",
+          "ref": {
+            "id": "124:2390",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3199,
+            "width": 1512,
+            "height": 827
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-2467",
+          "ref": {
+            "id": "124:2467",
+            "name": "Trips",
+            "x": 0,
+            "y": 4171,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-2475",
+          "ref": {
+            "id": "124:2475",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5073,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-2490",
+          "ref": {
+            "id": "124:2490",
+            "name": "CTA",
+            "x": 22,
+            "y": 5847,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-2512",
+          "ref": {
+            "id": "124:2512",
+            "name": "Footer",
+            "x": 0,
+            "y": 6632,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 25,
+      "navigation": [
+        {
+          "id": "124:2239",
+          "selector": "[data-node-id=\"124:2239\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:2241",
+          "selector": "[data-node-id=\"124:2241\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2242",
+          "selector": "[data-node-id=\"124:2242\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:2243",
+          "selector": "[data-node-id=\"124:2243\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:2244",
+          "selector": "[data-node-id=\"124:2244\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:2245",
+          "selector": "[data-node-id=\"124:2245\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:2255",
+          "selector": "[data-node-id=\"124:2255\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2325",
+          "selector": "[data-node-id=\"124:2325\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:2470",
+          "selector": "[data-node-id=\"124:2470\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2519",
+          "selector": "[data-node-id=\"124:2519\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2520",
+          "selector": "[data-node-id=\"124:2520\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:2521",
+          "selector": "[data-node-id=\"124:2521\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "124:2525",
+          "selector": "[data-node-id=\"124:2525\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:2526",
+          "selector": "[data-node-id=\"124:2526\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:2527",
+          "selector": "[data-node-id=\"124:2527\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/lake-manyara/",
+      "frameId": "124:2812",
+      "reference": {
+        "file": "reference/124-2812-current.png",
+        "exported": "2026-12-24T06:33:15.220Z",
+        "sha256": "17f9a35033d187f8d69772c946239b43c098241095c220866e523b4ba47018da",
+        "width": 1512,
+        "height": 7070,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:2814",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-2813",
+          "ref": {
+            "id": "124:2813",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-2849",
+          "ref": {
+            "id": "124:2849",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-2892",
+          "ref": {
+            "id": "124:2892",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s124-2903",
+          "ref": {
+            "id": "124:2903",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 1631,
+            "width": 1512,
+            "height": 541
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-2951",
+          "ref": {
+            "id": "124:2951",
+            "name": "When to go",
+            "x": 0,
+            "y": 2317,
+            "width": 1512,
+            "height": 737
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-2967",
+          "ref": {
+            "id": "124:2967",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3199,
+            "width": 1512,
+            "height": 856
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-3044",
+          "ref": {
+            "id": "124:3044",
+            "name": "Trips",
+            "x": 0,
+            "y": 4200,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-3052",
+          "ref": {
+            "id": "124:3052",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5102,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-3067",
+          "ref": {
+            "id": "124:3067",
+            "name": "CTA",
+            "x": 22,
+            "y": 5876,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-3089",
+          "ref": {
+            "id": "124:3089",
+            "name": "Footer",
+            "x": 0,
+            "y": 6661,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 25,
+      "navigation": [
+        {
+          "id": "124:2816",
+          "selector": "[data-node-id=\"124:2816\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:2818",
+          "selector": "[data-node-id=\"124:2818\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2819",
+          "selector": "[data-node-id=\"124:2819\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:2820",
+          "selector": "[data-node-id=\"124:2820\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:2821",
+          "selector": "[data-node-id=\"124:2821\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:2822",
+          "selector": "[data-node-id=\"124:2822\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:2832",
+          "selector": "[data-node-id=\"124:2832\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:2902",
+          "selector": "[data-node-id=\"124:2902\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:3047",
+          "selector": "[data-node-id=\"124:3047\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3096",
+          "selector": "[data-node-id=\"124:3096\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3097",
+          "selector": "[data-node-id=\"124:3097\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:3098",
+          "selector": "[data-node-id=\"124:3098\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "124:3102",
+          "selector": "[data-node-id=\"124:3102\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:3103",
+          "selector": "[data-node-id=\"124:3103\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:3104",
+          "selector": "[data-node-id=\"124:3104\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/arusha-national-park/",
+      "frameId": "124:3419",
+      "reference": {
+        "file": "reference/124-3419-current.png",
+        "exported": "2026-12-24T06:32:54.555Z",
+        "sha256": "dd52c5896027b87ac14f6740c7641ccef3b49496ed3b721cdd78ed6c9b15285c",
+        "width": 1512,
+        "height": 7041,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:3421",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-3420",
+          "ref": {
+            "id": "124:3420",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-3456",
+          "ref": {
+            "id": "124:3456",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-3499",
+          "ref": {
+            "id": "124:3499",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s124-3510",
+          "ref": {
+            "id": "124:3510",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 1631,
+            "width": 1512,
+            "height": 541
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-3558",
+          "ref": {
+            "id": "124:3558",
+            "name": "When to go",
+            "x": 0,
+            "y": 2317,
+            "width": 1512,
+            "height": 737
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-3574",
+          "ref": {
+            "id": "124:3574",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3199,
+            "width": 1512,
+            "height": 827
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-3651",
+          "ref": {
+            "id": "124:3651",
+            "name": "Trips",
+            "x": 0,
+            "y": 4171,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-3659",
+          "ref": {
+            "id": "124:3659",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5073,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-3674",
+          "ref": {
+            "id": "124:3674",
+            "name": "CTA",
+            "x": 22,
+            "y": 5847,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-3696",
+          "ref": {
+            "id": "124:3696",
+            "name": "Footer",
+            "x": 0,
+            "y": 6632,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 26,
+      "navigation": [
+        {
+          "id": "124:3423",
+          "selector": "[data-node-id=\"124:3423\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:3425",
+          "selector": "[data-node-id=\"124:3425\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3426",
+          "selector": "[data-node-id=\"124:3426\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:3427",
+          "selector": "[data-node-id=\"124:3427\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:3428",
+          "selector": "[data-node-id=\"124:3428\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:3429",
+          "selector": "[data-node-id=\"124:3429\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:3439",
+          "selector": "[data-node-id=\"124:3439\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3509",
+          "selector": "[data-node-id=\"124:3509\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:3654",
+          "selector": "[data-node-id=\"124:3654\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3899",
+          "selector": "[data-node-id=\"124:3899\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:3703",
+          "selector": "[data-node-id=\"124:3703\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:3704",
+          "selector": "[data-node-id=\"124:3704\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:3705",
+          "selector": "[data-node-id=\"124:3705\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "124:3709",
+          "selector": "[data-node-id=\"124:3709\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:3710",
+          "selector": "[data-node-id=\"124:3710\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:3711",
+          "selector": "[data-node-id=\"124:3711\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/kilimanjaro/",
+      "frameId": "124:3998",
+      "reference": {
+        "file": "reference/124-3998-current.png",
+        "exported": "2026-12-24T06:33:16.349Z",
+        "sha256": "ea6dcb593a0dac09c5775a91bee6cf0e8324d5749e0c3134261d1b7871767abd",
+        "width": 1512,
+        "height": 7359,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:4000",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-3999",
+          "ref": {
+            "id": "124:3999",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-4035",
+          "ref": {
+            "id": "124:4035",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-4078",
+          "ref": {
+            "id": "124:4078",
+            "name": "Overview",
+            "x": 78,
+            "y": 940,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Wildlife",
+          "selector": "#s124-4089",
+          "ref": {
+            "id": "124:4089",
+            "name": "Wildlife",
+            "x": 0,
+            "y": 1610,
+            "width": 1512,
+            "height": 845
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-4137",
+          "ref": {
+            "id": "124:4137",
+            "name": "When to go",
+            "x": 0,
+            "y": 2600,
+            "width": 1512,
+            "height": 772
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-4153",
+          "ref": {
+            "id": "124:4153",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3517,
+            "width": 1512,
+            "height": 827
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-4230",
+          "ref": {
+            "id": "124:4230",
+            "name": "Trips",
+            "x": 0,
+            "y": 4489,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-4238",
+          "ref": {
+            "id": "124:4238",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5391,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-4253",
+          "ref": {
+            "id": "124:4253",
+            "name": "CTA",
+            "x": 22,
+            "y": 6165,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-4275",
+          "ref": {
+            "id": "124:4275",
+            "name": "Footer",
+            "x": 0,
+            "y": 6950,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 23,
+      "navigation": [
+        {
+          "id": "124:4002",
+          "selector": "[data-node-id=\"124:4002\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:4004",
+          "selector": "[data-node-id=\"124:4004\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4005",
+          "selector": "[data-node-id=\"124:4005\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:4007",
+          "selector": "[data-node-id=\"124:4007\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:4008",
+          "selector": "[data-node-id=\"124:4008\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:4018",
+          "selector": "[data-node-id=\"124:4018\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4088",
+          "selector": "[data-node-id=\"124:4088\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:4233",
+          "selector": "[data-node-id=\"124:4233\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4282",
+          "selector": "[data-node-id=\"124:4282\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4284",
+          "selector": "[data-node-id=\"124:4284\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "124:4288",
+          "selector": "[data-node-id=\"124:4288\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:4289",
+          "selector": "[data-node-id=\"124:4289\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:4290",
+          "selector": "[data-node-id=\"124:4290\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/destinations/zanzibar/",
+      "frameId": "124:4630",
+      "reference": {
+        "file": "reference/124-4630-current.png",
+        "exported": "2026-12-24T06:33:18.518Z",
+        "sha256": "3c6129040dce17bd9120cbdef3a3409082c0bad2799d36ee126c390fc42be0ce",
+        "width": 1512,
+        "height": 7104,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "124:4632",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s124-4631",
+          "ref": {
+            "id": "124:4631",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 680
+          }
+        },
+        {
+          "name": "Facts",
+          "selector": "#s124-4667",
+          "ref": {
+            "id": "124:4667",
+            "name": "Facts",
+            "x": 78,
+            "y": 737,
+            "width": 1356,
+            "height": 124
+          }
+        },
+        {
+          "name": "Overview",
+          "selector": "#s124-4710",
+          "ref": {
+            "id": "124:4710",
+            "name": "Overview",
+            "x": 78,
+            "y": 961,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "Things to do",
+          "selector": "#s124-4751",
+          "ref": {
+            "id": "124:4751",
+            "name": "Things to do",
+            "x": 0,
+            "y": 1631,
+            "width": 1512,
+            "height": 581
+          }
+        },
+        {
+          "name": "When to go",
+          "selector": "#s124-4769",
+          "ref": {
+            "id": "124:4769",
+            "name": "When to go",
+            "x": 0,
+            "y": 2351,
+            "width": 1512,
+            "height": 737
+          }
+        },
+        {
+          "name": "Getting there",
+          "selector": "#s124-4785",
+          "ref": {
+            "id": "124:4785",
+            "name": "Getting there",
+            "x": 0,
+            "y": 3233,
+            "width": 1512,
+            "height": 856
+          }
+        },
+        {
+          "name": "Trips",
+          "selector": "#s124-4862",
+          "ref": {
+            "id": "124:4862",
+            "name": "Trips",
+            "x": 0,
+            "y": 4234,
+            "width": 1512,
+            "height": 757
+          }
+        },
+        {
+          "name": "FAQ",
+          "selector": "#s124-4870",
+          "ref": {
+            "id": "124:4870",
+            "name": "FAQ",
+            "x": 78,
+            "y": 5136,
+            "width": 1356,
+            "height": 654
+          }
+        },
+        {
+          "name": "CTA",
+          "selector": "#s124-4885",
+          "ref": {
+            "id": "124:4885",
+            "name": "CTA",
+            "x": 22,
+            "y": 5910,
+            "width": 1468,
+            "height": 640
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s124-4907",
+          "ref": {
+            "id": "124:4907",
+            "name": "Footer",
+            "x": 0,
+            "y": 6695,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "faq"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 25,
+      "navigation": [
+        {
+          "id": "124:4634",
+          "selector": "[data-node-id=\"124:4634\"]",
+          "destination": "/"
+        },
+        {
+          "id": "124:4636",
+          "selector": "[data-node-id=\"124:4636\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4637",
+          "selector": "[data-node-id=\"124:4637\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "124:4638",
+          "selector": "[data-node-id=\"124:4638\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:4639",
+          "selector": "[data-node-id=\"124:4639\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:4640",
+          "selector": "[data-node-id=\"124:4640\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:4650",
+          "selector": "[data-node-id=\"124:4650\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4720",
+          "selector": "[data-node-id=\"124:4720\"]",
+          "destination": "/gallery"
+        },
+        {
+          "id": "124:4865",
+          "selector": "[data-node-id=\"124:4865\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:5102",
+          "selector": "[data-node-id=\"124:5102\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:4914",
+          "selector": "[data-node-id=\"124:4914\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "124:4915",
+          "selector": "[data-node-id=\"124:4915\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "124:4920",
+          "selector": "[data-node-id=\"124:4920\"]",
+          "destination": "/about"
+        },
+        {
+          "id": "124:4921",
+          "selector": "[data-node-id=\"124:4921\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "124:4922",
+          "selector": "[data-node-id=\"124:4922\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "frameId": "126:2647",
+      "reference": {
+        "file": "reference/126-2647-current.png",
+        "exported": "2026-12-24T06:33:16.349Z",
+        "sha256": "9ad6eb7ebd9c91ee4a989e30d8546f4dc0a94c0a61d32a56deafa660971148a3",
+        "width": 1512,
+        "height": 4538,
+        "state": "default"
+      },
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": {
+            "id": "126:2649",
+            "x": 78,
+            "y": 49,
+            "width": 1356,
+            "height": 76
+          }
+        },
+        {
+          "name": "Hero",
+          "selector": "#s126-2648",
+          "ref": {
+            "id": "126:2648",
+            "name": "Hero",
+            "x": 22,
+            "y": 21,
+            "width": 1468,
+            "height": 600
+          }
+        },
+        {
+          "name": "Our story",
+          "selector": "#s126-2681",
+          "ref": {
+            "id": "126:2681",
+            "name": "Our story",
+            "x": 78,
+            "y": 741,
+            "width": 1356,
+            "height": 560
+          }
+        },
+        {
+          "name": "What we offer",
+          "selector": "#s126-2699",
+          "ref": {
+            "id": "126:2699",
+            "name": "What we offer",
+            "x": 78,
+            "y": 1381,
+            "width": 1356,
+            "height": 172
+          }
+        },
+        {
+          "name": "Why us",
+          "selector": "#s126-2712",
+          "ref": {
+            "id": "126:2712",
+            "name": "Why us",
+            "x": 0,
+            "y": 1694,
+            "width": 1512,
+            "height": 486
+          }
+        },
+        {
+          "name": "Guides",
+          "selector": "#s126-2749",
+          "ref": {
+            "id": "126:2749",
+            "name": "Guides",
+            "x": 78,
+            "y": 2325,
+            "width": 1356,
+            "height": 695
+          }
+        },
+        {
+          "name": "Trust strip",
+          "selector": "#s126-2757",
+          "ref": {
+            "id": "126:2757",
+            "name": "Trust strip",
+            "x": 22,
+            "y": 3100,
+            "width": 1468,
+            "height": 124
+          }
+        },
+        {
+          "name": "Plan your trip",
+          "selector": "#s126-2793",
+          "ref": {
+            "id": "126:2793",
+            "name": "Plan your trip",
+            "x": 78,
+            "y": 3304,
+            "width": 1356,
+            "height": 680
+          }
+        },
+        {
+          "name": "Footer",
+          "selector": "#s126-2840",
+          "ref": {
+            "id": "126:2840",
+            "name": "Footer",
+            "x": 0,
+            "y": 4129,
+            "width": 1512,
+            "height": 409
+          }
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "All non-default states and widths other than 1512",
+      "interactions": 19,
+      "navigation": [
+        {
+          "id": "126:2651",
+          "selector": "[data-node-id=\"126:2651\"]",
+          "destination": "/"
+        },
+        {
+          "id": "126:2653",
+          "selector": "[data-node-id=\"126:2653\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "126:2654",
+          "selector": "[data-node-id=\"126:2654\"]",
+          "destination": "/destinations"
+        },
+        {
+          "id": "126:2655",
+          "selector": "[data-node-id=\"126:2655\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "126:2656",
+          "selector": "[data-node-id=\"126:2656\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "126:2691",
+          "selector": "[data-node-id=\"126:2691\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "135:2931",
+          "selector": "[data-node-id=\"135:2931\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "135:2897",
+          "selector": "[data-node-id=\"135:2897\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "135:2943",
+          "selector": "[data-node-id=\"135:2943\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "126:2847",
+          "selector": "[data-node-id=\"126:2847\"]",
+          "destination": "/safaris"
+        },
+        {
+          "id": "126:2848",
+          "selector": "[data-node-id=\"126:2848\"]",
+          "destination": "/destinations/kilimanjaro"
+        },
+        {
+          "id": "126:2849",
+          "selector": "[data-node-id=\"126:2849\"]",
+          "destination": "/destinations/zanzibar"
+        },
+        {
+          "id": "126:2854",
+          "selector": "[data-node-id=\"126:2854\"]",
+          "destination": "/reviews"
+        },
+        {
+          "id": "126:2855",
+          "selector": "[data-node-id=\"126:2855\"]",
+          "destination": "/gallery"
+        }
+      ]
+    },
+    {
+      "route": "/plan-your-trip/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Planner",
+          "selector": "main > section",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/itineraries/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Content 2",
+          "selector": ".journey-content > section:nth-of-type(2)",
+          "ref": null
+        },
+        {
+          "name": "Content 3",
+          "selector": ".journey-content > section:nth-of-type(3)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/gallery/from-the-field/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "gallery"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/sitemap/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-itineraries/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/mt-kilimanjaro/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/day-trips/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/our-story/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/contact-us/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/destinations/mount-meru-trekking-tours/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/destinations/lake-natron-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/travel-advice/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-faqs/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/payment-cancellation/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/game-drives/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/big-five-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/honeymoon-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/beach-holidays/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/photography-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/bird-watching-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/hot-air-balloon-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/destinations/lake-eyasi/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/cultural-tours/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/walking-safaris/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-experiences/the-great-migration/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/safety-tips/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Content 1",
+          "selector": ".journey-content > section:nth-of-type(1)",
+          "ref": null
+        },
+        {
+          "name": "Explore",
+          "selector": ".explore-links",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry"
+      ],
+      "missing": "No dedicated page or state export"
+    },
+    {
+      "route": "/tanzania-safari-itineraries/ngorongoro-and-tarangire/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Route overview",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/tanzania-safari-itineraries/3-day-serengeti-adventure/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/tanzania-safari-itineraries/5-day-animal-safari/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/tanzania-safari-itineraries/tanzania-mid-range-safari/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/tanzania-safari-itineraries/11-day-tanzania-adventure/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/5-6-day-marangu-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/6-7-day-rongai-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/6-7-day-machame-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/6-8-day-lemosho-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/6-7-day-umbwe-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/mt-kilimanjaro/8-day-northern-circuit-route/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/day-trips/1-day-trip-to-arusha-national-park/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/day-trips/1-day-trip-to-lake-manyara-national-park/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/day-trips/lake-eyasi-day-trip/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Day by day",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map",
+        "daily"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/day-trips/materuni-waterfalls/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Route overview",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    },
+    {
+      "route": "/day-trips/ngorongoro-crater/",
+      "frameId": null,
+      "reference": null,
+      "sections": [
+        {
+          "name": "Header",
+          "selector": "nav.nav",
+          "ref": null
+        },
+        {
+          "name": "Hero",
+          "selector": ".journey-hero",
+          "ref": null
+        },
+        {
+          "name": "Trip navigation",
+          "selector": ".trip-scroll",
+          "ref": null
+        },
+        {
+          "name": "Overview",
+          "selector": "#overview",
+          "ref": null
+        },
+        {
+          "name": "Route overview",
+          "selector": "#route",
+          "ref": null
+        },
+        {
+          "name": "Route map",
+          "selector": ".adventure-route-map",
+          "ref": null
+        },
+        {
+          "name": "Quote",
+          "selector": ".journey-layout aside",
+          "ref": null
+        },
+        {
+          "name": "Price",
+          "selector": "#price",
+          "ref": null
+        },
+        {
+          "name": "More",
+          "selector": "#more",
+          "ref": null
+        },
+        {
+          "name": "CTA",
+          "selector": "#s114-1145",
+          "ref": null
+        },
+        {
+          "name": "Footer",
+          "selector": "main > footer",
+          "ref": null
+        }
+      ],
+      "states": [
+        "default",
+        "menu",
+        "enquiry",
+        "map"
+      ],
+      "missing": "No dedicated page or state export",
+      "templateReference": {
+        "id": "114:655",
+        "route": "/safaris/northern-serengeti-river-crossing/"
+      }
+    }
+  ]
+}

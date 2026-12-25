@@ -59,8 +59,34 @@ try {
     assert(page.url().endsWith('#s114-925'))
     await page.reload()
     await verify(2)
+    const sidebar = page.locator('.itinerary-sidebar')
+    const sidebarLayout = await sidebar.evaluate(async rail => {
+      const css = getComputedStyle(rail)
+      if (css.position !== 'sticky') return { position: css.position }
+      const bounds = rail.getBoundingClientRect()
+      const column = rail.parentElement.getBoundingClientRect()
+      const zoom = bounds.width / rail.offsetWidth
+      const start = scrollY + column.top - parseFloat(css.top) * zoom
+      window.scrollTo({ top: start + (column.height - bounds.height) / 2, behavior: 'instant' })
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      const quote = rail.querySelector('aside').getBoundingClientRect()
+      return {
+        position: css.position,
+        overflow: css.overflowY,
+        quoteTop: quote.top,
+        quoteBottom: quote.bottom,
+        menuBottom: document.querySelector('.sticky').getBoundingClientRect().bottom,
+        viewportBottom: window.innerHeight,
+      }
+    })
+    if (width >= 1024) {
+      assert.equal(sidebarLayout.position, 'sticky')
+      assert.equal(sidebarLayout.overflow, 'visible')
+      assert(sidebarLayout.quoteTop >= sidebarLayout.menuBottom, JSON.stringify(sidebarLayout))
+      assert(sidebarLayout.quoteBottom <= sidebarLayout.viewportBottom, JSON.stringify(sidebarLayout))
+    } else assert.equal(sidebarLayout.position, 'static')
     assert.deepEqual(errors, [])
-    console.log(width, 'scroll, click, reload and indicator alignment passed')
+    console.log(width, 'navigation and full sidebar passed')
     await page.close()
   }
 } finally {

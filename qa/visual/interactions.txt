@@ -1,0 +1,454 @@
+Scope 0:1 "Page 1"
+
+Interactions (451/451):
+- interaction 126:2897 @ node 24:62 "Safaris" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2898 @ node 24:63 "Destinations" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2899 @ node 24:64 "Kilimanjaro" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2900 @ node 24:65 "Reviews" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2901 @ node 113:574 "About us" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2908 @ node 73:356 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 96:784 @ node I96:802;96:502 "Card / Ngorongoro (previous)" | top-level 24:56 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 96:785 @ node I96:802;96:503 "Card / Tarangire (next)" | top-level 24:56 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 96:782 @ node I96:802;96:514 "Previous" | top-level 24:56 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 96:783 @ node I96:802;96:518 "Next" | top-level 24:56 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 126:3140 @ node I96:802;96:524 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 122:1503
+- interaction 115:1309 @ node 70:374 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2909 @ node 30:270 "Trip / Northern Serengeti River Crossing" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 114:655
+- interaction 126:2910 @ node 95:435 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 30:310 @ node 29:469 "Previous trips" | top-level 24:56 | ON_CLICK -> SCROLL_TO 30:244
+- interaction 30:309 @ node 29:473 "Next trips" | top-level 24:56 | ON_CLICK -> SCROLL_TO 30:270
+- interaction 126:2911 @ node 89:278 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 115:1310 @ node 70:398 "Button / Secondary" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 110:560 @ node 70:410 "Button / WhatsApp" | top-level 24:56 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 35:378 "FAQ / When is the best time to go?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 35:385 "FAQ / Which airport should I fly into?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 35:393 "FAQ / How do I pay?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 35:401 "FAQ / What’s included in the price?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 35:409 "FAQ / Can I change the plan?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 35:417 "FAQ / Do I need a visa?" | top-level 24:56 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:2902 @ node 36:371 "Safaris" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2903 @ node 36:372 "Kilimanjaro" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2904 @ node 36:373 "Zanzibar" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2905 @ node 36:377 "About us" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2906 @ node 36:378 "Reviews" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2907 @ node 36:379 "Gallery" | top-level 24:56 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 88:237 "WhatsApp" | top-level 24:56 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 56:374 "Facebook" | top-level 24:56 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 36:391 "Tripadvisor logo" | top-level 24:56 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 35:341 "State=Open" | top-level 35:356 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 35:348 "State=Closed" | top-level 35:356 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:2916 @ node 93:263 "Logo" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2912 @ node 93:266 "Destinations" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2913 @ node 93:267 "Kilimanjaro" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2914 @ node 93:268 "Reviews" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2915 @ node 113:575 "About us" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2922 @ node 93:386 "Trip / Northern Serengeti River Crossing" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 114:655
+- interaction 126:2923 @ node 113:720 "Trip / Machame route" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2924 @ node 113:738 "Trip / Lemosho route" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2925 @ node 104:564 "Button / WhatsApp" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 126:2917 @ node 93:635 "Kilimanjaro" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2918 @ node 93:636 "Zanzibar" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2919 @ node 93:640 "About us" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2920 @ node 93:641 "Reviews" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2921 @ node 93:642 "Gallery" | top-level 93:259 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 93:651 "WhatsApp" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 93:657 "Facebook" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 93:660 "Tripadvisor logo" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 113:804 @ node 113:795 "Chat on WhatsApp" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 113:817 @ node 113:805 "Send an email" | top-level 93:259 | ON_CLICK -> OPEN_URL
+- interaction 126:2955 @ node 95:459 "Logo" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2950 @ node 95:461 "Safaris" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2951 @ node 95:462 "Destinations" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2952 @ node 95:463 "Kilimanjaro" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2953 @ node 95:464 "Reviews" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2954 @ node 113:576 "About us" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2956 @ node 95:478 "Safaris" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2957 @ node 95:479 "Kilimanjaro" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2958 @ node 95:480 "Zanzibar" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2959 @ node 95:484 "About us" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2960 @ node 95:485 "Reviews" | top-level 95:456 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 88:240 @ node 95:495 "WhatsApp" | top-level 95:456 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 95:501 "Facebook" | top-level 95:456 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 95:504 "Tripadvisor logo" | top-level 95:456 | ON_CLICK -> OPEN_URL
+- interaction 96:779 @ node 96:433 "Card / Zanzibar (previous)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:707
+- interaction 96:780 @ node 96:434 "Card / Serengeti (next)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:500
+- interaction 96:777 @ node 96:445 "Previous" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:707
+- interaction 96:778 @ node 96:449 "Next" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:500
+- interaction 126:3139 @ node 96:455 "Button / Secondary" | top-level 96:776 | ON_CLICK -> NAVIGATE_TO 124:1658
+- interaction 96:784 @ node 96:502 "Card / Ngorongoro (previous)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 96:785 @ node 96:503 "Card / Tarangire (next)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 96:782 @ node 96:514 "Previous" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 96:783 @ node 96:518 "Next" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 126:3140 @ node 96:524 "Button / Secondary" | top-level 96:776 | ON_CLICK -> NAVIGATE_TO 122:1503
+- interaction 96:789 @ node 96:571 "Card / Serengeti (previous)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:500
+- interaction 96:790 @ node 96:572 "Card / Kilimanjaro (next)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:638
+- interaction 96:787 @ node 96:583 "Previous" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:500
+- interaction 96:788 @ node 96:587 "Next" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:638
+- interaction 126:3141 @ node 96:593 "Button / Secondary" | top-level 96:776 | ON_CLICK -> NAVIGATE_TO 124:2235
+- interaction 96:794 @ node 96:640 "Card / Tarangire (previous)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 96:795 @ node 96:641 "Card / Zanzibar (next)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:707
+- interaction 96:792 @ node 96:652 "Previous" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:569
+- interaction 96:793 @ node 96:656 "Next" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:707
+- interaction 126:3142 @ node 96:662 "Button / Secondary" | top-level 96:776 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 96:799 @ node 96:709 "Card / Kilimanjaro (previous)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:638
+- interaction 96:800 @ node 96:710 "Card / Ngorongoro (next)" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 96:797 @ node 96:721 "Previous" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:638
+- interaction 96:798 @ node 96:725 "Next" | top-level 96:776 | ON_CLICK -> CHANGE_TO 96:431
+- interaction 126:3143 @ node 96:731 "Button / Secondary" | top-level 96:776 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2931 @ node 114:659 "Logo" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2926 @ node 114:661 "Safaris" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2927 @ node 114:662 "Destinations" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2928 @ node 114:663 "Kilimanjaro" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2929 @ node 114:664 "Reviews" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2930 @ node 114:665 "About us" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 114:1239 @ node 114:698 "Link / Overview" | top-level 114:655 | ON_CLICK -> SCROLL_TO 114:716
+- interaction 114:1240 @ node 114:700 "Link / Day by day" | top-level 114:655 | ON_CLICK -> SCROLL_TO 114:828
+- interaction 114:1241 @ node 114:702 "Link / Price" | top-level 114:655 | ON_CLICK -> SCROLL_TO 114:925
+- interaction 114:1242 @ node 114:704 "Link / Reviews" | top-level 114:655 | ON_CLICK -> SCROLL_TO 114:991
+- interaction 114:1243 @ node 114:706 "Link / Questions" | top-level 114:655 | ON_CLICK -> SCROLL_TO 114:1129
+- interaction 126:2938 @ node 114:779 "Button / Secondary" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 130:3082 @ node 130:3078 "WhatsApp link" | top-level 114:655 | ON_CLICK -> OPEN_URL
+- interaction 130:2865 @ node I130:3084;130:2940;130:2702 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2724
+- interaction 130:2866 @ node I130:3084;130:2940;130:2706 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2710
+- interaction 130:2932 @ node I130:3084;130:2968;130:2895 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2917
+- interaction 130:2933 @ node I130:3084;130:2968;130:2899 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2903
+- interaction 130:2871 @ node I130:3139;130:2940;130:2744 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2766
+- interaction 130:2872 @ node I130:3139;130:2940;130:2748 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2752
+- interaction 130:2934 @ node I130:3139;130:2968;130:2909 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2889
+- interaction 130:2935 @ node I130:3139;130:2968;130:2913 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2917
+- interaction 130:2877 @ node I130:3220;130:2940;130:2786 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2808
+- interaction 130:2878 @ node I130:3220;130:2940;130:2790 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2794
+- interaction 130:2936 @ node I130:3220;130:2968;130:2923 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2903
+- interaction 130:2937 @ node I130:3220;130:2968;130:2927 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2889
+- interaction 130:2883 @ node I130:3301;130:2940;130:2828 "Previous" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2850
+- interaction 130:2884 @ node I130:3301;130:2940;130:2832 "Next" | top-level 114:655 | ON_CLICK -> CHANGE_TO 130:2836
+- interaction 115:1329 @ node 114:1062 "Button / Secondary" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2939 @ node 114:1067 "Button / Secondary" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 110:560 @ node 114:1137 "Button / WhatsApp" | top-level 114:655 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 114:1139 "FAQ / When is the best time to go?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 114:1140 "FAQ / Which airport should I fly into?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 114:1141 "FAQ / How do I pay?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 114:1142 "FAQ / What’s included in the price?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 114:1143 "FAQ / Can I change the plan?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 114:1144 "FAQ / Do I need a visa?" | top-level 114:655 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:2932 @ node 114:1179 "Safaris" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2933 @ node 114:1180 "Kilimanjaro" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2934 @ node 114:1181 "Zanzibar" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2935 @ node 114:1185 "About us" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2936 @ node 114:1186 "Reviews" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2937 @ node 114:1187 "Gallery" | top-level 114:655 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 114:1196 "WhatsApp" | top-level 114:655 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 114:1202 "Facebook" | top-level 114:655 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 114:1205 "Tripadvisor logo" | top-level 114:655 | ON_CLICK -> OPEN_URL
+- interaction 126:2944 @ node 115:868 "Logo" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2940 @ node 115:870 "Safaris" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2941 @ node 115:871 "Destinations" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2942 @ node 115:872 "Kilimanjaro" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2943 @ node 115:874 "About us" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 115:918 @ node 115:912 "Button / Secondary" | top-level 115:864 | ON_CLICK -> OPEN_URL
+- interaction 115:1219 @ node 115:1213 "Button / Secondary" | top-level 115:864 | ON_CLICK -> OPEN_URL
+- interaction 126:2945 @ node 115:1261 "Safaris" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2946 @ node 115:1262 "Kilimanjaro" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2947 @ node 115:1263 "Zanzibar" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2948 @ node 115:1267 "About us" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2949 @ node 115:1269 "Gallery" | top-level 115:864 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 115:1278 "WhatsApp" | top-level 115:864 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 115:1284 "Facebook" | top-level 115:864 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 115:1287 "Tripadvisor logo" | top-level 115:864 | ON_CLICK -> OPEN_URL
+- interaction 126:2965 @ node 121:1430 "Logo" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2961 @ node 121:1432 "Safaris" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2962 @ node 121:1434 "Kilimanjaro" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2963 @ node 121:1435 "Reviews" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2964 @ node 121:1436 "About us" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3127 @ node 121:1479 "Place / Serengeti" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 122:1503
+- interaction 126:3128 @ node 121:1491 "Place / Ngorongoro Crater" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:1658
+- interaction 126:3129 @ node 121:1504 "Place / Tarangire" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:2235
+- interaction 126:3130 @ node 121:1516 "Place / Lake Manyara" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:2812
+- interaction 126:3131 @ node 121:1528 "Place / Arusha National Park" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:3419
+- interaction 126:3132 @ node 121:1541 "Place / Kilimanjaro" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3133 @ node 121:1553 "Place / Zanzibar" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 153:3767 @ node 153:3722 "Park / Serengeti" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 122:1503
+- interaction 153:3813 @ node 153:3768 "Park / Ngorongoro Crater" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:1658
+- interaction 153:3859 @ node 153:3814 "Park / Tarangire" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:2235
+- interaction 153:3905 @ node 153:3860 "Park / Lake Manyara" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:2812
+- interaction 153:3951 @ node 153:3906 "Park / Arusha National Park" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:3419
+- interaction 113:804 @ node 121:1639 "Chat on WhatsApp" | top-level 121:1426 | ON_CLICK -> OPEN_URL
+- interaction 113:817 @ node 121:1650 "Send an email" | top-level 121:1426 | ON_CLICK -> OPEN_URL
+- interaction 126:2966 @ node 121:1669 "Safaris" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2967 @ node 121:1670 "Kilimanjaro" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2968 @ node 121:1671 "Zanzibar" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2969 @ node 121:1675 "About us" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:2970 @ node 121:1676 "Reviews" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2971 @ node 121:1677 "Gallery" | top-level 121:1426 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 121:1686 "WhatsApp" | top-level 121:1426 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 121:1692 "Facebook" | top-level 121:1426 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 121:1695 "Tripadvisor logo" | top-level 121:1426 | ON_CLICK -> OPEN_URL
+- interaction 126:3020 @ node 122:1507 "Logo" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3015 @ node 122:1509 "Safaris" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3016 @ node 122:1510 "Destinations" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3017 @ node 122:1511 "Kilimanjaro" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3018 @ node 122:1512 "Reviews" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3019 @ node 122:1513 "About us" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3027 @ node 122:1551 "Button / Secondary" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 173:3638 @ node I173:3673;173:3529 "Previous photo" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3639 @ node I173:3673;173:3532 "Next photo" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3640 @ node I173:3673;173:3536 "Thumbnail 2" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3641 @ node I173:3673;173:3537 "Thumbnail 3" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3642 @ node I173:3673;173:3538 "Thumbnail 4" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3643 @ node I173:3673;173:3539 "Thumbnail 5" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3644 @ node I173:3673;173:3540 "All photos" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 143:3911 @ node 143:3901 "Button / WhatsApp" | top-level 122:1503 | ON_CLICK -> OPEN_URL
+- interaction 126:3030 @ node 122:1758 "Button / Secondary" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3031 @ node 123:1621 "Trip / Northern Serengeti River Crossing" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 114:655
+- interaction 110:560 @ node 122:1773 "Button / WhatsApp" | top-level 122:1503 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 122:1775 "FAQ / When is the best time to visit?" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 122:1776 "FAQ / How many days do I need?" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 122:1777 "FAQ / Will I see a river crossing?" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 122:1778 "FAQ / What should I bring?" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 122:1779 "FAQ / Can children come?" | top-level 122:1503 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3021 @ node 122:1815 "Safaris" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3022 @ node 122:1816 "Kilimanjaro" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3023 @ node 122:1817 "Zanzibar" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3024 @ node 122:1821 "About us" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3025 @ node 122:1822 "Reviews" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3026 @ node 122:1823 "Gallery" | top-level 122:1503 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 122:1832 "WhatsApp" | top-level 122:1503 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 122:1838 "Facebook" | top-level 122:1503 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 122:1841 "Tripadvisor logo" | top-level 122:1503 | ON_CLICK -> OPEN_URL
+- interaction 126:3037 @ node 124:1662 "Logo" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3032 @ node 124:1664 "Safaris" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3033 @ node 124:1665 "Destinations" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3034 @ node 124:1666 "Kilimanjaro" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3035 @ node 124:1667 "Reviews" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3036 @ node 124:1668 "About us" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3044 @ node 124:1678 "Button / Secondary" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3045 @ node 124:1748 "Button / Secondary" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3046 @ node 124:1856 "Button / Secondary" | top-level 124:1658 | ON_CLICK -> OPEN_URL
+- interaction 126:3047 @ node 124:1893 "Button / Secondary" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 110:560 @ node 124:1906 "Button / WhatsApp" | top-level 124:1658 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:1908 "FAQ / How long do I need?" | top-level 124:1658 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:1909 "FAQ / Will I see the Big Five?" | top-level 124:1658 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:1910 "FAQ / Why are there no giraffes?" | top-level 124:1658 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:1911 "FAQ / Can I bring my children?" | top-level 124:1658 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:1912 "FAQ / Can I combine it with other parks?" | top-level 124:1658 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3038 @ node 124:1942 "Safaris" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3039 @ node 124:1943 "Kilimanjaro" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3040 @ node 124:1944 "Zanzibar" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3041 @ node 124:1948 "About us" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3042 @ node 124:1949 "Reviews" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3043 @ node 124:1950 "Gallery" | top-level 124:1658 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:1959 "WhatsApp" | top-level 124:1658 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:1965 "Facebook" | top-level 124:1658 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:1968 "Tripadvisor logo" | top-level 124:1658 | ON_CLICK -> OPEN_URL
+- interaction 126:3053 @ node 124:2239 "Logo" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3048 @ node 124:2241 "Safaris" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3049 @ node 124:2242 "Destinations" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3050 @ node 124:2243 "Kilimanjaro" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3051 @ node 124:2244 "Reviews" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3052 @ node 124:2245 "About us" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3060 @ node 124:2255 "Button / Secondary" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3061 @ node 124:2325 "Button / Secondary" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3062 @ node 124:2433 "Button / Secondary" | top-level 124:2235 | ON_CLICK -> OPEN_URL
+- interaction 126:3063 @ node 124:2470 "Button / Secondary" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 110:560 @ node 124:2483 "Button / WhatsApp" | top-level 124:2235 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:2485 "FAQ / Is one day enough?" | top-level 124:2235 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:2486 "FAQ / When are there most elephants?" | top-level 124:2235 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:2487 "FAQ / Are there lions and leopards?" | top-level 124:2235 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:2488 "FAQ / Can I bring my children?" | top-level 124:2235 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:2489 "FAQ / Can I combine it with other parks?" | top-level 124:2235 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3054 @ node 124:2519 "Safaris" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3055 @ node 124:2520 "Kilimanjaro" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3056 @ node 124:2521 "Zanzibar" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3057 @ node 124:2525 "About us" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3058 @ node 124:2526 "Reviews" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3059 @ node 124:2527 "Gallery" | top-level 124:2235 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:2536 "WhatsApp" | top-level 124:2235 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:2542 "Facebook" | top-level 124:2235 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:2545 "Tripadvisor logo" | top-level 124:2235 | ON_CLICK -> OPEN_URL
+- interaction 126:3069 @ node 124:2816 "Logo" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3064 @ node 124:2818 "Safaris" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3065 @ node 124:2819 "Destinations" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3066 @ node 124:2820 "Kilimanjaro" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3067 @ node 124:2821 "Reviews" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3068 @ node 124:2822 "About us" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3076 @ node 124:2832 "Button / Secondary" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3077 @ node 124:2902 "Button / Secondary" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3078 @ node 124:3010 "Button / Secondary" | top-level 124:2812 | ON_CLICK -> OPEN_URL
+- interaction 126:3079 @ node 124:3047 "Button / Secondary" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 110:560 @ node 124:3060 "Button / WhatsApp" | top-level 124:2812 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:3062 "FAQ / Will I see a lion in a tree?" | top-level 124:2812 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:3063 "FAQ / Is it worth stopping?" | top-level 124:2812 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3064 "FAQ / Are there flamingos all year?" | top-level 124:2812 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3065 "FAQ / Can I bring my children?" | top-level 124:2812 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3066 "FAQ / Can I combine it with other parks?" | top-level 124:2812 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3070 @ node 124:3096 "Safaris" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3071 @ node 124:3097 "Kilimanjaro" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3072 @ node 124:3098 "Zanzibar" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3073 @ node 124:3102 "About us" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3074 @ node 124:3103 "Reviews" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3075 @ node 124:3104 "Gallery" | top-level 124:2812 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:3113 "WhatsApp" | top-level 124:2812 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:3119 "Facebook" | top-level 124:2812 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:3122 "Tripadvisor logo" | top-level 124:2812 | ON_CLICK -> OPEN_URL
+- interaction 126:3085 @ node 124:3423 "Logo" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3080 @ node 124:3425 "Safaris" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3081 @ node 124:3426 "Destinations" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3082 @ node 124:3427 "Kilimanjaro" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3083 @ node 124:3428 "Reviews" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3084 @ node 124:3429 "About us" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3092 @ node 124:3439 "Button / Secondary" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3093 @ node 124:3509 "Button / Secondary" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3094 @ node 124:3617 "Button / Secondary" | top-level 124:3419 | ON_CLICK -> OPEN_URL
+- interaction 126:3095 @ node 124:3654 "Button / Secondary" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3096 @ node 124:3899 "Trip / Machame route" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 110:560 @ node 124:3667 "Button / WhatsApp" | top-level 124:3419 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:3669 "FAQ / Is it good for a first day?" | top-level 124:3419 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:3670 "FAQ / Are there lions?" | top-level 124:3419 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3671 "FAQ / Can I see Kilimanjaro?" | top-level 124:3419 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3672 "FAQ / Can I climb Mount Meru?" | top-level 124:3419 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:3673 "FAQ / Can I bring my children?" | top-level 124:3419 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3086 @ node 124:3703 "Safaris" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3087 @ node 124:3704 "Kilimanjaro" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3088 @ node 124:3705 "Zanzibar" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3089 @ node 124:3709 "About us" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3090 @ node 124:3710 "Reviews" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3091 @ node 124:3711 "Gallery" | top-level 124:3419 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:3720 "WhatsApp" | top-level 124:3419 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:3726 "Facebook" | top-level 124:3419 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:3729 "Tripadvisor logo" | top-level 124:3419 | ON_CLICK -> OPEN_URL
+- interaction 126:3101 @ node 124:4002 "Logo" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3097 @ node 124:4004 "Safaris" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3098 @ node 124:4005 "Destinations" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3099 @ node 124:4007 "Reviews" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3100 @ node 124:4008 "About us" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3107 @ node 124:4018 "Button / Secondary" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3108 @ node 124:4088 "Button / Secondary" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3109 @ node 124:4196 "Button / Secondary" | top-level 124:3998 | ON_CLICK -> OPEN_URL
+- interaction 126:3110 @ node 124:4233 "Button / Secondary" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 110:560 @ node 124:4246 "Button / WhatsApp" | top-level 124:3998 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:4248 "FAQ / Do I need climbing experience?" | top-level 124:3998 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:4249 "FAQ / What about altitude sickness?" | top-level 124:3998 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4250 "FAQ / Which route should I choose?" | top-level 124:3998 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4251 "FAQ / How cold is it at the top?" | top-level 124:3998 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4252 "FAQ / Can I do a safari after the climb?" | top-level 124:3998 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3102 @ node 124:4282 "Safaris" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3103 @ node 124:4284 "Zanzibar" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:3104 @ node 124:4288 "About us" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3105 @ node 124:4289 "Reviews" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3106 @ node 124:4290 "Gallery" | top-level 124:3998 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:4299 "WhatsApp" | top-level 124:3998 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:4305 "Facebook" | top-level 124:3998 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:4308 "Tripadvisor logo" | top-level 124:3998 | ON_CLICK -> OPEN_URL
+- interaction 126:3116 @ node 124:4634 "Logo" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:3111 @ node 124:4636 "Safaris" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3112 @ node 124:4637 "Destinations" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:3113 @ node 124:4638 "Kilimanjaro" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3114 @ node 124:4639 "Reviews" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3115 @ node 124:4640 "About us" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3122 @ node 124:4650 "Button / Secondary" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3123 @ node 124:4720 "Button / Secondary" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 126:3124 @ node 124:4828 "Button / Secondary" | top-level 124:4630 | ON_CLICK -> OPEN_URL
+- interaction 126:3125 @ node 124:4865 "Button / Secondary" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3126 @ node 124:5102 "Trip / Machame route" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 110:560 @ node 124:4878 "Button / WhatsApp" | top-level 124:4630 | ON_CLICK -> OPEN_URL
+- interaction 35:357 @ node 124:4880 "FAQ / How many nights do I need?" | top-level 124:4630 | ON_CLICK -> CHANGE_TO 35:348
+- interaction 35:358 @ node 124:4881 "FAQ / Can I swim all day?" | top-level 124:4630 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4882 "FAQ / What should I wear?" | top-level 124:4630 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4883 "FAQ / Can I go after Kilimanjaro?" | top-level 124:4630 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 35:358 @ node 124:4884 "FAQ / Can I bring my children?" | top-level 124:4630 | ON_CLICK -> CHANGE_TO 35:341
+- interaction 126:3117 @ node 124:4914 "Safaris" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:3118 @ node 124:4915 "Kilimanjaro" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:3119 @ node 124:4920 "About us" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 126:2647
+- interaction 126:3120 @ node 124:4921 "Reviews" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3121 @ node 124:4922 "Gallery" | top-level 124:4630 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 124:4931 "WhatsApp" | top-level 124:4630 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 124:4937 "Facebook" | top-level 124:4630 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 124:4940 "Tripadvisor logo" | top-level 124:4630 | ON_CLICK -> OPEN_URL
+- interaction 126:2976 @ node 126:2651 "Logo" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 24:56
+- interaction 126:2972 @ node 126:2653 "Safaris" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2973 @ node 126:2654 "Destinations" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 121:1426
+- interaction 126:2974 @ node 126:2655 "Kilimanjaro" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2975 @ node 126:2656 "Reviews" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:3014 @ node 126:2691 "Button / Secondary" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 146:4224 @ node 135:2931 "Offer / Safaris" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 146:4227 @ node 135:2897 "Offer / Kilimanjaro" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 146:4233 @ node 135:2943 "Offer / Zanzibar" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 113:804 @ node 126:2817 "Chat on WhatsApp" | top-level 126:2647 | ON_CLICK -> OPEN_URL
+- interaction 113:817 @ node 126:2828 "Send an email" | top-level 126:2647 | ON_CLICK -> OPEN_URL
+- interaction 126:2977 @ node 126:2847 "Safaris" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 93:259
+- interaction 126:2978 @ node 126:2848 "Kilimanjaro" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 124:3998
+- interaction 126:2979 @ node 126:2849 "Zanzibar" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 124:4630
+- interaction 126:2980 @ node 126:2854 "Reviews" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 115:864
+- interaction 126:2981 @ node 126:2855 "Gallery" | top-level 126:2647 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 88:240 @ node 126:2864 "WhatsApp" | top-level 126:2647 | ON_CLICK -> OPEN_URL
+- interaction 56:377 @ node 126:2870 "Facebook" | top-level 126:2647 | ON_CLICK -> OPEN_URL
+- interaction 56:378 @ node 126:2873 "Tripadvisor logo" | top-level 126:2647 | ON_CLICK -> OPEN_URL
+- interaction 130:2865 @ node 130:2702 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2724
+- interaction 130:2866 @ node 130:2706 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2710
+- interaction 130:2867 @ node 130:2716 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2696
+- interaction 130:2868 @ node 130:2720 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2724
+- interaction 130:2869 @ node 130:2730 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2710
+- interaction 130:2870 @ node 130:2734 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2696
+- interaction 130:2871 @ node 130:2744 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2766
+- interaction 130:2872 @ node 130:2748 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2752
+- interaction 130:2873 @ node 130:2758 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2738
+- interaction 130:2874 @ node 130:2762 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2766
+- interaction 130:2875 @ node 130:2772 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2752
+- interaction 130:2876 @ node 130:2776 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2738
+- interaction 130:2877 @ node 130:2786 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2808
+- interaction 130:2878 @ node 130:2790 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2794
+- interaction 130:2879 @ node 130:2800 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2780
+- interaction 130:2880 @ node 130:2804 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2808
+- interaction 130:2881 @ node 130:2814 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2794
+- interaction 130:2882 @ node 130:2818 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2780
+- interaction 130:2883 @ node 130:2828 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2850
+- interaction 130:2884 @ node 130:2832 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2836
+- interaction 130:2885 @ node 130:2842 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2822
+- interaction 130:2886 @ node 130:2846 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2850
+- interaction 130:2887 @ node 130:2856 "Previous" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2836
+- interaction 130:2888 @ node 130:2860 "Next" | top-level 130:2864 | ON_CLICK -> CHANGE_TO 130:2822
+- interaction 130:2932 @ node 130:2895 "Previous" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2917
+- interaction 130:2933 @ node 130:2899 "Next" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2903
+- interaction 130:2934 @ node 130:2909 "Previous" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2889
+- interaction 130:2935 @ node 130:2913 "Next" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2917
+- interaction 130:2936 @ node 130:2923 "Previous" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2903
+- interaction 130:2937 @ node 130:2927 "Next" | top-level 130:2931 | ON_CLICK -> CHANGE_TO 130:2889
+- interaction 130:2865 @ node I130:2940;130:2702 "Previous" | top-level 130:2938 | ON_CLICK -> CHANGE_TO 130:2724
+- interaction 130:2866 @ node I130:2940;130:2706 "Next" | top-level 130:2938 | ON_CLICK -> CHANGE_TO 130:2710
+- interaction 130:2932 @ node I130:2968;130:2895 "Previous" | top-level 130:2938 | ON_CLICK -> CHANGE_TO 130:2917
+- interaction 130:2933 @ node I130:2968;130:2899 "Next" | top-level 130:2938 | ON_CLICK -> CHANGE_TO 130:2903
+- interaction 173:3638 @ node 173:3529 "Previous photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3639 @ node 173:3532 "Next photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3640 @ node 173:3536 "Thumbnail 2" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3641 @ node 173:3537 "Thumbnail 3" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3642 @ node 173:3538 "Thumbnail 4" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3643 @ node 173:3539 "Thumbnail 5" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3644 @ node 173:3540 "All photos" | top-level 173:3637 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 173:3645 @ node 173:3552 "Previous photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3646 @ node 173:3555 "Next photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3647 @ node 173:3558 "Thumbnail 1" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3648 @ node 173:3560 "Thumbnail 3" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3649 @ node 173:3561 "Thumbnail 4" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3650 @ node 173:3562 "Thumbnail 5" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3651 @ node 173:3563 "All photos" | top-level 173:3637 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 173:3652 @ node 173:3575 "Previous photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3653 @ node 173:3578 "Next photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3654 @ node 173:3581 "Thumbnail 1" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3655 @ node 173:3582 "Thumbnail 2" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3656 @ node 173:3584 "Thumbnail 4" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3657 @ node 173:3585 "Thumbnail 5" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3658 @ node 173:3586 "All photos" | top-level 173:3637 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 173:3659 @ node 173:3598 "Previous photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3660 @ node 173:3601 "Next photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3661 @ node 173:3604 "Thumbnail 1" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3662 @ node 173:3605 "Thumbnail 2" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3663 @ node 173:3606 "Thumbnail 3" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3664 @ node 173:3608 "Thumbnail 5" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3614
+- interaction 173:3665 @ node 173:3609 "All photos" | top-level 173:3637 | ON_CLICK -> NAVIGATE_TO 95:456
+- interaction 173:3666 @ node 173:3621 "Previous photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3667 @ node 173:3624 "Next photo" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3668 @ node 173:3627 "Thumbnail 1" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3522
+- interaction 173:3669 @ node 173:3628 "Thumbnail 2" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3545
+- interaction 173:3670 @ node 173:3629 "Thumbnail 3" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3568
+- interaction 173:3671 @ node 173:3630 "Thumbnail 4" | top-level 173:3637 | ON_CLICK -> CHANGE_TO 173:3591
+- interaction 173:3672 @ node 173:3632 "All photos" | top-level 173:3637 | ON_CLICK -> NAVIGATE_TO 95:456

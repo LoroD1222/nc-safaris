@@ -74,7 +74,7 @@ try {
         }
         const trip = trips.find((t) => t.path === path)
         if (trip) {
-          assert.equal(await page.locator('#route li').count(), trip.days.length)
+          assert.equal(await page.locator('#route .adventure-day-list details').count(), trip.days.length)
           assert.equal(await page.locator('#price tbody tr').count(), trip.rates?.length || 0)
           if (trip.days.length) {
             await page.locator('a[href="#route"]').click()

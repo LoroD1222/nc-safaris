@@ -52,7 +52,7 @@ try {
     assert(Math.abs(transition[2] - transition[3]) < 1)
     await gallery.evaluate(el => el.getAnimations({subtree:true}).forEach(a => a.play()))
     await settle('Tarangire')
-    if (width > 1100) await gallery.locator('[data-name*="(next)"]:visible').click()
+    if (width >= 1024) await gallery.locator('[data-name*="(next)"]:visible').click()
     else {
       const photo = gallery.locator('[data-name*="(active)"]:visible')
       for (const [type,clientX] of [['pointerdown',240],['pointerup',70]]) {

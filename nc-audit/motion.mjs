@@ -22,18 +22,23 @@ try {
     await page.locator('.nav [data-name="Contact"]').click()
     await sample('Dialog','#planner[open]',230,'animationDuration')
     await page.keyboard.press('Escape')
-    const reveal = async (name, selector) => {
+    const reveal = async (name, selector, duration = 600) => {
       await page.locator(selector).first().evaluate(el => el.scrollIntoView({behavior:'instant', block:'center'}))
       if (reducedMotion === 'no-preference') {
         await page.waitForFunction(s => document.querySelector(s)?.classList.contains('reveal'), selector, {timeout:5000})
       }
-      await sample(name,selector,600,'animationDuration')
+      await sample(name,selector,duration,'animationDuration')
     }
     await reveal('Section heading','[data-section="Why NC Safaris"] > [data-name="Heading"]')
     await reveal('Trip card','[data-name="Track"] > .card')
     await page.goto(host.base + '/itineraries/')
     await ready(page)
     await reveal('Itinerary card','.journey-grid > .journey-card:nth-child(5)')
+    await page.goto(host.base + '/tanzania-safari-itineraries/3-day-serengeti-adventure/')
+    await ready(page)
+    await reveal('Overview photos','.adventure-overview > .adventure-photos',480)
+    await reveal('Route map','.adventure-route-map',480)
+    await reveal('Day panel','#adventure-day-1',480)
     await page.close()
   }
 } finally {

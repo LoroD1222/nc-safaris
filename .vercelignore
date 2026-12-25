@@ -5,3 +5,5 @@ out/
 *.zip
 tests/
 *.tsbuildinfo
+
+qa/

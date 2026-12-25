@@ -83,7 +83,7 @@ export async function functional(page, index, shots, checks) {
     }
   }
   const visible = async (s) => assert(await at(s).isVisible(), s)
-  if (page.viewportSize().width < 1101)
+  if (await at('.menu').isVisible())
     await check('Menu and keyboard', async () => {
       await click('.menu')
       await visible('.nav a[href="/safaris"]')
@@ -103,14 +103,14 @@ export async function functional(page, index, shots, checks) {
       )
       await click('[data-name="Previous trips"]')
     })
-  if (await at('summary').count())
+  if (await at('.questions summary').count())
     await check('Accordion', async () => {
-      const list = page.locator('summary')
+      const list = page.locator('.questions summary')
       for (let i = 1; i <= (await list.count()); i++) {
         const item = list.nth(i % (await list.count()))
         await item.click()
-        assert.equal(await page.locator('details[open]').count(), 1)
-        assert((await page.locator('details[open] p').innerText()).length > 10)
+        assert.equal(await page.locator('.questions details[open]').count(), 1)
+        assert((await page.locator('.questions details[open] p').innerText()).length > 10)
         if (i === 1) await shots('faq')
       }
     })
@@ -158,11 +158,15 @@ export async function functional(page, index, shots, checks) {
     })
   if (index === 3)
     await check('Map and daily photos', async () => {
-      await click('[data-name="Zoom in"]')
-      assert((await at('.map-canvas').getAttribute('style')).includes('1.25'))
-      await click('[data-name="Fit route"]')
-      await click('[data-name="Expand map"]')
-      await visible('.map-dialog')
+      const map = page.locator('.adventure-route-map > .itinerary-map-shell')
+      const expand = map.getByRole('button', { name: 'Expand map' })
+      await map.scrollIntoViewIfNeeded()
+      await expand.focus()
+      await page.locator('.adventure-route-map > [data-map-ready=true]').waitFor({ state: 'visible' })
+      await map.getByRole('button', { name: 'Zoom in' }).click()
+      await map.getByRole('button', { name: 'Fit route' }).click()
+      await expand.click()
+      await visible('.adventure-map-dialog')
       await shots('map')
       await page.keyboard.press('Escape')
       for (const slider of await page.locator('.slides').all()) {

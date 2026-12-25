@@ -118,7 +118,8 @@ for (const trip of trips) {
     days: arrayKeys(baselineDays(trip).map(day => ({ _type: 'itineraryDay', ...day }))),
     pricing: pricing(trip),
     ...(adventure ? {
-      routeIntro: 'Three days from Arusha, with two nights near the Serengeti.',
+      heroDescription: trip.heroDescription,
+      routeIntro: trip.routeIntro,
       facts: { nights: 2, kind: 'Private safari', startFinish: 'Arusha', stay: 'Lodge or tented camp' },
     } : {}),
     ...(framed ? {

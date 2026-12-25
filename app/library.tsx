@@ -26,21 +26,21 @@ const groups = [
     path: '/tanzania-safari-itineraries',
     title: 'Tanzania safaris',
     description:
-      'Choose a short stay in one park or follow a longer route from Lake Eyasi to the Serengeti, Ngorongoro and Tarangire.',
+      'Spend three days in the Serengeti, pair Ngorongoro with Tarangire or make an eleven-day loop that includes Lake Eyasi.',
     image: '9f70f37def8e226e-v2.webp',
   },
   {
     path: '/mt-kilimanjaro',
     title: 'Kilimanjaro routes',
     description:
-      'Compare six ways up Kilimanjaro, from nights in the Marangu huts to a long traverse of the northern slopes.',
+      'Compare six routes by days on the mountain, overnight stops and approach to the summit. Marangu uses huts and the other five use tents.',
     image: 'fe4e8edc5ea79969-v2.webp',
   },
   {
     path: '/day-trips',
     title: 'Day trips',
     description:
-      'Have a day to spare? Explore a nearby park, visit the lakeshore or spend time with local hosts.',
+      'Compare a drive from Arusha to the Momella Lakes, the forest at Lake Manyara or a visit with hosts near Lake Eyasi.',
     image: '8f895225005f0d69.webp',
   },
 ]
@@ -48,14 +48,14 @@ const directory = {
   path: '/itineraries',
   title: 'All itineraries',
   description:
-    'Explore Tanzania in a day, spend a week on Kilimanjaro or head out into the Serengeti. Find a route that fits your time.',
+    'Find a day trip from Arusha, compare routes up Kilimanjaro or choose how long to spend in the northern safari parks.',
   image: '16d471145c6f6828.webp',
 }
 const experiences = {
   path: '/tanzania-safari-experiences',
   title: 'Safari experiences',
   description:
-    'Spend a morning looking for birds, follow the big cats with a camera or add a few nights on the coast.',
+    'Plan around what you want to see or do, from a walk below Mount Meru to a balloon flight in the Serengeti or time on Zanzibar.',
   image: '3131b838b69206bc-v2.webp',
 }
 const field = {
@@ -400,8 +400,11 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
           <dl className="adventure-facts">
             {facts.map(([icon, label, value]) => (
               <div key={label}>
-                <span><img src={'/media/' + icon} alt="" width="24" height="24" /></span>
-                <div><dt>{label}</dt><dd>{value}</dd></div>
+                <dt>
+                  <span><img src={'/media/' + icon} alt="" width="24" height="24" /></span>
+                  {label}
+                </dt>
+                <dd>{value}</dd>
               </div>
             ))}
           </dl>
@@ -416,7 +419,7 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
           </a>
         </div>
       </section>
-      <ItineraryRouteSection trip={trip} days={days} intro={adventure ? 'Three days from Arusha, with two nights near the Serengeti.' : undefined} />
+      <ItineraryRouteSection trip={trip} days={days} intro={trip.routeIntro} />
       <ItineraryPrice trip={trip} />
       <section id="more">
         <div className="adventure-more-heading">
@@ -473,7 +476,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
           {trip ? <>
             {' / ' + trip.title}
             <h1>{trip.path === serengetiAdventurePath && trip.title === 'Serengeti Adventure' ? <>Serengeti <em>Adventure</em></> : trip.title}</h1>
-            <p>{trip.cms?.heroDescription ?? trip.description}</p>
+            <p>{(trip.cms ? trip.cms.heroDescription : trip.heroDescription) ?? trip.description}</p>
             <ul className="adventure-tags" aria-label="Trip details">
               <li>{duration(trip)}</li>
               <li>{trip.cms?.facts?.kind ?? (trip.path === serengetiAdventurePath ? 'Private safari' : tripKind(trip))}</li>

@@ -19,7 +19,7 @@ try {
     await browser.close()
     browser = await chromium.launch({ channel: 'chrome' })
   }
-  for (const width of remote ? [390, 1292] : [390, 1292, 320, 768, 1512]) {
+  for (const width of remote ? [390, 1292] : [390, 1080, 1292, 320, 768, 1512]) {
     const p = await browser.newPage({
       viewport: { width, height: 1000 },
       reducedMotion: 'no-preference',
@@ -60,7 +60,7 @@ try {
     const headline = await hero.locator('h1').boundingBox()
     assert(Math.abs(filmBounds.width - bounds.width) < 2)
     assert(headline.y > bounds.y && headline.y + headline.height < bounds.y + bounds.height)
-    if (width > 1100) {
+    if (width >= 1024) {
       assert(Math.abs(filmBounds.height - bounds.height) < 2)
       assert(headline.x < bounds.x + bounds.width * 0.1)
     }
@@ -94,7 +94,7 @@ try {
     await p.waitForFunction(() => !document.querySelector('video').paused)
     await p.emulateMedia({ reducedMotion: 'reduce' })
     await p.waitForFunction(() => document.querySelector('video').paused)
-    if (width < 1101) {
+    if (width < 1024) {
       const menu = p.locator('.menu')
       await menu.focus()
       await p.keyboard.press('Enter')

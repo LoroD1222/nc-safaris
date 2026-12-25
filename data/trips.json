@@ -8,8 +8,8 @@
     "duration": "3",
     "usd": 563,
     "image": "2bc01cd1e580a6f8.webp",
-    "description": "Combine the crater floor at Ngorongoro with Tarangire’s baobab woodland and elephant country.",
-    "note": "Ask us for the order of the park visits, overnight stops and meal plan for your dates.",
+    "description": "Pair a drive on the Ngorongoro Crater floor with time in Tarangire, where baobabs rise above the river valley.",
+    "note": "Ask which park comes first, where you’ll sleep between drives and which meals and park fees your quote covers.",
     "days": []
   },
   {
@@ -21,20 +21,20 @@
     "duration": "3",
     "usd": 1110,
     "image": "584df4e109b647a0.webp",
-    "description": "Two nights near the Serengeti give you a whole day on the plains between the drives from and back to Arusha.",
-    "note": "Stay in a lodge or tented camp near the park. Lunch and dinner are included on arrival, all three meals on day two and breakfast and lunch on the last day.",
+    "description": "Drive to the Serengeti on day one, spend day two in the park, then take an early game drive before the road back to Arusha.",
+    "note": "You’ll sleep in a lodge or tented camp near the park. Your quote confirms where you’ll stay. Meals are listed with each day below.",
     "days": [
       {
         "title": "Into the Serengeti",
-        "body": "Leave Arusha by road. Look for grazing herds as the landscape opens out and stop for wildlife on the way to camp."
+        "body": "Leave Arusha by road. Once you reach the park, the drive to camp becomes your first chance to stop for wildlife on the plains."
       },
       {
         "title": "A day on the plains",
-        "body": "Spend the day following the tracks across the grassland. Your guide looks for big cats and the herds they follow."
+        "body": "Spend the whole day in the park. Your guide follows fresh tracks and recent sightings to look for lions, cheetahs and grazing herds."
       },
       {
         "title": "One last game drive",
-        "body": "Set out early for a final drive before turning back towards Arusha."
+        "body": "Head out early for one more look at the plains, then leave the Serengeti and drive back to Arusha."
       }
     ],
     "rates": [
@@ -72,7 +72,9 @@
         540,
         540
       ]
-    }
+    },
+    "heroDescription": "A private road safari from Arusha, with two nights near the Serengeti and a full day on the plains.",
+    "routeIntro": "The drives from and back to Arusha bookend a full day in the park."
   },
   {
     "path": "/safaris/northern-serengeti-river-crossing",
@@ -83,24 +85,24 @@
     "duration": "4",
     "usd": 1338,
     "image": "53deb33c080d9872-v2.webp",
-    "description": "Spend two full days near Kogatende following the herds along the Mara River. The animals decide when to cross.",
-    "note": "Three nights at Sero Tented Camp.",
+    "description": "Drive from Arusha to Sero Tented Camp for three nights, with two full days to look for wildebeest near the Mara River.",
+    "note": "Staying at Sero Tented Camp for three nights lets you return to the river or explore the northern plains as the herds move.",
     "days": [
       {
-        "title": "From Arusha to the north",
-        "body": "Drive to the northern Serengeti."
+        "title": "Arusha to the northern Serengeti",
+        "body": "Leave Arusha for the drive to Sero Tented Camp. Once you reach the park, look for wildlife on the way to camp."
       },
       {
-        "title": "Mara River",
-        "body": "Watch the banks around Kogatende."
+        "title": "A day at the Mara River",
+        "body": "Spend a full day near the river. Your guide looks for herds gathering on the banks and chooses where to stop. The wildebeest cross on their own schedule."
       },
       {
-        "title": "Northern plains",
-        "body": "Follow the herds on a full-day drive."
+        "title": "Another full day up north",
+        "body": "Return to the river if the herds are close. Your guide can also use the day to look for lions and cheetahs on the northern plains."
       },
       {
-        "title": "Return to Arusha",
-        "body": "Leave after a morning game drive."
+        "title": "One last game drive, then home",
+        "body": "Go out early, then have breakfast and drive to Arusha for an afternoon or evening drop-off at your hotel or the airport."
       }
     ],
     "rates": [
@@ -149,28 +151,28 @@
     "duration": "5",
     "usd": 1220,
     "image": "20722db8c7ca4c89.webp",
-    "description": "Start with a night in Arusha, visit Tarangire and the crater, then spend a full day exploring the Serengeti.",
-    "note": "Ask about a sunrise balloon flight over the Serengeti and breakfast in the bush. We can confirm camp locations when you choose your dates.",
+    "description": "Spend your first night in Arusha, then go from Tarangire’s baobabs to the Ngorongoro Crater floor and a full day in the Serengeti.",
+    "note": "Ask which camps are available on your dates. If you want a sunrise balloon flight and bush breakfast, ask about adding it to your full Serengeti day.",
     "days": [
       {
         "title": "Arrive in Arusha",
-        "body": "Meet the team at Kilimanjaro airport or Namanga border and transfer to Arusha."
+        "body": "Meet the team at Kilimanjaro Airport or the Namanga border crossing, then transfer to Arusha for the first night."
       },
       {
         "title": "Tarangire’s baobabs",
-        "body": "Leave around 7.30 am for a game drive among the baobabs. Watch for elephants before heading towards Karatu."
+        "body": "Leave around 7.30 am for Tarangire. Look for elephants among the baobabs, then drive towards Karatu at the end of the day."
       },
       {
         "title": "Down into Ngorongoro",
-        "body": "Drive down to the crater floor, break for a picnic and travel on to the Serengeti."
+        "body": "Drop from the rim to the crater floor for a game drive and picnic. Continue to the Serengeti after lunch."
       },
       {
-        "title": "Track wildlife on the plains",
-        "body": "Spend the day exploring different parts of the park as your guide follows the latest sightings."
+        "title": "A full day in the Serengeti",
+        "body": "With no transfer today, spend the day on the plains. Your guide chooses tracks based on recent sightings and where the herds are grazing."
       },
       {
         "title": "Back to Arusha",
-        "body": "After breakfast, follow the road back through the highlands to Arusha."
+        "body": "Leave the Serengeti after breakfast and follow the road back through the highlands to Arusha."
       }
     ],
     "rates": [
@@ -219,28 +221,28 @@
     "duration": "5",
     "usd": 1785,
     "image": "e01ef75ee752c0b5-v2.webp",
-    "description": "Visit three parks by private vehicle, with a full day in the Serengeti and a final morning on the crater floor.",
-    "note": "This trip uses mid-range accommodation. Ask which lodges or camps have space on your dates.",
+    "description": "Start in Tarangire, spend a full day on the Serengeti plains and save the Ngorongoro Crater floor for the last morning.",
+    "note": "You’ll travel in a private vehicle and stay in mid-range lodges or camps. Your quote will name the properties available on your dates.",
     "days": [
       {
         "title": "Arusha to Tarangire",
-        "body": "Look for elephants and giraffes on your first drive in Tarangire."
+        "body": "Drive from Arusha into Tarangire for your first game drive. Look for elephants and giraffes in the baobab country."
       },
       {
-        "title": "On to the Serengeti",
-        "body": "Take another drive in Tarangire before the journey to the plains."
+        "title": "Tarangire to the Serengeti",
+        "body": "Spend another part of the morning in Tarangire, then take the road west to the Serengeti."
       },
       {
-        "title": "A full day in the park",
-        "body": "Watch for lions, zebra and wildebeest across the grasslands with your driver-guide."
+        "title": "A full day on the plains",
+        "body": "Stay in the Serengeti all day. Your driver-guide looks for lions near grazing zebra and wildebeest and can spend longer where the animals are active."
       },
       {
-        "title": "Towards the crater",
-        "body": "Spend the morning on safari, then leave the plains for the Ngorongoro highlands."
+        "title": "Serengeti to the crater highlands",
+        "body": "Take a final Serengeti drive in the morning. Leave the plains for the Ngorongoro highlands, ready for the next day’s descent."
       },
       {
-        "title": "Ngorongoro to Arusha",
-        "body": "Descend into the crater for a morning drive. Climb back up to the rim and return to Arusha."
+        "title": "Crater floor and Arusha",
+        "body": "Descend from the rim for a morning game drive across the crater floor. Come back up to the rim and drive to Arusha."
       }
     ],
     "rates": [
@@ -289,52 +291,52 @@
     "duration": "11",
     "usd": 2645,
     "image": "e39ed1930ccf4e83.webp",
-    "description": "Meet local hosts at Lake Eyasi before three nights in the Serengeti, two around Ngorongoro and two in Tarangire.",
-    "note": "The route starts with a hotel in Arusha and continues to lodges or camps. Confirm the full accommodation and meal plan with your quote.",
+    "description": "Follow a northern circuit from Lake Eyasi to three nights in the Serengeti, then spend two nights each near Ngorongoro and in Tarangire.",
+    "note": "Your first night is in an Arusha hotel. The rest of the route uses lodges or camps. Your quote confirms the properties and meal plan for each stop.",
     "days": [
       {
-        "title": "Welcome to Arusha",
-        "body": "Transfer from Kilimanjaro airport to your hotel."
+        "title": "First night in Arusha",
+        "body": "Meet the team at Kilimanjaro Airport for the drive to your hotel in Arusha."
       },
       {
-        "title": "Lake Eyasi",
-        "body": "Drive to the lake and settle in for two nights."
+        "title": "Arusha to Lake Eyasi",
+        "body": "Leave Arusha for Lake Eyasi, west of Karatu. Settle in for two nights near the seasonal lake."
       },
       {
-        "title": "Meet local communities",
-        "body": "Learn about Hadzabe traditions and Datoga craftsmanship with local hosts."
+        "title": "Meet hosts near Lake Eyasi",
+        "body": "Spend the day with local hosts. Learn about Hadzabe gathering traditions and Datoga metalwork where visits have been arranged and welcomed."
       },
       {
-        "title": "From the lake to the plains",
-        "body": "Travel into the Serengeti and watch for wildlife on the way to camp."
+        "title": "Lake Eyasi to the Serengeti",
+        "body": "Travel from the lakeshore to the Serengeti. Watch for wildlife on the way to your base for the next three nights."
       },
       {
-        "title": "Serengeti game drives",
-        "body": "Explore the open plains for a full day."
+        "title": "A full day on the plains",
+        "body": "Spend the day in the Serengeti. Search the open grassland for grazing herds and watch for big cats nearby."
       },
       {
-        "title": "Follow the herds",
-        "body": "Let recent sightings guide a second day in the park."
+        "title": "A second full Serengeti day",
+        "body": "Use the second day to explore a different part of the park or revisit an area where your guide has seen animals active."
       },
       {
-        "title": "Ngorongoro highlands",
-        "body": "Leave the Serengeti for a two-night stay near the crater."
+        "title": "Serengeti to Ngorongoro",
+        "body": "Leave the plains for two nights in the Ngorongoro highlands, near the crater."
       },
       {
-        "title": "Crater floor",
-        "body": "Descend for a game drive among the grazing herds."
+        "title": "Down to the crater floor",
+        "body": "Descend from the rim and spend the day looking for grazing herds across the open floor before returning to the highlands."
       },
       {
-        "title": "Tarangire",
-        "body": "Travel to Tarangire and settle into your lodge or camp."
+        "title": "Ngorongoro to Tarangire",
+        "body": "Drive to Tarangire and settle into your lodge or camp for the final two nights."
       },
       {
-        "title": "Elephants and baobabs",
-        "body": "Spend a full day spotting wildlife in Tarangire."
+        "title": "Along the Tarangire River",
+        "body": "Spend a full day in Tarangire. Look for elephants in the baobab woodland and along the river, especially in the dry months."
       },
       {
-        "title": "Departure",
-        "body": "Return to Arusha or Kilimanjaro airport after breakfast."
+        "title": "Return to Arusha or the airport",
+        "body": "After breakfast, drive back to Arusha or continue to Kilimanjaro Airport, according to your onward plans."
       }
     ],
     "rates": [
@@ -383,8 +385,8 @@
     "duration": "5–6",
     "usd": 1956,
     "image": "fe4e8edc5ea79969-v2.webp",
-    "description": "Sleep in mountain huts on a return journey through rainforest, open moorland and the Saddle between Kibo and Mawenzi.",
-    "note": "The six-day option adds a day at Horombo for acclimatisation before the climb to Kibo.",
+    "description": "Take Kilimanjaro’s hut route via Mandara, Horombo and Kibo. The descent returns through the same forest to Marangu Gate.",
+    "note": "The five-day route is shown below. The six-day option adds a night at Horombo Hut for acclimatisation before you cross the Saddle to Kibo.",
     "days": [
       {
         "title": "Marangu Gate to Mandara",
@@ -417,8 +419,8 @@
     "duration": "6–7",
     "usd": 2442,
     "image": "c683a487d302e014.webp",
-    "description": "Approach from the north, camp beneath Mawenzi and cross the Saddle to Kibo. The return trail comes out at Marangu.",
-    "note": "A seventh day can be added for acclimatisation before the summit approach.",
+    "description": "Ascend from Rongai on the north side, camp beneath Mawenzi and cross the Saddle to Kibo before descending to Marangu Gate.",
+    "note": "The six-day route is shown below. Ask where the extra acclimatisation day fits on the seven-day option.",
     "days": [
       {
         "title": "Start at Rongai Gate",
@@ -455,8 +457,8 @@
     "duration": "6–7",
     "usd": 2364,
     "image": "349e0577e07cd054.webp",
-    "description": "Camp on the southern approach to Kilimanjaro, crossing Shira and the Barranco Wall on the way to Barafu.",
-    "note": "This outline ends at Mweka Camp. Ask your guide to confirm the walk out, transfers and where an extra acclimatisation day fits before the summit attempt.",
+    "description": "Camp your way up Kilimanjaro’s southern approach, from Machame Gate through Shira, Barranco and Karanga to the summit trail from Barafu.",
+    "note": "The stages below go as far as Mweka Camp. Ask how the walk out and onward transfers fit into the six- or seven-day plan for your dates.",
     "days": [
       {
         "title": "Into the rainforest",
@@ -493,8 +495,8 @@
     "duration": "6–8",
     "usd": 2422,
     "image": "8e1afab6e9444ff0-v2.webp",
-    "description": "Take the western forest trail to the Shira Plateau before joining the southern route above Barranco.",
-    "note": "The eight-day route is shown here. Ask how the stages change on the six- or seven-day version.",
+    "description": "Start in the western rainforest, sleep at two camps on the Shira Plateau and join the southern trail near Barranco.",
+    "note": "The eight-day plan shows each overnight stop and the descent to Mweka Gate. Ask which stages are combined on the shorter options.",
     "days": [
       {
         "title": "Big Tree Camp",
@@ -539,8 +541,8 @@
     "duration": "6–7",
     "usd": 2387,
     "image": "21d30d4d4de4d7a7.webp",
-    "description": "A steep forest approach brings you to Barranco on the second day. From here the path follows the Southern Circuit.",
-    "note": "A seventh day can be built into the climb for acclimatisation or as a contingency.",
+    "description": "Climb the steep forest trail from Umbwe Gate to Umbwe Cave Camp, then join the Southern Circuit at Barranco.",
+    "note": "The six-day route is shown below. Ask where your guide would place a seventh day for acclimatisation or extra time on the mountain.",
     "days": [
       {
         "title": "The Umbwe trail",
@@ -577,8 +579,8 @@
     "duration": "8",
     "usd": 3123,
     "image": "e31d43480fee6444.webp",
-    "description": "Start in the west and wind around the northern slopes of the mountain, approaching the summit from School Hut.",
-    "note": "The final stage describes the summit attempt and descent towards Mweka. Confirm the exit schedule and transfer before booking onward travel.",
+    "description": "Cross the Shira Plateau from the west and loop around Kilimanjaro’s northern slopes to approach Uhuru Peak from School Hut.",
+    "note": "The last stage takes you down towards Mweka after the summit attempt. Confirm the gate exit and pickup before arranging onward travel.",
     "days": [
       {
         "title": "The western forest",
@@ -623,12 +625,12 @@
     "duration": "1",
     "usd": 450,
     "image": "bb8f6557833eb942.webp",
-    "description": "Drive from Arusha to the viewpoints above Ngurdoto Crater, then spend time by the shallow Momella Lakes.",
-    "note": "Private transport, park entry and a picnic are included. Walking or canoeing costs extra and needs to be arranged ahead.",
+    "description": "Take a day trip from Arusha to the wooded rim of Ngurdoto Crater and the birdlife of the Momella Lakes, below Mount Meru.",
+    "note": "The day includes private transport, park entry and a picnic. Ask in advance about the extra cost and availability of a walk or canoe trip.",
     "days": [
       {
-        "title": "A day below Mount Meru",
-        "body": "Leave your Arusha hotel early. Look for giraffes in the clearings, stop at the crater viewpoints and watch for birds around Momella. Break for a picnic, then explore by vehicle before returning to your hotel."
+        "title": "From Ngurdoto to the Momella Lakes",
+        "body": "Leave your Arusha hotel early. Watch for giraffes in the clearings, then stop above Ngurdoto Crater and near the Momella Lakes for birdwatching. Break for a picnic and continue by vehicle before returning to your hotel."
       }
     ],
     "rates": [
@@ -661,12 +663,12 @@
     "duration": "1",
     "usd": 480,
     "image": "18f0f503b0f348f1.webp",
-    "description": "Follow the edge of the Rift Valley from dense groundwater forest to the grassland around Lake Manyara.",
-    "note": "Ask which transfers, drinks and lunch arrangements are included for your group.",
+    "description": "Follow a day of game drives from the spring-fed forest at Lake Manyara to open grassland below the Rift Valley escarpment.",
+    "note": "Tell us where you’re staying. Ask what your quote covers for pickup, return transport, park fees, lunch and drinks.",
     "days": [
       {
-        "title": "Forest and grassland",
-        "body": "Allow around two hours from Arusha. Begin under the forest canopy looking for baboons and blue monkeys. Continue into open country to watch for elephants, giraffes and zebra, with time for birdwatching near the lake."
+        "title": "From forest canopy to lakeshore",
+        "body": "Allow about two hours by road from Arusha. Look for blue monkeys and baboons in the forest, then watch for elephants, giraffes and zebra in the open. Leave time for waterbirds near the lake."
       }
     ]
   },
@@ -679,12 +681,12 @@
     "duration": "1",
     "usd": 550,
     "image": "f3591f6cf5f75b91.webp",
-    "description": "Visit the seasonal lakeshore with a local guide and meet Hadzabe and Datoga hosts when visits are welcomed.",
-    "note": "Community visits are organised locally and depend on consent. Confirm pickup and bring a lunch plan unless meals are included in your quote.",
+    "description": "Drive from Arusha to Lake Eyasi, where the shoreline changes with the seasons and Hadzabe and Datoga hosts welcome arranged visits.",
+    "note": "Visits depend on local arrangements and the hosts’ consent. Confirm pickup, return timing and lunch when requesting your quote.",
     "days": [
       {
-        "title": "A day with local hosts",
-        "body": "Leave Arusha early to meet your local guide. Depending on the arrangements, learn about Hadzabe gathering traditions and Datoga metalwork. Explore the lakeshore, which changes with the seasons."
+        "title": "Lake Eyasi with local hosts",
+        "body": "Leave Arusha early to meet your local guide. Depending on what hosts have arranged, learn about Hadzabe gathering traditions or Datoga metalwork. Leave time to see the seasonal lakeshore."
       }
     ],
     "rates": [
@@ -717,8 +719,8 @@
     "duration": "1",
     "usd": null,
     "image": "2d6e0c24769db2c2-v2.webp",
-    "description": "Spend a day visiting Materuni Waterfalls in northern Tanzania.",
-    "note": "Send us your travel date and starting point for the day’s programme, transport arrangements and current price.",
+    "description": "Visit the Materuni waterfall on the Mware River in Uru Mashariki, in the Kilimanjaro foothills near Moshi.",
+    "note": "Tell us whether you’re starting from Arusha or Moshi. Ask about the trail on your dates, transport, lunch and whether a coffee farm visit can fit.",
     "days": []
   },
   {
@@ -730,8 +732,8 @@
     "duration": "1",
     "usd": null,
     "image": "0bc71e6b5ff76321.webp",
-    "description": "Explore Ngorongoro Crater on a single-day visit.",
-    "note": "Tell us where you’re staying and how many people are travelling. Ask about departure times, crater fees and the day’s price.",
+    "description": "Descend the rim of Ngorongoro for a game drive across a caldera floor of grassland, wetlands and pockets of forest.",
+    "note": "Share your starting point and party size. Ask when you’ll need to leave and which crater fees, transfers and meals your quote covers.",
     "days": []
   }
 ]

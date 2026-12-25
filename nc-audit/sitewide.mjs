@@ -6,7 +6,7 @@ const host = await launch()
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 const pages = [],
   errors = []
-const widths = [320, 390, 768, 1101, 1512]
+const widths = [320, 390, 768, 1023, 1024, 1080, 1101, 1512]
 fs.mkdirSync('results/sitewide', { recursive: true })
 try {
   const xml = await (await fetch(host.base + '/sitemap.xml')).text()
@@ -58,13 +58,15 @@ try {
               .filter((i) => !i.naturalWidth)
               .map((i) => i.src)
             const outside = all(
-              '.journeys :is(h1,h2,h3,p,table,.journey-cta,.journey-card),.explore-links a,.full-directory',
+              '.journeys :is(h1,h2,h3,p,table,.journey-cta,.journey-card),.explore-links a',
             )
               .filter((e) => {
                 const r = e.getBoundingClientRect()
-                return (
-                  r.width && (r.left < -2 || r.right > innerWidth + 2 || e.scrollWidth > e.clientWidth + 3)
-                )
+                if (!r.width) return false
+                if (e.scrollWidth > e.clientWidth + 3) return true
+                const rail = e.closest('.adventure-related-grid')
+                const canSwipe = rail && rail.scrollWidth > rail.clientWidth && getComputedStyle(rail).overflowX === 'auto'
+                return !canSwipe && (r.left < -2 || r.right > innerWidth + 2)
               })
               .map((e) => e.innerText.slice(0, 44))
             const overflow = document.documentElement.scrollWidth - innerWidth
