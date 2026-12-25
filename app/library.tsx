@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { AdventureItinerary } from './adventure-route-map'
 import { routeFor } from './itinerary-routes'
+import { whatsappUrl } from './whatsapp-widget'
 import plannerStyles from './plan-your-trip/planner.module.css'
 import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
 import { bundledTrips, photoSource, type Trip, type TripPhoto } from '../sanity/itineraries'
@@ -288,7 +289,7 @@ export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNot
             <h3>Make it <em>yours</em></h3>
             <p>{quoteNote ?? 'Tell our team in Arusha when you want to go and who’s coming.'}</p>
             <TripQuote trip={trip} label="Request a quote" />
-            <a href="https://wa.me/255755661512">
+            <a href={whatsappUrl}>
               <img src="/media/4641f56baa61d512.svg" alt="" width="24" height="24" /> Or chat with us on WhatsApp
             </a>
           </div>
@@ -513,7 +514,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
             {['/contact-us', '/payment-cancellation'].includes(entry.path) && (
               <address>
                 <a href="mailto:info@ncsafaris.com">info@ncsafaris.com</a>
-                <a href="https://wa.me/255755661512">WhatsApp +255 755 661 512</a>
+                <a href={whatsappUrl}>WhatsApp +255 755 661 512</a>
                 <a href="tel:+255756314119">Call +255 756 314 119</a>
               </address>
             )}

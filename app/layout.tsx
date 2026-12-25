@@ -1,4 +1,5 @@
 import { Controls } from './controls'
+import { WhatsAppWidget } from './whatsapp-widget'
 import type { ReactNode } from 'react'
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <WhatsAppWidget />
         <Controls />
       </body>
     </html>

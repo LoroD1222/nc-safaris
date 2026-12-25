@@ -13,6 +13,7 @@ import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
 import { CatalogPagination, catalogPageSize, catalogTripCount, ExtraClimbs } from '../safari-catalog'
+import { whatsappUrl as wa } from '../whatsapp-widget'
 
 type Layer = {
   name: string
@@ -74,8 +75,7 @@ export async function generateMetadata(props: Props) {
 }
 const tripadvisor =
   'https://www.tripadvisor.com/Attraction_Review-g297913-d23772703-Reviews-NC_SAFARIS_LIMITED-Arusha_Arusha_Region.html'
-const wa = 'https://wa.me/255755661512',
-  email = 'mailto:info@ncsafaris.com'
+const email = 'mailto:info@ncsafaris.com'
 const links: Record<string, string> = {
   Logo: '/',
   Instagram: 'https://www.instagram.com/ncsafaris/',

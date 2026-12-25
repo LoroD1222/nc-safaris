@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PhoneCountryPicker } from './phone-country-picker';
+import { whatsappUrl } from '../whatsapp-widget';
 
 import {
   accommodations, climbChoices, contactOptions, countries, dateFlexOptions, durationOptions,
@@ -12,7 +13,6 @@ import {
 import styles from './planner.module.css';
 
 const email = 'info@ncsafaris.com';
-const whatsappUrl = 'https://wa.me/255755661512';
 const trip = 'Tanzania trip planner';
 const stepTitles = [
   'What would you like to experience?', 'Who are you travelling with?', 'When would you like to travel?',

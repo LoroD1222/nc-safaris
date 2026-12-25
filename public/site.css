@@ -407,6 +407,88 @@ html {
   outline: 3px solid #176580;
   outline-offset: 3px;
 }
+.whatsapp-widget {
+  --chat-inset: 24px;
+  --chat-size: 62px;
+  position: fixed;
+  z-index: 11;
+  right: calc(var(--chat-inset) + env(safe-area-inset-right));
+  bottom: calc(var(--chat-inset) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: var(--chat-size);
+  height: var(--chat-size);
+  border-radius: 50%;
+  background: #158b48;
+  color: #fff;
+  box-shadow: 0 8px 24px #10552f55;
+}
+.whatsapp-widget > svg {
+  width: 55%;
+  height: 55%;
+}
+.whatsapp-widget-prompt {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 24px;
+  padding: 9px 14px;
+  background: #171717;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px #17171732;
+}
+body:has(.cms-preview) .whatsapp-widget {
+  bottom: calc(64px + env(safe-area-inset-bottom));
+}
+body:has(dialog[open], .nav.open) .whatsapp-widget {
+  display: none;
+}
+.whatsapp-widget:focus-visible .whatsapp-widget-prompt {
+  visibility: visible;
+  opacity: 1;
+  animation: none;
+}
+@media (hover: hover) {
+  .whatsapp-widget:hover {
+    background: #10733a;
+  }
+  .whatsapp-widget:hover .whatsapp-widget-prompt {
+    visibility: visible;
+    opacity: 1;
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .whatsapp-widget {
+    --chat-inset: 16px;
+    --chat-size: 54px;
+  }
+  body:has(form :is(input, textarea, select):focus) .whatsapp-widget {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-widget {
+    animation: whatsapp-pulse 2.2s ease-out 3;
+  }
+  .whatsapp-widget-prompt {
+    animation: whatsapp-prompt 7.8s ease both;
+  }
+  @keyframes whatsapp-pulse {
+    0% { box-shadow: 0 0 0 0 #25d36665, 0 8px 24px #10552f55; }
+    75%, 100% { box-shadow: 0 0 0 14px #25d36600, 0 8px 24px #10552f55; }
+  }
+  @keyframes whatsapp-prompt {
+    0%, 10%, 100% { visibility: hidden; opacity: 0; translate: 0 5px; }
+    16%, 86% { visibility: visible; opacity: 1; translate: none; }
+  }
+}
 @media (hover: hover) {
   footer .copy:is(a, button):hover {
     color: #914210 !important;
@@ -926,6 +1008,29 @@ html {
     inset: auto !important;
     scroll-snap-align: start;
     flex-shrink: 0;
+  }
+  #s24-169 [data-name='Animal guide'] {
+    scrollbar-width: none;
+  }
+  #s24-169 [data-name='Animal guide']::-webkit-scrollbar {
+    display: none;
+  }
+  #s24-169 [data-name='Best months'] {
+    display: flex;
+    align-items: center;
+    width: max-content !important;
+    max-width: calc(100% - 36px);
+    height: auto !important;
+    min-height: 32px;
+    padding: 6px 12px;
+  }
+  #s24-169 [data-name='Best months'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    font-size: clamp(14px, 3.4vw, 16px) !important;
+    line-height: 1.25 !important;
+    white-space: normal;
   }
   main [data-name='Track'] {
     display: flex;
