@@ -131,7 +131,9 @@ export function ExploreLinks() {
     </nav>
   )
 }
-function Grid({ items, trips, itinerary = false }: { items: Entry[]; trips: Trip[]; itinerary?: boolean }) {
+function Grid({ items, trips, itinerary = false, directoryCards = false }: {
+  items: Entry[]; trips: Trip[]; itinerary?: boolean; directoryCards?: boolean
+}) {
   return (
     <div className={itinerary ? "journey-grid adventure-related-grid adventure-fallback-cards" : "journey-grid"}>
       {items.map((item) => {
@@ -144,7 +146,7 @@ function Grid({ items, trips, itinerary = false }: { items: Entry[]; trips: Trip
               {trip && <span>{duration(trip)}</span>}
               <h3>{item.title}</h3>
               {trip && <p>{price(trip)}</p>}
-              <i aria-hidden>↗</i>
+              <i aria-hidden>{!directoryCards && '↗'}</i>
             </div>
           </a>
         )
@@ -461,7 +463,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
         : directory
   const related = guide && [...pages, ...library].find((p) => p.path === guide.related)
   return (
-    <article className={trip ? 'journeys adventure-itinerary' : 'journeys'}>
+    <article className={trip ? 'journeys adventure-itinerary' : entry === directory ? 'journeys journey-directory' : 'journeys'}>
       <header className="journey-hero" data-name={trip ? 'Hero' : undefined}>
         <img src={trip?.cms ? photoSource(trip.cms.cover) : '/media/' + entry.image} fetchPriority="high"
           alt={trip?.cms?.cover.alt ?? alt(entry.image)}
@@ -497,8 +499,10 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
           .filter((g) => entry === directory || g === entry)
           .map((g) => (
             <section key={g.path}>
-              <h2>{entry === g ? 'Choose your trip' : <a href={g.path + '/'}>{g.title} ↗</a>}</h2>
-              <Grid items={trips.filter((t) => groupOf(t) === g)} trips={trips} />
+              <h2>{entry === g ? 'Choose your trip' : (
+                <a className="journey-category-link" href={g.path + '/'}>{g.title}<i aria-hidden /></a>
+              )}</h2>
+              <Grid items={trips.filter((t) => groupOf(t) === g)} trips={trips} directoryCards={entry === directory} />
             </section>
           ))}
         {entry === experiences && (
