@@ -318,8 +318,7 @@
   pointer-events: none;
 }
 .adventure-route-map .itinerary-map-controls button,
-.adventure-route-map .itinerary-map-pan,
-.adventure-map-dialog-header button {
+.adventure-route-map .itinerary-map-pan {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -388,22 +387,22 @@
 .adventure-map-dialog {
   position: fixed;
   inset: 0;
-  width: min(1040px, calc(100% - 32px));
-  height: min(740px, calc(100dvh - 32px));
+  width: min(1440px, calc(100% - 48px));
+  height: min(780px, calc(100dvh - 48px));
   max-width: none;
   max-height: none;
   margin: auto;
-  padding: 14px;
+  padding: 0;
   overflow: hidden;
-  border: 0;
-  border-radius: 24px;
-  background: #fff7f0;
+  border: 1px solid #eadbd0;
+  border-radius: 28px;
+  background: #fff;
   color: #171717;
+  box-shadow: 0 24px 80px #28170f50;
 }
 .adventure-map-dialog[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 12px;
 }
 .adventure-map-dialog::backdrop {
   background: #171717ad;
@@ -415,16 +414,150 @@ body:has(.adventure-map-dialog[open]) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
+  padding: 14px clamp(16px, 3vw, 30px);
+  border-bottom: 1px solid #eadbd0;
 }
-.adventure-map-dialog-header strong {
-  font: 24px Caprasimo, serif;
+.adventure-route-map .adventure-map-dialog-header h3 {
+  margin: 0;
+  color: inherit;
+  font: clamp(22px, 2.5vw, 34px)/1.15 Caprasimo, serif;
+  overflow-wrap: anywhere;
+}
+.adventure-map-dialog-header button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #171717;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+}
+.adventure-map-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr);
+  min-height: 0;
 }
 .adventure-map-dialog .itinerary-map-shell {
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: auto;
+  border-radius: 0;
 }
 .adventure-route-map .adventure-map-dialog .itinerary-map-controls {
   justify-content: end;
+}
+.adventure-map-dialog .itinerary-pin.is-active {
+  box-shadow: 0 0 0 3px #a24e204d, 0 2px 6px #17171755;
+}
+.adventure-map-stop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border-inline-start: 1px solid #eadbd0;
+  background: #fff7f0;
+}
+.adventure-map-stop-panel h4 {
+  margin: 0;
+  font: 20px/1.2 Caprasimo, serif;
+}
+.adventure-map-stop-panel ol {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  max-height: min(34dvh, 300px);
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+.adventure-map-stop-panel ol > li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.adventure-map-stop-panel li button {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #eadbd0;
+  border-radius: 14px;
+  background: #fff;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.adventure-map-stop-panel li button[aria-pressed='true'] {
+  border-color: #daa579;
+  background: #fbe6d5;
+}
+.adventure-map-stop-number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #171717;
+  color: #fff;
+  font: 15px Caprasimo, serif;
+}
+.adventure-map-stop-panel li strong,
+.adventure-map-stop-panel li small {
+  display: block;
+}
+.adventure-map-stop-panel li small,
+.adventure-map-stop-detail p {
+  color: #555;
+}
+.adventure-map-stop-detail {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #eadbd0;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.adventure-map-stop-detail button {
+  justify-self: start;
+  min-height: 44px;
+  color: #a24e20;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .adventure-map-dialog {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 16px);
+    border-radius: 18px;
+  }
+  .adventure-map-dialog-header {
+    padding: 10px 14px;
+  }
+  .adventure-map-dialog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 43dvh) minmax(0, 1fr);
+  }
+  .adventure-map-stop-panel {
+    padding: 14px;
+    border-inline-start: 0;
+    border-top: 1px solid #eadbd0;
+  }
+  .adventure-map-stop-panel ol {
+    max-height: min(21dvh, 180px);
+  }
 }
 @media (pointer: coarse) {
   .adventure-route-map .itinerary-map-pan {
@@ -436,6 +569,14 @@ body:has(.adventure-map-dialog[open]) {
   }
   .adventure-route-map .itinerary-map-pan[aria-pressed='true'] {
     background: #f6c79c;
+  }
+  .adventure-map-dialog .itinerary-map-controls button,
+  .adventure-map-dialog .itinerary-map-pan {
+    min-height: 44px;
+  }
+  .adventure-map-dialog .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
   }
 }
 .adventure-route-map h3 {

@@ -64,10 +64,10 @@ export function routeFor(path: string, authored?: { days: RouteStop[][]; overvie
   const sequence = days.length ? days.flat() : overview
   const unique = new Map(sequence.map(stop => [keyFor(stop), stop]))
   const keys = [...unique.keys()]
-  const stops = [...unique].map(([key, stop]) => ({
-    ...stop,
-    dayIndex: dayKeys.findIndex(day => day.includes(key)),
-  }))
+  const stops = [...unique].map(([key, stop]) => {
+    const dayIndices = dayKeys.flatMap((day, index) => day.includes(key) ? [index] : [])
+    return { ...stop, dayIndices, dayIndex: dayIndices[0] ?? -1 }
+  })
   const dayStops = days.map((day, index) => {
     if (!day.length) return -1
     const stop = index === 0 && day[0].name === 'Arusha' && days.length > 1

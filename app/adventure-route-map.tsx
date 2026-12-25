@@ -1,7 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
 import type { FeatureCollection } from "geojson";
 
 import type { RoutePlan } from './itinerary-routes';
@@ -187,7 +187,7 @@ function SafariRouteMap({ route, selection, onSelect, onExplore, expanded = fals
         popup.options.maxWidth = Math.min(240, surface.clientWidth - 118);
         popup.options.offset = L.point(0, -pinSize / 2);
         content.append(title);
-        if (onExplore && stop.dayIndex >= 0) content.append(action);
+        if (callbacks.current.onExplore && stop.dayIndex >= 0) content.append(action);
         popup.setLatLng(coordinates[index]).setContent(content).openOn(instance);
       }
 
@@ -241,34 +241,68 @@ function SafariRouteMap({ route, selection, onSelect, onExplore, expanded = fals
   );
 }
 
-type Day = { title: string; content: ReactNode }
+type Day = { title: string; description: string; content: ReactNode }
 type DaySelection = Selection & { dayIndex: number }
 
-function AdventureRouteMap({ days, route, selection, onSelectStop, onExploreDay }: {
+function AdventureRouteMap({ title, days, route, selection, onSelectStop, onExploreDay }: {
+  title: string;
   days: Day[];
   route: RoutePlan;
   selection: DaySelection;
   onSelectStop: (index: number) => void;
-  onExploreDay: (index: number) => void;
+  onExploreDay: (dayIndex: number, stopIndex?: number) => void;
 }) {
+  const dialogId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
-  const stopToExplore = useRef<number>(null);
-  const [fullRoute, setFullRoute] = useState<Selection>();
+  const stopList = useRef<HTMLOListElement>(null);
+  const stopToExplore = useRef<DaySelection>(null);
+  const [fullRoute, setFullRoute] = useState<DaySelection>();
   const { stops, partial, segments } = route;
   const selectedName = stops[selection.index]?.name ?? days[selection.dayIndex]?.title;
+  const fullStop = fullRoute && stops[fullRoute.index];
+  const fullDayIndex = fullStop && fullStop.dayIndices.includes(fullRoute.dayIndex)
+    ? fullRoute.dayIndex : fullStop?.dayIndex ?? -1;
+  const fullDay = days[fullDayIndex];
+
+  useEffect(() => {
+    const list = stopList.current;
+    const row = list?.querySelector('[aria-pressed="true"]');
+    if (!list || !row) return;
+    const viewport = list.getBoundingClientRect();
+    const bounds = row.getBoundingClientRect();
+    list.scrollTop += bounds.top < viewport.top
+      ? bounds.top - viewport.top : Math.max(0, bounds.bottom - viewport.bottom);
+  }, [fullRoute?.index]);
+
+  function selectFullStop(index: number) {
+    setFullRoute(current => ({
+      index,
+      dayIndex: current?.index === index ? current.dayIndex : stops[index].dayIndex,
+      openPopup: true,
+    }));
+  }
+
+  function exploreFullStop() {
+    if (!fullRoute || !fullDay) return;
+    stopToExplore.current = { index: fullRoute.index, dayIndex: fullDayIndex };
+    dialog.current?.close();
+  }
 
   return (
     <div className="adventure-route-map">
       <h3>{days.length ? "Your route" : "Places on this trip"}</h3>
-      <SafariRouteMap route={route} selection={selection} onSelect={onSelectStop} fullRoute={{
-        id: "adventure-expanded-route",
+      {stops.length > 0 && <SafariRouteMap route={route} selection={selection} onSelect={onSelectStop} fullRoute={{
+        id: dialogId,
         onOpen: (event) => {
+          if (!dialog.current || dialog.current.open) return;
           expandButton.current = event.currentTarget;
-          setFullRoute(selection.index < 0 ? { index: 0 } : selection);
-          dialog.current?.showModal();
+          setFullRoute({ index: Math.max(selection.index, 0), dayIndex: selection.dayIndex });
+          dialog.current.showModal();
+          closeButton.current?.focus({ preventScroll: true });
         },
-      }} />
+      }} />}
       <div className="adventure-map-days">
         {segments.length > 0 && <p className="adventure-map-note">Route lines show the order of mapped stops.</p>}
         {partial && <p className="adventure-map-note">Selected locations from this itinerary are shown.</p>}
@@ -281,31 +315,65 @@ function AdventureRouteMap({ days, route, selection, onSelectStop, onExploreDay 
         </div>}
         {selectedName && <p className="itinerary-route-selection" aria-live="polite">{selectedName}</p>}
       </div>
-      <dialog id="adventure-expanded-route" className="adventure-map-dialog" ref={dialog} aria-label="Route map"
+      {stops.length > 0 && <dialog id={dialogId} className="adventure-map-dialog" ref={dialog}
+        aria-labelledby={dialogId + "-title"}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
         onClose={() => {
+          if (dialog.current?.open) return;
           setFullRoute(undefined);
           const stop = stopToExplore.current;
           stopToExplore.current = null;
-          if (stop === null) expandButton.current?.focus();
-          else onExploreDay(stops[stop].dayIndex);
+          if (stop) onExploreDay(stop.dayIndex, stop.index);
+          else expandButton.current?.focus({ preventScroll: true });
         }}>
-        <div className="adventure-map-dialog-header">
-          <strong>Your route</strong>
-          <button type="button" onClick={() => dialog.current?.close()}>Close map</button>
-        </div>
-        {fullRoute && (
-          <SafariRouteMap route={route} selection={fullRoute} onSelect={(index) => setFullRoute({ index, openPopup: true })}
-            onExplore={(index) => {
-              stopToExplore.current = index;
-              dialog.current?.close();
-            }} expanded />
+        <header className="adventure-map-dialog-header">
+          <h3 id={dialogId + "-title"}>{title}</h3>
+          <button ref={closeButton} type="button" aria-label="Close route map" onClick={() => dialog.current?.close()}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        {fullRoute && fullStop && (
+          <div className="adventure-map-dialog-layout">
+            <SafariRouteMap route={route} selection={fullRoute} onSelect={selectFullStop}
+              onExplore={fullDay ? exploreFullStop : undefined} expanded />
+            <div className="adventure-map-stop-panel">
+              <h4>Route stops</h4>
+              <ol ref={stopList} role="list" aria-label="Route stops">
+                {stops.map((stop, index) => (
+                  <li key={index}>
+                    <button type="button" aria-pressed={fullRoute.index === index} onClick={() => selectFullStop(index)}>
+                      <span className="adventure-map-stop-number" aria-hidden="true">{index + 1}</span>
+                      <span>
+                        <strong>{stop.name}</strong>
+                        {stop.dayIndices.length > 0 && <small>
+                          {stop.dayIndices.length === 1 ? "Day " : "Days "}
+                          {stop.dayIndices.map(dayIndex => dayIndex + 1).join(", ")}
+                        </small>}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <section className="adventure-map-stop-detail" aria-label="Selected stop">
+                <h4 aria-live="polite">{fullStop.name}</h4>
+                {fullDay && <>
+                  <strong>Day {fullDayIndex + 1} · {fullDay.title}</strong>
+                  <p>{fullDay.description}</p>
+                  <button type="button" onClick={exploreFullStop}>View day {fullDayIndex + 1} →</button>
+                </>}
+              </section>
+            </div>
+          </div>
         )}
-      </dialog>
+      </dialog>}
     </div>
   );
 }
 
-export function AdventureItinerary({ days, route, quote, children }: {
+export function AdventureItinerary({ title, days, route, quote, children }: {
+  title: string;
   days: Day[];
   route: RoutePlan;
   quote: ReactNode;
@@ -343,8 +411,8 @@ export function AdventureItinerary({ days, route, quote, children }: {
     setSelection({ index: route.dayStops[dayIndex] ?? -1, dayIndex });
   }
 
-  function exploreDay(dayIndex: number) {
-    selectDay(dayIndex);
+  function exploreDay(dayIndex: number, stopIndex = route.dayStops[dayIndex] ?? -1) {
+    setSelection({ index: stopIndex, dayIndex });
     setOpened((current) => current.has(dayIndex) ? current : new Set(current).add(dayIndex));
     requestAnimationFrame(() => {
       const summary = summaries.current[dayIndex];
@@ -367,7 +435,7 @@ export function AdventureItinerary({ days, route, quote, children }: {
   return (
     <div className="journey-layout">
       <div className="itinerary-sidebar" ref={sidebar}>
-        <AdventureRouteMap days={days} route={route} selection={selection} onExploreDay={exploreDay}
+        <AdventureRouteMap title={title} days={days} route={route} selection={selection} onExploreDay={exploreDay}
           onSelectStop={(index) => {
             const dayIndex = route.stops[index].dayIndex;
             setSelection({ index, dayIndex: dayIndex >= 0 ? dayIndex : selection.dayIndex });

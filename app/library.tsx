@@ -254,8 +254,9 @@ export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNot
       className={'adventure-route' + (framed ? ' adventure-route-framed' : '')}>
       <h2>{!days.length ? <>Route <em>overview</em></> : trip.duration === '1' ? <>Your <em>day</em></> : <>Day by <em>day</em></>}</h2>
       {description && <p>{description}</p>}
-      <AdventureItinerary route={tripRoute(trip)} days={days.map((day, i) => ({
+      <AdventureItinerary title={trip.title} route={tripRoute(trip)} days={days.map((day, i) => ({
         title: day.title,
+        description: day.body,
         content: (
           <div className={day.stay ? 'adventure-day with-stay' : day.photos?.length ? 'adventure-day' : 'adventure-day text-day'}>
             {day.photos?.length ? <ItineraryPhotos files={day.photos} label={'Day ' + (i + 1) + ' trip photo'} day={i + 1} /> : null}
