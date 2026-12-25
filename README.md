@@ -12,6 +12,25 @@ The route index is in `data/pages.json`. The per-page records preserve the Figma
 
 The optional import scripts require local design exports and are independent of the build. `scripts/catalog.mjs` overwrites generated data. Preserve manual changes before refreshing. Do not make raw design downloads, historic captures or environment files public.
 
+### Edit itineraries in Sanity
+
+The standalone Studio in `studio/` manages itineraries and reusable accommodations. Editors can change overview copy, ordered days, map stops, stays, meals, photos with alt text, USD rates, inclusions, extras and search metadata. Published itineraries feed the itinerary pages, category listings, related trips and sitemap. The homepage, destination pages and featured cards still use the approved design content. Linked cards use the itinerary’s current title, duration and starting price where the card displays those fields.
+
+1. Run `npm run sanity:dry-run` to validate the existing itineraries and generate `.work/sanity-itineraries/report.json` and `drafts.ndjson`. Review the three route outlines with the operator before adding day-by-day content.
+2. Set `SANITY_PROJECT_ID` and `SANITY_DATASET` in the website environment, using the NC Safaris project and dataset. Set `SANITY_API_READ_TOKEN` only for a private dataset. Copy `studio/.env.example` to `studio/.env.local` and enter the same identifiers there. Install Studio with `npm ci --prefix studio` and start it with `npm run sanity:studio`. Add the development Studio origin and any hosted Studio origin in the project’s CORS settings with credentials allowed.
+3. For the initial import, load the project and dataset into your shell and use a dataset-scoped write token in `SANITY_API_WRITE_TOKEN`. Run `npm run sanity:dry-run -- --write-drafts --project <project-id> --dataset <dataset>`. The importer verifies the target, creates only missing drafts and checks their IDs afterwards. The images already on the site are referenced by filename. Editors can replace them with Sanity uploads. Publish Sero Tented Camp before publishing the itinerary that links to it.
+4. To preview drafts, set `SANITY_API_PREVIEW_TOKEN` to a server-side Viewer token on a protected website preview and set `SANITY_STUDIO_PREVIEW_SITE` to its origin in Studio. Use **Preview itinerary** in the document actions. It opens a signed preview in a new tab. Use **Exit preview** to return to published content.
+5. Review the heading, day order, map, pricing and quote details before publishing. Keep existing URLs. New published paths in the supported itinerary categories appear in the category listings and sitemap. The website revalidates Sanity data every five minutes. Verify the resulting page and sitemap on the intended host after the cache refresh.
+
+With Sanity disconnected, the website uses its bundled content. Existing itineraries also use the bundled copy when their Sanity record is missing or invalid. Keep write and preview tokens off the client and out of Git. Transport, permits, inclusions and rates should come from NC Safaris’ approved itinerary content.
+
+### Safari Digital release workflow
+
+- Keep approved Figma frames and public URLs as the layout baseline. Check the homepage, catalogue, representative itinerary, and planner at phone, tablet and desktop widths.
+- Validate the Sanity schema and dry-run report before importing. Review a draft before publishing, then check the canonical URL, price, images, day order, sitemap and quote prefill on the preview.
+- Run the build, type and enquiry tests below. Use mock enquiry responses when verifying quote submission, failure states and PDF downloads. Verify live delivery separately through the approved test inbox.
+- Verify the preview against its GitHub commit. Confirm the intended production domain and open the published routes after an approved release.
+
 ## Enquiries
 
 “Plan my safari” links to `/plan-your-trip/`. The eight-step planner in `app/plan-your-trip/` saves preferences and notes in session storage and keeps contact details in memory. It offers a downloadable PDF and a manual email or WhatsApp draft. Contact and itinerary quote buttons retain the short enquiry form. Both forms use the NC Safaris endpoint below.

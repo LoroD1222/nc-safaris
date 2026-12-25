@@ -3,9 +3,12 @@ import homePreviews from '../../data/home-previews.json'
 import sizes from '../../data/sizes.json'
 import fs from 'node:fs'
 import { notFound } from 'next/navigation'
+import { draftMode } from 'next/headers'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
-import { library, LibraryPage, tripFor, tripByPath, ExploreLinks, planner, relatedTripsFor, ItineraryRouteSection } from '../library'
+import { library, libraryFor, LibraryPage, tripFor, ExploreLinks, planner, relatedTripsFor, ItineraryRouteSection, ItineraryPrice, duration, durationWithNights, dollars, lowestRate, price } from '../library'
+import { getTrips, hasSanity, photoSource, bundledTrips, type Trip } from '../../sanity/itineraries'
+import { framedPath } from '../../sanity/itinerary-model.mjs'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
@@ -31,34 +34,41 @@ type Layer = {
   runs?: { text: string; style: CSSProperties }[]
 }
 type Props = { params: Promise<{ slug?: string[] }> }
-export const dynamicParams = false
 export function generateStaticParams() {
+  if (hasSanity) return []
   return [...pages, ...library].map((p) => ({ slug: p.path.split('/').filter(Boolean) }))
 }
 async function content({ params }: Props) {
   const path = '/' + ((await params).slug || []).join('/')
-  const entry = library.find(p=>p.path===path)
+  const preview = hasSanity && !!process.env.SANITY_API_PREVIEW_TOKEN && (await draftMode()).isEnabled
+  const trips = await getTrips(preview ? path : undefined)
+  const trip = trips.find(item => item.path === path)
+  const entry = libraryFor(trips).find(p=>p.path===path)
   const page = pages.find((p) => p.path === (entry ? '/safaris' : path))
   if (!page) notFound()
   const root: Layer = JSON.parse(fs.readFileSync('data/' + page.id.replace(':', '-') + '.json', 'utf8'))
   const image = root.children.find((c) => c.name === 'Hero')?.file || '4a80aa5170fad1fc-v2.webp'
-  return { ...page, ...entry, entry, root, image: entry?.image || image, url: base + path + (path === '/' ? '' : '/') }
+  return { ...page, ...entry, entry, root, trips, trip, preview, image: entry?.image || image, url: base + path + (path === '/' ? '' : '/') }
 }
 export async function generateMetadata(props: Props) {
   const p = await content(props),
-    title = p.title + (p.path.startsWith('/day-trips/') ? ' day trip' : '') + ' | NC Safaris'
+    title = (p.trip?.cms?.seoTitle ?? ((p.trip?.cms?.title ?? p.title) + (p.path.startsWith('/day-trips/') ? ' day trip' : ''))) + ' | NC Safaris'
+  const description = p.trip?.cms?.seoDescription ?? p.trip?.cms?.description ?? p.description
+  const shareImage = p.trip?.cms ? photoSource(p.trip.cms.cover) : '/media/' + p.image
+  const absoluteImage = new URL(shareImage, base).href
   return {
     title,
-    description: p.description,
+    description,
+    ...(p.preview ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: p.url },
-    twitter: { card: 'summary_large_image', title, description: p.description, images: [base + '/media/' + p.image] },
+    twitter: { card: 'summary_large_image', title, description, images: [absoluteImage] },
     openGraph: {
       title,
-      description: p.description,
+      description,
       url: p.url,
       siteName: 'NC Safaris',
       type: 'website',
-      images: [base + '/media/' + p.image],
+      images: [absoluteImage],
     },
   }
 }
@@ -150,10 +160,31 @@ function Inquiry() {
   )
 }
 const slug = (id: string) => 's' + id.replace(':', '-')
+const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c')
 export default async function Page(props: Props) {
   const page = await content(props)
-  const pageTrip = tripByPath(page.path)
+  const { trip: pageTrip, trips } = page
   const { root } = page
+  const framed = page.path === framedPath ? pageTrip?.cms : undefined
+  const frameCopy = framed ? new Map<string, string>([
+    ['114:671', framed.title],
+    ['114:672', framed.heroDescription ?? framed.description],
+    ['114:691', duration(pageTrip!)],
+    ['114:709', price(pageTrip!)],
+    ['114:718', framed.overviewTitle ?? 'Wait for the crossing'],
+    ['114:719', framed.overviewParagraphs[0] ?? framed.description],
+    ['114:720', framed.overviewParagraphs[1] ?? framed.note ?? ''],
+    ['114:729', durationWithNights(pageTrip!, framed.facts?.nights)],
+    ...[
+      ['114:739', framed.facts?.kind], ['114:747', framed.facts?.startFinish],
+      ['114:757', framed.facts?.bestTime], ['114:767', framed.facts?.stay], ['114:774', framed.facts?.children],
+    ].filter((pair): pair is [string, string] => typeof pair[1] === 'string'),
+    ...['114:950', '114:955', '114:960', '114:965', '114:970', '114:975']
+      .map((id, i): [string, string] => [id, framed.pricing.included[i] ?? '']),
+    ...['114:980', '114:983', '114:986', '114:989']
+      .flatMap((id, i): [string, string][] => [[id, framed.pricing.extras[i]?.label ?? ''],
+        ['114:' + (Number(id.split(':')[1]) + 1), framed.pricing.extras[i]?.detail ?? '']]),
+  ]) : undefined
   const sections = root.children.filter((c) => !c.name.startsWith('Brush')).sort((a, b) => a.y - b.y)
   const brushes = root.children.filter((c) => c.name.startsWith('Brush'))
   let h1 = !!page.entry
@@ -165,9 +196,12 @@ export default async function Page(props: Props) {
     level = 0,
     extra: CSSProperties = {},
     variant = false,
+    cardTrip?: Trip,
   ): ReactNode {
     const { name, children: kids } = n
     if (n.id === '122:1605') return <SerengetiGallery key={n.id}/>
+    if (n.id === '114:925' && framed && (framed.pricing.included.length !== 6 || framed.pricing.extras.length !== 4))
+      return <div key={n.id} className="cms-framed-price"><ItineraryPrice trip={pageTrip!} sectionId={slug(n.id)} /></div>
     if (n.id === '114:828' && pageTrip) {
       // Keep the copy and photography from the approved Northern Serengeti frame.
       const columns = kids.find(child => child.name === 'Columns')!
@@ -262,7 +296,7 @@ export default async function Page(props: Props) {
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
     if (name.startsWith('Button /') && label(n) === 'Plan my safari') href = planner.path + '/'
     else if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
-    const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name) : undefined
+    const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name, trips) : undefined
     if (trip) href = trip.path + '/'
     else if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {
       value = name.split(' / ')[1]
@@ -358,11 +392,15 @@ export default async function Page(props: Props) {
     if (name === 'Page menu (sticky)') classes.push('sticky')
     const children: ReactNode[] = []
     if (n.file) {
+      const frameImageIndex = ['114:776', '114:777', '114:778'].indexOf(n.id)
+      const cmsPhoto = n.id === '114:656' ? framed?.cover
+        : frameImageIndex !== -1 ? framed?.gallery[frameImageIndex] : (trip?.cms?.cover.url ? trip.cms.cover : undefined)
+      const changedPhoto = cmsPhoto && (cmsPhoto.url || cmsPhoto.localFile !== n.file)
       const original = (sizes as Record<string, number>)[n.file]
       const preview = page.path === '/' && (homePreviews as Record<string, string>)[n.file]
       const slot = Math.ceil(n.w * Math.max(1, parseFloat(String(n.crop?.width || 100)) / 100))
       const responsive =
-        original && !n.photos
+        original && !n.photos && !changedPhoto
           ? {
               srcSet: [480, 800, original]
                 .map((w) => '/media/' + (w === original ? '' : w + '/') + n.file + ' ' + w + 'w')
@@ -395,11 +433,11 @@ export default async function Page(props: Props) {
         } as CSSProperties : undefined}>
           <img
             {...responsive}
-            alt={alt}
-            src={'/media/' + n.file}
+            alt={changedPhoto ? cmsPhoto.alt : alt}
+            src={changedPhoto ? photoSource(cmsPhoto) : '/media/' + n.file}
             width={Math.round(n.w)}
             height={Math.round(n.h)}
-            style={n.crop}
+            style={changedPhoto ? undefined : n.crop}
             loading={
               area === 'Hero' || name === 'Logo' || (n.y < 400 && area === 'Photos band') ||
               (page.path === '/' && n.svg && !variant) ? 'eager' : 'lazy'
@@ -430,9 +468,23 @@ export default async function Page(props: Props) {
         'Showing 9 of 13 trips': `Showing ${catalogPageSize} of ${catalogTripCount} trips`,
       }
       if (area === 'Routes' || page.path === '/destinations/kilimanjaro') {
-        const route = tripFor(parent)
+        const route = tripFor(parent, trips)
         if (route && label(n)==='Ask us') body = route.duration+' days'
-        if (route && label(n)==='Ask for price') body = 'From $'+route.usd.toLocaleString('en-US')
+        if (route && label(n)==='Ask for price' && route.usd) body = 'From $'+route.usd.toLocaleString('en-US')
+      }
+      const copy = label(n)
+      const edited = frameCopy?.get(n.id)
+      if (edited !== undefined && edited !== copy) body = edited
+      if (cardTrip?.cms) {
+        const bundled = bundledTrips.find(trip => trip.path === cardTrip.path)
+        const amount = lowestRate(cardTrip)
+        if (/^\d+(?:–\d+)? days?$/.test(copy) && duration(cardTrip) !== copy) body = duration(cardTrip)
+        if (/^From \$|^Ask for price$/.test(copy)) {
+          const updated = amount ? 'From ' + dollars(amount) : 'Ask for price'
+          if (updated !== copy) body = updated
+        }
+        if (bundled && bundled.title !== cardTrip.title && copy.replaceAll('\n', ' ').includes(bundled.title))
+          body = copy.replaceAll('\n', ' ').replace(bundled.title, cardTrip.title)
       }
       if (Object.hasOwn(replacements,label(n))) body = replacements[label(n)]
       if (label(n).startsWith('Home  /'))
@@ -454,7 +506,7 @@ export default async function Page(props: Props) {
       ))
     } else if (!n.svg)
       children.push(
-        ...kids.map((c) => render(c, name, area, locked || !!(href || action), level + 1, {}, variant)),
+        ...kids.map((c) => render(c, name, area, locked || !!(href || action), level + 1, {}, variant, trip ?? cardTrip)),
       )
     if (name.startsWith('Filter /')) {
       const field = name.slice(9)
@@ -475,7 +527,7 @@ export default async function Page(props: Props) {
         </button>,
       )
     if (name === 'Trips' && area === 'Safaris')
-      children.push(<ExtraClimbs key="extra-climbs" />)
+      children.push(<ExtraClimbs key="extra-climbs" trips={trips} />)
     if (name === 'More reviews' && area === 'Testimonials')
       children.push(
         <div key="controls" className="testimonial-controls" role="group" aria-label="Browse guest reviews">
@@ -536,8 +588,8 @@ export default async function Page(props: Props) {
       .find(n => n.name === 'Hero')!.children
       .filter(n => n.name === 'Cut-out corner' || n.name === 'Tripadvisor badge')
       .map(n => render(n, 'Hero', 'Hero', false, 1)),
-    relatedCards: relatedTripsFor(pageTrip!).map(trip => {
-      const card = itineraryCards.find(n => tripFor(n.name)?.path === trip.path)
+    relatedCards: relatedTripsFor(pageTrip!, trips).map(trip => {
+      const card = itineraryCards.find(n => tripFor(n.name, trips)?.path === trip.path)
       return card && render(card, 'Trips', 'More trips', false, 1)
     }),
   }
@@ -546,10 +598,10 @@ export default async function Page(props: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLd({
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            name: page.title,
+            name: pageTrip?.title ?? page.title,
             url: page.url,
             description: page.description,
             publisher: {
@@ -563,17 +615,19 @@ export default async function Page(props: Props) {
         }}
       />
       {page.path !== '/' && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({
           '@context':'https://schema.org', '@type':'BreadcrumbList',
-          itemListElement: [...pages,...library].filter(p=>p.path==='/' || p.path===page.path || page.path.startsWith(p.path+'/'))
+          itemListElement: [...pages,...libraryFor(trips)].filter(p=>p.path==='/' || p.path===page.path || page.path.startsWith(p.path+'/'))
             .sort((a,b)=>a.path.length-b.path.length)
-            .map((p,i)=>({'@type':'ListItem',position:i+1,name:p.path==='/'?'Home':p.title,item:base+p.path+(p.path==='/'?'':'/')}))
+            .map((p,i)=>({'@type':'ListItem',position:i+1,name:p.path==='/'?'Home':p.path===pageTrip?.path?pageTrip.title:p.title,item:base+p.path+(p.path==='/'?'':'/')}))
         })}} />
       )}
       <main data-page={page.path} id="s93-259-top">
+        {page.preview && <p className="cms-preview">Sanity draft preview · <a href="/api/sanity/exit-preview/">Exit preview</a></p>}
         {page.entry ? <>
           <LibraryPage
             entry={page.entry}
+            trips={trips}
             nav={render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}
             itineraryDesign={itineraryDesign}
           />

@@ -49,26 +49,36 @@ const routes: Record<string, Stops> = {
   'ngorongoro-crater': { places: ['crater'] },
 }
 
-export function routeFor(path: string) {
+export function itineraryStops(path: string) {
   const entry = routes[path.split('/').pop() ?? '']
-  const days = entry?.days ?? []
-  const sequence = days.length ? days.flat() : entry?.places ?? []
-  const keys = [...new Set(sequence)]
-  const stops = keys.map(key => ({
-    ...places[key],
-    dayIndex: days.findIndex(day => day.includes(key)),
+  return {
+    days: (entry?.days ?? []).map(day => day.map(key => places[key])),
+    overview: (entry?.places ?? []).map(key => places[key]),
+  }
+}
+
+export function routeFor(path: string, authored?: { days: RouteStop[][]; overview: RouteStop[] }) {
+  const { days, overview } = authored ?? itineraryStops(path)
+  const keyFor = (stop: RouteStop) => JSON.stringify([stop.name, ...stop.point])
+  const dayKeys = days.map(day => day.map(keyFor))
+  const sequence = days.length ? days.flat() : overview
+  const unique = new Map(sequence.map(stop => [keyFor(stop), stop]))
+  const keys = [...unique.keys()]
+  const stops = [...unique].map(([key, stop]) => ({
+    ...stop,
+    dayIndex: dayKeys.findIndex(day => day.includes(key)),
   }))
   const dayStops = days.map((day, index) => {
     if (!day.length) return -1
-    const key = index === 0 && day[0] === 'arusha' && days.length > 1
+    const stop = index === 0 && day[0].name === 'Arusha' && days.length > 1
       ? day[0]
-      : day.find(key => key !== 'arusha') ?? day[0]
-    return keys.indexOf(key)
+      : day.find(stop => stop.name !== 'Arusha') ?? day[0]
+    return keys.indexOf(keyFor(stop))
   })
   // Each continuous segment ends at a day whose locations are unspecified.
   const segments: number[][] = []
   let segment: number[] = []
-  for (const day of days) {
+  for (const day of dayKeys) {
     if (day.length === 0) {
       if (segment.length > 1) segments.push(segment)
       segment = []

@@ -1152,3 +1152,23 @@ body:has(.adventure-map-dialog[open]) {
     zoom: min(.762, calc((var(--available) - 8px) * .84 / 420px)) !important;
   }
 }
+
+.cms-framed-price {
+  width: min(calc(100% - 44px), 1356px);
+  margin: clamp(30px, 7vw, 88px) auto;
+}
+
+.cms-preview {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  z-index: 12;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #171717;
+  color: #fff;
+  font-size: 14px;
+}
+
+.cms-preview a {
+  text-decoration: underline;
+}

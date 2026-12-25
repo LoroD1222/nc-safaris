@@ -3,7 +3,8 @@ import dynamic from 'next/dynamic'
 import { AdventureItinerary } from './adventure-route-map'
 import { routeFor } from './itinerary-routes'
 import plannerStyles from './plan-your-trip/planner.module.css'
-import trips from '../data/trips.json'
+import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
+import { bundledTrips, photoSource, type Trip, type TripPhoto } from '../sanity/itineraries'
 import guides from '../data/guides.json'
 import media from '../data/recovered-media.json'
 import descriptions from '../data/descriptions.json'
@@ -72,10 +73,8 @@ const siteMap = {
   image: 'a2d51c716f9d4931.webp',
 }
 type Entry = typeof directory
-type Trip = (typeof trips)[number]
 type ItineraryDesign = { heroBadge: ReactNode; relatedCards: ReactNode[] }
 const serengetiAdventurePath = '/tanzania-safari-itineraries/3-day-serengeti-adventure'
-export const tripByPath = (path: string) => trips.find(trip => trip.path === path)
 const groupOf = (t: Trip) => groups.find((g) => g.path === '/' + t.category)!
 const photos = media.filter((m) => m.image)
 const alt = (image: string) => photos.find((m) => m.image === image)?.alt || descriptions[image] || ''
@@ -89,17 +88,19 @@ function tripImageSources(image: string, slot: string) {
     sizes: slot,
   }
 }
-const dollars = (n: number) => '$' + n.toLocaleString('en-US')
-const duration = (t: Trip) => t.duration + (t.duration === '1' ? ' day' : ' days')
-function lowestRate(t: Trip) {
+export const dollars = (n: number) => '$' + n.toLocaleString('en-US')
+export const duration = (t: Trip) => t.duration + (t.duration === '1' ? ' day' : ' days')
+export const durationWithNights = (t: Trip, nights?: number) => duration(t) + (nights
+  ? ', ' + nights + (nights === 1 ? ' night' : ' nights') : '')
+export function lowestRate(t: Trip) {
   const rates = t.rates?.flat().filter(Boolean)
-  return rates?.length ? Math.min(...rates) : t.usd
+  return t.cms?.pricing.startingPrice ?? (rates?.length ? Math.min(...rates) : t.usd)
 }
-function price(t: Trip) {
+export function price(t: Trip) {
   const min = lowestRate(t)
   return min ? 'From ' + dollars(min) + ' per person' : 'Ask for a price'
 }
-export const library: Entry[] = [
+const libraryPages: Entry[] = [
   planner,
   directory,
   experiences,
@@ -107,13 +108,15 @@ export const library: Entry[] = [
   siteMap,
   ...groups,
   ...guides,
-  ...trips.filter((t) => !pages.some((p) => p.path === t.path)),
 ]
-export function tripFor(name: string) {
+export const libraryFor = (trips: Trip[]) => [...libraryPages, ...trips.filter(t => !pages.some(p => p.path === t.path))]
+export const library = libraryFor(bundledTrips)
+export function tripFor(name: string, trips: Trip[]) {
   const key = name.split(' / ')[1]
-  return trips.find((t) => t.title === key || t.title === key + ' route')
+  const match = bundledTrips.find(t => t.title === key || t.title === key + ' route')
+  return match && trips.find(t => t.path === match.path)
 }
-export function relatedTripsFor(trip: Trip) {
+export function relatedTripsFor(trip: Trip, trips: Trip[]) {
   return trips.filter(item => item.category === trip.category && item.path !== trip.path).slice(0, 3)
 }
 export function ExploreLinks() {
@@ -127,14 +130,15 @@ export function ExploreLinks() {
     </nav>
   )
 }
-function Grid({ items, itinerary = false }: { items: Entry[]; itinerary?: boolean }) {
+function Grid({ items, trips, itinerary = false }: { items: Entry[]; trips: Trip[]; itinerary?: boolean }) {
   return (
     <div className={itinerary ? "journey-grid adventure-related-grid adventure-fallback-cards" : "journey-grid"}>
       {items.map((item) => {
         const trip = trips.find((t) => t.path === item.path)
         return (
           <a className="journey-card" key={item.path} href={item.path + '/'}>
-            <img src={'/media/' + item.image} loading="lazy" alt={alt(item.image)} />
+            <img src={trip?.cms ? photoSource(trip.cms.cover) : '/media/' + item.image} loading="lazy"
+              alt={trip?.cms?.cover.alt ?? alt(item.image)} />
             <div>
               {trip && <span>{duration(trip)}</span>}
               <h3>{item.title}</h3>
@@ -181,18 +185,23 @@ function Rates({ trip }: { trip: Trip }) {
     </div>
   )
 }
-function ItineraryPhotos({ files, label, day }: { files: string[]; label: string; day?: number }) {
+type PhotoInput = string | TripPhoto
+const photoFile = (photo: PhotoInput) => typeof photo === 'string' ? '/media/' + photo : photoSource(photo)
+const photoAlt = (photo: PhotoInput) => typeof photo === 'string' ? alt(photo) : photo.alt
+
+function ItineraryPhotos({ files, label, day }: { files: PhotoInput[]; label: string; day?: number }) {
+  const sources = files.map(photoFile)
   return (
     <div className={files.length > 1 ? "adventure-slides slides" : "adventure-slides"} role="group" aria-label={label}
-      data-photos={files.join(',')} data-descriptions={JSON.stringify(files.map(alt))}>
-      <img className="adventure-slide-image" src={'/media/' + files[0]} alt={alt(files[0])} loading="lazy" />
+      data-photos={sources.join(',')} data-descriptions={JSON.stringify(files.map(photoAlt))}>
+      <img className="adventure-slide-image" src={sources[0]} alt={photoAlt(files[0])} loading="lazy" />
       {day && <div className="adventure-day-number">
         <img src="/media/387f806cab2073a8.svg" alt="" width="103" height="103" />
         <span>{day}</span>
       </div>}
       {files.length > 1 && <>
       <div className="adventure-slide-dots" aria-hidden="true">
-        {files.map((file, i) => <i key={file} data-name={'Dot ' + (i + 1)} data-active={i === 0} />)}
+        {sources.map((file, i) => <i key={file} data-name={'Dot ' + (i + 1)} data-active={i === 0} />)}
       </div>
       <div className="adventure-slide-buttons">
         <button type="button" data-action="slide" data-value="-1" data-name="Previous" aria-label={'Previous ' + label}>
@@ -211,9 +220,16 @@ function ItineraryPhotos({ files, label, day }: { files: string[]; label: string
 type ItineraryDay = {
   title: string
   body: string
-  photos?: string[]
+  photos?: PhotoInput[]
   meals?: string
-  stay?: { name: string; detail?: string; photos: string[]; example?: boolean }
+  stay?: { name: string; detail?: string; photos: PhotoInput[]; example?: boolean }
+}
+
+function tripRoute(trip: Trip) {
+  const point = ({ name, lat, lng }: { name: string; lat: number; lng: number }) => ({ name, point: [lat, lng] as const })
+  return routeFor(trip.path, trip.cms && {
+    days: trip.cms.days.map(day => day.stops.map(point)), overview: trip.cms.routeStops.map(point),
+  })
 }
 
 const tripKind = (trip: Trip) => trip.category === 'mt-kilimanjaro' ? 'Kilimanjaro climb'
@@ -226,16 +242,19 @@ function TripQuote({ trip, label }: { trip: Trip; label: string }) {
   </button>
 }
 
-export function ItineraryRouteSection({ trip, days, intro, quoteNote, sectionId = 'route', framed = false }: {
+export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNote, sectionId = 'route', framed = false }: {
   trip: Trip; days: ItineraryDay[]; intro?: string; quoteNote?: string; sectionId?: string; framed?: boolean
 }) {
   const trekking = trip.category === 'mt-kilimanjaro'
   const quotePhoto = trekking ? '139e431a389a7344.webp' : '7ac4a7411832fc62-v2.webp'
+  const days = trip.cms?.days ?? bundledDays
+  const description = trip.cms?.routeIntro ?? intro
   return (
-    <section id={sectionId} className={'adventure-route' + (framed ? ' adventure-route-framed' : '')}>
+    <section id={sectionId} data-section={framed ? 'Day by day' : undefined}
+      className={'adventure-route' + (framed ? ' adventure-route-framed' : '')}>
       <h2>{!days.length ? <>Route <em>overview</em></> : trip.duration === '1' ? <>Your <em>day</em></> : <>Day by <em>day</em></>}</h2>
-      {intro && <p>{intro}</p>}
-      <AdventureItinerary route={routeFor(trip.path)} days={days.map((day, i) => ({
+      {description && <p>{description}</p>}
+      <AdventureItinerary route={tripRoute(trip)} days={days.map((day, i) => ({
         title: day.title,
         content: (
           <div className={day.stay ? 'adventure-day with-stay' : day.photos?.length ? 'adventure-day' : 'adventure-day text-day'}>
@@ -247,7 +266,7 @@ export function ItineraryRouteSection({ trip, days, intro, quoteNote, sectionId 
               </span>}
             </div>
             {day.stay && <div className="adventure-accommodation">
-              <ItineraryPhotos files={day.stay.photos} label={'Night ' + (i + 1) + ' accommodation photo'} />
+              {day.stay.photos.length > 0 && <ItineraryPhotos files={day.stay.photos} label={'Night ' + (i + 1) + ' accommodation photo'} />}
               {day.stay.example && <span className="adventure-stay-caption">Example stay</span>}
               <div className="adventure-stay-details">
                 <span><img src="/media/d6410c308f6966c5.svg" alt="" width="24" height="24" /></span>
@@ -280,52 +299,40 @@ export function ItineraryRouteSection({ trip, days, intro, quoteNote, sectionId 
   )
 }
 
-const adventurePhotos = [
-  ['3131b838b69206bc-v2.webp', 'e64bb33d125a7148-v2.webp', 'a05b64830bd5ce42-v2.webp'],
-  ['47c7aa12474f4596-v2.webp', '771c827d3c88d089-v2.webp', 'ff3730a5e6ac84d5-v2.webp'],
-  ['2a0be4f849acde05-v2.webp', '8e7ce86235664585-v2.webp', '458dd4e556a4829e.webp'],
-]
-const campPhotos = ['30e75395bae835ac-v2.webp', '94f0eb0bea98e173-v2.webp', '72510f321615687d-v2.webp']
-
-// Use photos already approved for each featured park.
-const parkPhotos: Record<string, string[]> = {
-  Serengeti: ['4a80aa5170fad1fc-v2.webp', 'a05b64830bd5ce42-v2.webp'],
-  'Tarangire National Park': ['e01ef75ee752c0b5-v2.webp', 'd724cee5c1aef56c-v2.webp'],
-  'Ngorongoro Crater': ['8fe5d1074fce30cd-v2.webp', '2036f2836c415169-v2.webp'],
-  'Lake Manyara National Park': ['7fdbe3c77844cc62-v2.webp', '4c0ed4722ae18c59-v2.webp'],
-}
-
-function ItineraryPrice({ trip }: { trip: Trip }) {
+export function ItineraryPrice({ trip, sectionId = 'price' }: { trip: Trip; sectionId?: string }) {
   const safari = trip.category === 'tanzania-safari-itineraries' && !!trip.rates
-  const included = safari ? ['Driver-guide', 'Pop-up roof safari vehicle', 'Park entry'] : []
-  if (trip.path === serengetiAdventurePath) included.push('Meals listed in the itinerary')
-  if (trip.path === '/day-trips/1-day-trip-to-arusha-national-park') included.push('Private transport', 'Park entry', 'Picnic')
-  const hasExtras = !!trip.extras || safari
+  const bundledInclusions = safari ? ['Driver-guide', 'Pop-up roof safari vehicle', 'Park entry'] : []
+  if (trip.path === serengetiAdventurePath) bundledInclusions.push('Meals listed in the itinerary')
+  if (trip.path === '/day-trips/1-day-trip-to-arusha-national-park') bundledInclusions.push('Private transport', 'Park entry', 'Picnic')
+  const included = trip.cms?.pricing.included ?? bundledInclusions
+  const extras = trip.cms?.pricing.extras ?? [
+    ...(trip.extras ? [
+      { label: 'Single room supplement', detail: 'from ' + dollars(Math.min(...trip.extras.singleRoom)) },
+      { label: 'Optional balloon flight', detail: 'from ' + dollars(trip.extras.balloon[0]) },
+    ] : []),
+    ...(safari ? [
+      { label: 'Tips and personal expenses', detail: 'not included' },
+      { label: 'Nights outside the itinerary', detail: 'not included' },
+    ] : []),
+  ]
   return (
-    <section id="price" className="adventure-price">
+    <section id={sectionId} data-section={sectionId === 'price' ? undefined : 'Price'} className="adventure-price">
       <h2>What’s in the <em>price</em></h2>
       <p className="adventure-price-lead">{price(trip)}</p>
-      {(trip.rates || included.length > 0 || hasExtras) && (
+      {(trip.rates || included.length > 0 || extras.length > 0) && (
         <div className="adventure-price-panels">
           {trip.rates && <div className="adventure-rate-panel"><Rates trip={trip} /></div>}
-          {(included.length > 0 || hasExtras) && <div className="adventure-price-details">
+          {(included.length > 0 || extras.length > 0) && <div className="adventure-price-details">
             {included.length > 0 && <div>
               <h3>Included</h3>
               <ul>{included.map(item => <li key={item}>
                 <span><img src="/media/75bf55b46020fd3c.svg" alt="" width="14" height="14" /></span>{item}
               </li>)}</ul>
             </div>}
-            {hasExtras && <div>
+            {extras.length > 0 && <div>
               <h3>Costs extra</h3>
               <dl>
-                {trip.extras && <>
-                  <div><dt>Single room supplement</dt><dd>from {dollars(Math.min(...trip.extras.singleRoom))}</dd></div>
-                  <div><dt>Optional balloon flight</dt><dd>from {dollars(trip.extras.balloon[0])}</dd></div>
-                </>}
-                {safari && <>
-                  <div><dt>Tips and personal expenses</dt><dd>not included</dd></div>
-                  <div><dt>Nights outside the itinerary</dt><dd>not included</dd></div>
-                </>}
+                {extras.map(({ label, detail }, i) => <div key={i}><dt>{label}</dt><dd>{detail}</dd></div>)}
               </dl>
             </div>}
           </div>}
@@ -337,27 +344,29 @@ function ItineraryPrice({ trip }: { trip: Trip }) {
   )
 }
 
-function TripPage({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[] }) {
+function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; relatedCards: ReactNode[] }) {
   const adventure = trip.path === serengetiAdventurePath
   const rate = lowestRate(trip)
   const group = groupOf(trip)
-  const relatedTrips = relatedTripsFor(trip)
-  const route = routeFor(trip.path)
+  const relatedTrips = relatedTripsFor(trip, trips)
+  const route = tripRoute(trip)
   const routeLabel = !trip.days.length ? 'Route' : trip.duration === '1' ? 'Your day' : 'Day by day'
+  const editorialFacts = trip.cms?.facts
   const facts = [
-    ['4bc50fc70d5d67f5.svg', 'How long', duration(trip) + (adventure ? ', 2 nights' : '')],
-    ['5b1953f250df9351.svg', 'Kind of trip', adventure ? 'Private safari' : tripKind(trip)],
-    ...(adventure ? [
-      ['100b6fd43fad9b14.svg', 'Start and finish', 'Arusha'],
-      ['d6410c308f6966c5.svg', 'Where you sleep', 'Lodge or tented camp'],
-    ] : []),
-  ]
-  const gallery = adventure ? [
+    ['4bc50fc70d5d67f5.svg', 'How long', durationWithNights(trip, editorialFacts?.nights ?? (adventure && !trip.cms ? 2 : 0))],
+    ['5b1953f250df9351.svg', 'Kind of trip', editorialFacts?.kind ?? (adventure ? 'Private safari' : tripKind(trip))],
+    ['100b6fd43fad9b14.svg', 'Start and finish', editorialFacts?.startFinish ?? (adventure && !trip.cms ? 'Arusha' : null)],
+    ['d6410c308f6966c5.svg', 'Where you sleep', editorialFacts?.stay ?? (adventure && !trip.cms ? 'Lodge or tented camp' : null)],
+    ['d4f66d4f61b5f63d.svg', 'Best time', editorialFacts?.bestTime],
+    ['120eb734914e1158.svg', 'Children', editorialFacts?.children],
+  ].filter(([, , value]) => value)
+  const bundledGallery = adventure ? [
     ['059e1563eef24407-v2.webp', 'Safari vehicle and cheetahs on the Serengeti plains'],
     ['4a80aa5170fad1fc-v2.webp', 'Lions next to an NC Safaris vehicle'],
     ['a05b64830bd5ce42-v2.webp', 'Lionesses on a road in the Serengeti'],
   ] : [...new Set([trip.image, ...route.stops.flatMap(stop => parkPhotos[stop.name]?.[0] ?? [])])]
     .slice(0, 3).map(image => [image, alt(image)])
+  const gallery = trip.cms ? (trip.cms.gallery.length ? trip.cms.gallery : [trip.cms.cover]) : bundledGallery.map(([localFile, alt]) => ({ localFile, alt }))
   const days: ItineraryDay[] = trip.days.map((day, i) => ({
     ...day,
     photos: adventure ? adventurePhotos[i] : parkPhotos[route.stops[route.dayStops[i]]?.name]
@@ -385,9 +394,9 @@ function TripPage({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[
       </nav>
       <section id="overview" className="adventure-overview">
         <div>
-          <h2>{duration(trip)} <em>in Tanzania</em></h2>
+          <h2>{trip.cms?.overviewTitle || <>{duration(trip)} <em>in Tanzania</em></>}</h2>
           <p>{trip.description}</p>
-          {days.length > 0 && <p>{trip.note}</p>}
+          {days.length > 0 && trip.note && <p>{trip.note}</p>}
           <dl className="adventure-facts">
             {facts.map(([icon, label, value]) => (
               <div key={label}>
@@ -398,9 +407,9 @@ function TripPage({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[
           </dl>
         </div>
         <div className="adventure-photos">
-          {gallery.map(([file, label]) => (
-            <img key={file} src={'/media/' + file} alt={label} loading="lazy" width="680" height="392"
-              {...tripImageSources(file, '(max-width: 1023px) 90vw, 680px')} />
+          {gallery.map((image, index) => (
+            <img key={index} src={photoSource(image)} alt={image.alt} loading="lazy" width="680" height="392"
+              {...(image.localFile && !('url' in image && image.url) ? tripImageSources(image.localFile, '(max-width: 1023px) 90vw, 680px') : {})} />
           ))}
           <a href="/gallery/" className="adventure-secondary">
             See all photos <span><img src="/media/4f2647c180be6a73.svg" alt="" width="16" height="16" /></span>
@@ -420,13 +429,13 @@ function TripPage({ trip, relatedCards }: { trip: Trip; relatedCards: ReactNode[
           <div className="journey-grid adventure-related-grid">
             {relatedCards.map((card, i) => <div className="adventure-card-slot" key={relatedTrips[i].path}>{card}</div>)}
           </div>
-        ) : <Grid items={relatedTrips} itinerary />}
+        ) : <Grid items={relatedTrips} trips={trips} itinerary />}
       </section>
     </>
   )
 }
-export function LibraryPage({ entry, nav, itineraryDesign }: {
-  entry: Entry; nav: ReactNode; itineraryDesign?: ItineraryDesign
+export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
+  entry: Entry; nav: ReactNode; trips: Trip[]; itineraryDesign?: ItineraryDesign
 }) {
   if (entry === planner) return (
     <>
@@ -449,8 +458,9 @@ export function LibraryPage({ entry, nav, itineraryDesign }: {
   return (
     <article className={trip ? 'journeys adventure-itinerary' : 'journeys'}>
       <header className="journey-hero" data-name={trip ? 'Hero' : undefined}>
-        <img src={'/media/' + entry.image} fetchPriority="high" alt={alt(entry.image)}
-          {...(trip ? tripImageSources(entry.image, '(max-width: 1023px) calc(100vw - 20px), min(97vw, 1468px)') : {})} />
+        <img src={trip?.cms ? photoSource(trip.cms.cover) : '/media/' + entry.image} fetchPriority="high"
+          alt={trip?.cms?.cover.alt ?? alt(entry.image)}
+          {...(trip && !trip.cms?.cover.url ? tripImageSources(entry.image, '(max-width: 1023px) calc(100vw - 20px), min(97vw, 1468px)') : {})} />
         {nav}
         <div className="journey-heading">
           <a href="/">Home</a>
@@ -462,12 +472,12 @@ export function LibraryPage({ entry, nav, itineraryDesign }: {
           )}
           {trip ? <>
             {' / ' + trip.title}
-            <h1>{trip.path === serengetiAdventurePath ? <>Serengeti <em>Adventure</em></> : trip.title}</h1>
-            <p>{trip.description}</p>
+            <h1>{trip.path === serengetiAdventurePath && trip.title === 'Serengeti Adventure' ? <>Serengeti <em>Adventure</em></> : trip.title}</h1>
+            <p>{trip.cms?.heroDescription ?? trip.description}</p>
             <ul className="adventure-tags" aria-label="Trip details">
               <li>{duration(trip)}</li>
-              <li>{trip.path === serengetiAdventurePath ? 'Private safari' : tripKind(trip)}</li>
-              {trip.path === serengetiAdventurePath && <li>All year</li>}
+              <li>{trip.cms?.facts?.kind ?? (trip.path === serengetiAdventurePath ? 'Private safari' : tripKind(trip))}</li>
+              {(trip.cms?.facts?.bestTime || trip.path === serengetiAdventurePath) && <li>{trip.cms?.facts?.bestTime ?? 'All year'}</li>}
             </ul>
           </> : <>
             <h1>{entry.title}</h1>
@@ -477,19 +487,19 @@ export function LibraryPage({ entry, nav, itineraryDesign }: {
         {itineraryDesign?.heroBadge}
       </header>
       <div className="journey-content">
-        {trip && <TripPage trip={trip} relatedCards={itineraryDesign?.relatedCards ?? []} />}
+        {trip && <TripPage trip={trip} trips={trips} relatedCards={itineraryDesign?.relatedCards ?? []} />}
         {groups
           .filter((g) => entry === directory || g === entry)
           .map((g) => (
             <section key={g.path}>
               <h2>{entry === g ? 'Choose your trip' : <a href={g.path + '/'}>{g.title} ↗</a>}</h2>
-              <Grid items={trips.filter((t) => groupOf(t) === g)} />
+              <Grid items={trips.filter((t) => groupOf(t) === g)} trips={trips} />
             </section>
           ))}
         {entry === experiences && (
           <section>
             <h2>What would you like to do?</h2>
-            <Grid items={guides.filter((g) => g.path.startsWith(entry.path + '/'))} />
+            <Grid items={guides.filter((g) => g.path.startsWith(entry.path + '/'))} trips={trips} />
           </section>
         )}
         {guide && (
@@ -513,7 +523,7 @@ export function LibraryPage({ entry, nav, itineraryDesign }: {
           <section>
             <h2>Find a page</h2>
             <div className="journey-index">
-              {[...pages, ...library]
+              {[...pages, ...libraryFor(trips)]
                 .filter((p) => p.path !== entry.path)
                 .map((p) => (
                   <a key={p.path} href={p.path === '/' ? '/' : p.path + '/'}>

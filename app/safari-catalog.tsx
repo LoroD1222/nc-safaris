@@ -1,5 +1,6 @@
 import trips from '../data/trips.json'
 import descriptions from '../data/descriptions.json'
+import { photoSource, type Trip } from '../sanity/itineraries'
 
 const summaries: Record<string, string> = {
   'Marangu route': 'Stay in mountain huts',
@@ -13,26 +14,30 @@ const extraClimbs = trips.filter(trip => Object.hasOwn(summaries, trip.title))
 export const catalogPageSize = 9
 export const catalogTripCount = catalogPageSize + extraClimbs.length
 
-export function ExtraClimbs() {
-  return extraClimbs.map(trip => (
-    <a key={trip.path} className="layer picture card extra-climb"
-      data-name={'Trip / ' + trip.title} href={trip.path + '/'} hidden>
+export function ExtraClimbs({ trips }: { trips: Trip[] }) {
+  return extraClimbs.map(original => {
+    const trip: Trip = trips.find(item => item.path === original.path) ?? original
+    const cms = trip.cms
+    const rate = trip.usd ?? (trip.rates?.flat().some(Boolean) ? Math.min(...trip.rates.flat().filter(Boolean)) : null)
+    return <a key={trip.path} className="layer picture card extra-climb"
+      data-name={'Trip / ' + original.title} href={trip.path + '/'} hidden>
       <span className="art">
-        <img src={'/media/' + trip.image} alt={descriptions[trip.image] || ''} loading="lazy" />
+        <img src={cms ? photoSource(cms.cover) : '/media/' + trip.image}
+          alt={cms?.cover.alt ?? descriptions[trip.image] ?? ''} loading="lazy" />
         <span />
       </span>
       <span className="climb-days">{trip.duration} days</span>
       <span className="climb-caption">
         <strong>Kilimanjaro,<br />{trip.title}</strong>
-        <span>{summaries[trip.title]}</span>
-        <b>From ${trip.usd?.toLocaleString('en-US')}</b>
+        <span>{summaries[original.title]}</span>
+        <b>{rate ? 'From $' + rate.toLocaleString('en-US') : 'Ask for price'}</b>
       </span>
       <img className="climb-corner" alt="" src="/media/905bde88322a9e18.svg" loading="lazy" />
       <span className="climb-open" data-name="Open">
         <img src="/media/1534b8bfb277dd91.svg" alt="" loading="lazy" />
       </span>
     </a>
-  ))
+  })
 }
 
 export function CatalogPagination() {

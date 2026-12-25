@@ -578,11 +578,11 @@ if (destinations) {
 }
 function advance(el, step) {
   const box = el.closest('[data-photos]'),
-    set = box.dataset.photos.split(',')
+    set = box.dataset.photos.split(',').map(photo => photo.startsWith('/') || photo.startsWith('https://cdn.sanity.io/') ? photo : '/media/' + photo)
   const img = $('img', box),
-    at = set.indexOf(img.src.split('/').pop())
+    at = set.indexOf(img.getAttribute('src'))
   const next = (at + step + set.length) % set.length
-  img.src = '/media/' + set[next]
+  img.src = set[next]
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
     img.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
   img.alt = JSON.parse(box.dataset.descriptions || '[]')[next] || ('Itinerary photo ' + (next+1))
