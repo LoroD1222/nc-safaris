@@ -409,8 +409,13 @@
   }
   .explore-links {
     justify-content: flex-start;
-    gap: 16px 24px;
+    gap: 4px 24px;
     font-size: 15px;
+  }
+  .explore-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 

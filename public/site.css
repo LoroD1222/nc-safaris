@@ -832,29 +832,77 @@ html {
     font-size: 16px;
     line-height: 1.5;
   }
-  [data-name='Footer'] [data-name='Columns'] {
+  footer[data-name='Footer'] [data-name='Columns'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    justify-content: space-evenly;
+    gap: 20px;
   }
-  [data-name='Footer'] [data-name='Brand'] {
-    flex-basis: 100%;
-    text-align: center;
+  footer [data-name='Columns'] > :is([data-name='Brand'], [data-name='Trips'], [data-name='Company'], [data-name='Contact']) {
+    display: grid;
+    width: auto !important;
+    height: auto !important;
   }
-  [data-name='Footer'] [data-name='Brand'] > * {
-    left: 50% !important;
-    translate: -50% 0;
+  footer [data-name='Brand'] {
+    grid-column: 1 / -1;
+    justify-items: center;
+    gap: 14px;
+  }
+  footer [data-name='Brand'] > * {
+    position: relative;
+    inset: auto !important;
+  }
+  footer [data-name='Brand'] > [data-name='Logo'] {
+    zoom: .84;
+  }
+  footer [data-name='Brand'] > .copy {
+    width: min(100%, 300px) !important;
+    height: auto !important;
+    white-space: normal;
     text-align: center !important;
   }
-  main .section[data-name='Footer'] [data-name='Legal'] {
-    gap: 8px;
+  footer [data-name='Contact'] {
+    grid-column: 1 / -1;
   }
-  [data-name='Footer'] [data-name='Contact'] {
-    text-align: center;
+  footer [data-name='Columns'] > :not([data-name='Brand']) > .copy {
+    display: flex;
+    align-items: center;
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    min-height: 44px;
+    padding-block: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start !important;
   }
-  [data-name='Footer'] [data-name='Trips'] {
-    display: block !important;
-    width: 93px !important;
-    height: 188px !important;
+  footer [data-name='Contact'] > .copy:not(a, button, :first-child) {
+    min-height: 0;
+    padding-block: 0;
+  }
+  footer.section[data-name='Footer'] [data-name='Legal'] {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid #ded9d4;
+  }
+  footer [data-name='Legal'] > [data-name='Links'] {
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 0 14px !important;
+    overflow: visible !important;
+    zoom: 1 !important;
+  }
+  footer [data-name='Legal'] [data-name='Links'] > a.copy {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: auto !important;
+    height: auto !important;
+    padding: 4px;
+    zoom: 1;
+    font-size: 14px !important;
   }
   main [data-name='Animal guide'],
   main [data-name='Animals'],
@@ -1010,8 +1058,68 @@ html {
     padding-block: 22px;
     gap: 10px;
   }
-  main .section[data-name='Filters'] > [data-name^='Filter /'] {
-    zoom: 0.9;
+  main > #s93-294.section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    padding-block: 16px;
+  }
+  #s93-294.section > [data-name^='Filter /'] {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 14px;
+    align-items: center;
+    gap: 6px;
+    width: auto !important;
+    height: auto !important;
+    min-height: 60px;
+    padding: 8px;
+    border-radius: 16px;
+    background: #fff7f0;
+    zoom: 1;
+  }
+  #s93-294 [data-name^='Filter /'] > .layer {
+    position: relative;
+    inset: auto !important;
+  }
+  #s93-294 [data-name^='Filter /'] > [data-name='Icon'] {
+    zoom: calc(32 / 56);
+  }
+  #s93-294 [data-name^='Filter /'] > [data-name='Frame'] {
+    zoom: .7;
+  }
+  #s93-294 [data-name^='Filter /'] > [data-name='Text'],
+  #s93-294 [data-name^='Filter /'] [data-name='Text'] > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25 !important;
+  }
+  #s93-294 [data-name^='Filter /'] [data-name='Text'] > .copy {
+    font-size: 14px !important;
+  }
+  #s93-294 [data-field] {
+    font-size: 16px;
+  }
+  #s93-294.section > [data-action='Search'] {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    height: 48px !important;
+    border-radius: 24px !important;
+  }
+  #s93-294 [data-action='Search'] > .layer {
+    position: relative;
+    inset: auto !important;
+    zoom: .75;
+  }
+  #s93-294 [data-action='Search']::after {
+    content: 'Search';
+    font-weight: 700;
   }
   main :is([data-name='Guests'], [data-name='Trip types'], [data-name='Tabs']) {
     gap: 9px !important;
@@ -1040,6 +1148,47 @@ html {
   }
   main [data-name='How it works'] > .picture {
     order: -2;
+  }
+}
+@media (850px <= width < 1024px) {
+  main > #s93-294.section {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+  #s93-294.section > [data-action='Search'] {
+    grid-column: auto;
+    align-self: center;
+    padding-inline: 14px;
+  }
+}
+@media (width <= 360px) {
+  #s93-294.section > [data-name^='Filter /'] {
+    grid-template-columns: minmax(0, 1fr) 14px;
+    padding-inline: 12px;
+  }
+  #s93-294 [data-name^='Filter /'] > [data-name='Icon'] {
+    display: none;
+  }
+}
+@media (width < 500px) {
+  main[data-page='/destinations'] [data-name='Tabs'] > [data-name='Guests'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main[data-page='/destinations'] [data-name='Guests'] > .pill {
+    display: grid;
+    place-items: center;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 44px;
+    padding: 8px;
+    zoom: 1;
+  }
+  main[data-page='/destinations'] [data-name='Guests'] > .pill > .copy {
+    position: static;
+    width: auto !important;
+    height: auto !important;
+    white-space: normal;
+    text-align: center !important;
   }
 }
 @media (width < 1024px) {
@@ -1578,6 +1727,14 @@ form [role='status'] {
     width: 100%;
   }
 }
+@media (520px <= width < 1024px) {
+  footer[data-name='Footer'] [data-name='Columns'] {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+  footer [data-name='Contact'] {
+    grid-column: auto;
+  }
+}
 @media (width < 1024px) {
   .filtered .listing > [data-name='Row'] {
     display: contents !important;
@@ -1721,14 +1878,6 @@ form [role='status'] {
   #s115-1232.section [data-name='Twende!'].copy {
     font-size: clamp(54px, 13vw, 94px) !important;
     line-height: 1 !important;
-  }
-  #s115-1254.section [data-name='Legal'] {
-    border-top: 1px solid #ded9d4;
-    padding-top: 16px;
-  }
-  #s115-1254 [data-name='Legal'] > [data-name='Links'] {
-    justify-content: center !important;
-    overflow: visible !important;
   }
   dialog {
     padding: 22px;
@@ -2405,6 +2554,12 @@ form [role='status'] {
 
   #s88-242 [data-name='Text'] > .copy:last-child {
     font-size: 14px !important;
+  }
+  :is(#s88-242, #s126-2757) a[data-name='Request details'] {
+    display: flex;
+    align-items: center;
+    width: fit-content !important;
+    min-height: 30px;
   }
 }
 @media (500px <= width < 1024px) {

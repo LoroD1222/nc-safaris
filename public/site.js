@@ -130,6 +130,7 @@ if (film && film.canPlayType('video/mp4')) {
 
 const itineraryMenu = $('.sticky [data-name="Links"]')
 if (itineraryMenu) {
+  const sticky = itineraryMenu.closest('.sticky')
   const tabs = $$('a[href^="#"]', itineraryMenu)
     .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
     .filter(tab => tab.section)
@@ -137,7 +138,11 @@ if (itineraryMenu) {
   let current
   function trackSection(resized = false) {
     // Use the section passing under the sticky bar, including after an anchor jump.
-    const line = Math.max(112, itineraryMenu.getBoundingClientRect().bottom + 28)
+    const line = Math.max(
+      112,
+      itineraryMenu.getBoundingClientRect().bottom + 28,
+      sticky.getBoundingClientRect().bottom + 12,
+    )
     const active = tabs.findLast(tab => tab.section.getBoundingClientRect().top <= line) || tabs[0]
     if (!active || (current === active && !resized)) return
     current?.link.removeAttribute('aria-current')
