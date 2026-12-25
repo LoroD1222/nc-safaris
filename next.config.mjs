@@ -11,6 +11,10 @@ const security = [
 if (process.env.VERCEL_ENV === 'preview') security.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })
 export default {
   trailingSlash: true, devIndicators: false, poweredByHeader: false, experimental: {cpus:3},
+  // With Sanity connected, the catch-all route loads its design files at request time.
+  outputFileTracingIncludes: {
+    '/\\[\\[...slug\\]\\]': ['./data/[0-9]*-[0-9]*.json'],
+  },
   async redirects() {
     const routeRedirects = Object.entries({
       '/about-us/':'/about/',
