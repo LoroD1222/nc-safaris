@@ -113,13 +113,13 @@ for (const trip of trips) {
     ] : [...new Set([trip.image, ...route.stops.flatMap(stop => parkPhotos[stop.name]?.[0] ?? [])])].slice(0, 3).map(name => photo(name))
   const content = {
     path: trip.path, title: trip.title, duration: trip.duration, description: trip.description, note: trip.note,
+    ...(trip.routeIntro ? { routeIntro: trip.routeIntro } : {}),
     cover: photo(trip.image), gallery: arrayKeys(gallery),
     routeStops: arrayKeys(stops(itineraryStops(trip.path).overview)),
     days: arrayKeys(baselineDays(trip).map(day => ({ _type: 'itineraryDay', ...day }))),
     pricing: pricing(trip),
     ...(adventure ? {
       heroDescription: trip.heroDescription,
-      routeIntro: trip.routeIntro,
       facts: { nights: 2, kind: 'Private safari', startFinish: 'Arusha', stay: 'Lodge or tented camp' },
     } : {}),
     ...(framed ? {

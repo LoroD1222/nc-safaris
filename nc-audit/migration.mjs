@@ -10,8 +10,11 @@ const trips = read('trips'),
   media = read('recovered-media')
 assert.equal(trips.length, 17)
 assert.equal(new Set(trips.map((t) => t.path)).size, 17)
-assert.equal(trips.filter((t) => t.days.length).length, 14)
 assert.equal(trips.filter((t) => t.rates).length, 7)
+for (const trip of trips) {
+  const [shortest, longest = shortest] = trip.duration.split('–').map(Number)
+  assert(trip.days.length >= shortest && trip.days.length <= longest, trip.path + ' has an incomplete day plan')
+}
 for (const m of media.filter((m) => m.image)) {
   const hash = createHash('sha256')
     .update(fs.readFileSync('../public/media/' + m.image))
@@ -34,6 +37,9 @@ try {
     assert.equal(new URL(res.headers.get('location'), host.base).pathname, destination, source)
   }
   for (const trip of trips) assert(routes.includes(trip.path))
+  const testedPaths = routes.filter((path) =>
+    trips.some((trip) => trip.path === path) || !pages.some((p) => p.path === path),
+  )
   for (const width of [390, 1440]) {
     const page = await host.browser.newPage({ viewport: { width, height: 930 }, reducedMotion: 'reduce' })
     page.setDefaultTimeout(4000)
@@ -41,7 +47,7 @@ try {
     page.on('response', (r) => {
       if (r.status() >= 400) errors.push([r.url(), r.status()])
     })
-    for (const path of routes.filter((r) => !pages.some((p) => p.path === r))) {
+    for (const path of testedPaths) {
       try {
         const response = await page.goto(host.base + path + '/')
         assert(response.ok())
@@ -74,13 +80,30 @@ try {
         }
         const trip = trips.find((t) => t.path === path)
         if (trip) {
-          assert.equal(await page.locator('#route .adventure-day-list details').count(), trip.days.length)
-          assert.equal(await page.locator('#price tbody tr').count(), trip.rates?.length || 0)
-          if (trip.days.length) {
-            await page.locator('a[href="#route"]').click()
-            await page.locator('a[href="#route"][aria-current="location"]').waitFor()
+          const heroGlow = await page.evaluate(() => {
+            const tripHero = document.querySelector('.adventure-itinerary .journey-hero')
+            const hero = tripHero ?? document.querySelector('#s114-656 > .art')
+            return hero && getComputedStyle(hero, tripHero ? '::after' : '::before').backgroundImage
+          })
+          assert.match(heroGlow, /^radial-gradient\(/)
+          const route = page.locator('.adventure-route')
+          const dayCards = route.locator('.adventure-day-list details')
+          const expectedHeading = trip.duration === '1' ? 'Your day' : 'Day by day'
+          assert.equal(await route.locator('h2').innerText(), expectedHeading)
+          assert.equal(await dayCards.count(), trip.days.length)
+          for (const [index, day] of trip.days.entries()) {
+            const card = dayCards.nth(index)
+            assert.equal(await card.locator('summary small').innerText(), 'Day ' + (index + 1))
+            assert.equal((await card.locator('summary h3').innerText()).replace(/\s+/g, ' '), day.title)
+            assert((await card.locator('.adventure-day-copy p').innerText()).length > 12)
           }
-          await page.locator('#price .journey-cta').click()
+          const routeLink = page.locator('a[href="#' + await route.getAttribute('id') + '"]')
+          await routeLink.first().click()
+          if (!pages.some((p) => p.path === path)) {
+            await page.locator('a[href="#route"][aria-current="location"]').waitFor()
+            assert.equal(await page.locator('#price tbody tr').count(), trip.rates?.length || 0)
+          }
+          await route.locator('aside button[data-action=plan]').click()
           await page.locator('#planner[open]').waitFor()
           assert((await page.locator('input[name=trip]').inputValue()).includes(trip.title))
           await page.keyboard.press('Escape')
@@ -113,8 +136,15 @@ try {
       if (path === '/destinations/kilimanjaro/')
         assert(!/Ask for price/.test(await page.locator('main').innerText()))
     }
+    await page.goto(host.base + '/')
+    const detailLinks = page.locator('#s88-242 a[data-name="Request details"]')
+    assert.equal(await detailLinks.count(), 2)
+    for (const link of await detailLinks.all()) {
+      assert.equal(await link.evaluate((node) => getComputedStyle(node).textDecorationLine), 'none')
+      assert.match(await link.getAttribute('href'), /^mailto:info@ncsafaris\.com\?subject=/)
+    }
     await page.close()
-    console.log(width, routes.length - pages.length, 'new pages tested, errors', errors.length)
+    console.log(width, testedPaths.length, 'pages tested including all', trips.length, 'itineraries, errors', errors.length)
   }
   assert.deepEqual(errors, [])
 } finally {

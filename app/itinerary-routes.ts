@@ -1,7 +1,7 @@
 export type RouteStop = { name: string; point: readonly [number, number] }
 
-// Place coordinates are shared with the AAA Express Adventure map. The ordered
-// stops below come from NC Safaris' own itinerary descriptions.
+// Place coordinates are shared with the AAA Express Adventure map. Stop order
+// follows the day plans shown on the NC Safaris site.
 const places = {
   arusha: { name: 'Arusha', point: [-3.3869, 36.683] },
   serengeti: { name: 'Serengeti', point: [-2.442, 34.821] },
@@ -30,7 +30,7 @@ type Place = keyof typeof places
 type Stops = { days?: readonly (readonly Place[])[]; places?: readonly Place[] }
 
 const routes: Record<string, Stops> = {
-  'ngorongoro-and-tarangire': { places: ['crater', 'tarangire'] },
+  'ngorongoro-and-tarangire': { days: [['arusha', 'tarangire'], ['crater'], ['arusha']] },
   '3-day-serengeti-adventure': { days: [['arusha', 'serengeti'], ['serengeti'], ['arusha']] },
   'northern-serengeti-river-crossing': { days: [['arusha', 'mara'], ['mara'], ['mara'], ['arusha']] },
   '5-day-animal-safari': { days: [['arusha'], ['tarangire'], ['crater', 'serengeti'], ['serengeti'], ['arusha']] },
@@ -45,8 +45,8 @@ const routes: Record<string, Stops> = {
   '1-day-trip-to-arusha-national-park': { days: [['arusha', 'arushaPark', 'arusha']] },
   '1-day-trip-to-lake-manyara-national-park': { days: [['arusha', 'manyara']] },
   'lake-eyasi-day-trip': { days: [['arusha', 'eyasi']] },
-  'materuni-waterfalls': { places: ['materuni'] },
-  'ngorongoro-crater': { places: ['crater'] },
+  'materuni-waterfalls': { days: [['materuni']] },
+  'ngorongoro-crater': { days: [['crater']] },
 }
 
 export function itineraryStops(path: string) {

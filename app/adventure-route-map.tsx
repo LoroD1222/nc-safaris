@@ -376,7 +376,7 @@ export function AdventureItinerary({ days, route, quote, children }: {
       </div>
       {days.length > 0 ? <div className="adventure-day-list">
         <div className="adventure-day-toolbar">
-          <p>{days.length} days</p>
+          <p>{days.length} {days.length === 1 ? "day" : "days"}</p>
           <button type="button" onClick={() => setOpened(allOpen ? new Set() : new Set(days.keys()))}>
             {allOpen ? "Collapse all days" : "Show all days"}
           </button>

@@ -6,7 +6,24 @@ import bundled from '../data/trips.json'
 import { apiVersion, framedPath, itinerary, itineraryFields } from './itinerary-model.mjs'
 
 export type EditorialItinerary = z.infer<typeof itinerary>
-export type Trip = (typeof bundled)[number] & { cms?: EditorialItinerary }
+export type Trip = {
+  path: string
+  source: string
+  coverage: string
+  category: string
+  title: string
+  duration: string
+  usd: number | null
+  image: string
+  description: string
+  note: string
+  days: { title: string; body: string }[]
+  rates?: (number | null)[][]
+  extras?: { singleRoom: number[]; balloon: number[] }
+  heroDescription?: string
+  routeIntro?: string
+  cms?: EditorialItinerary
+}
 export const bundledTrips: Trip[] = bundled
 export type TripPhoto = EditorialItinerary['cover']
 
@@ -32,6 +49,7 @@ function mergeItinerary(cms: EditorialItinerary, base?: Trip): Trip {
     coverage: days.length ? 'detail' : 'listing',
     category: path === framedPath ? 'tanzania-safari-itineraries' : path.split('/')[1],
     note: cms.note ?? '',
+    routeIntro: cms.routeIntro ?? base?.routeIntro,
     image: cms.cover.localFile || base?.image || '',
     usd: pricing.startingPrice ?? null,
     rates: pricing.rates.length ? pricing.rates.map(row => pricing.seasonal ? [row.high ?? null, row.low ?? null] : [row.high ?? null]) : undefined,

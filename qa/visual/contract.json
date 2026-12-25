@@ -34442,10 +34442,12 @@
   "headings": [
    "Ngorongoro and Tarangire",
    "3 days in Tanzania",
-   "Route overview",
-   "Places on this trip",
+   "Day by day",
+   "Your route",
    "Make it yours",
-   "Ask for the itinerary",
+   "Arusha to Tarangire",
+   "Into Ngorongoro Crater",
+   "Return to Arusha",
    "What’s in the price",
    "You might also like",
    "Twende!"
@@ -34462,9 +34464,15 @@
    "5.0",
    "28 reviews on Tripadvisor",
    "Pair a drive on the Ngorongoro Crater floor with time in Tarangire, where baobabs rise above the river valley.",
-   "Ngorongoro Crater",
+   "Karatu is a practical base for an early start at the crater.",
+   "Suggested three-day route from Arusha. Your quote confirms the park order, overnight stays, meals and park fees.",
+   "Route lines show the order of mapped stops.",
+   "Arusha",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "Ask which park comes first, where you’ll sleep between drives and which meals and park fees your quote covers.",
+   "3 days",
+   "Drive from Arusha to Tarangire for a game drive among the baobabs. Look for elephants and grazing herds around the Tarangire River, then continue towards Karatu in the highlands.",
+   "Start early and descend from the rim for a game drive on the crater floor. Look for grazing herds across the grassland and elephants around Lerai Forest before returning to the highlands.",
+   "Travel back through the Rift Valley towards Arusha. Share your onward plans when you enquire so the team can arrange a drop-off that fits your schedule.",
    "From $563 per person",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
    "3 days",
@@ -34567,7 +34575,7 @@
     "#overview"
    ],
    [
-    "Route",
+    "Day by day",
     "#route"
    ],
    [
@@ -34599,6 +34607,18 @@
     "BUTTON"
    ],
    [
+    "Day 1",
+    "BUTTON"
+   ],
+   [
+    "Day 2",
+    "BUTTON"
+   ],
+   [
+    "Day 3",
+    "BUTTON"
+   ],
+   [
     "Close map",
     "BUTTON"
    ],
@@ -34609,6 +34629,30 @@
    [
     "Or chat with us on WhatsApp",
     "https://wa.me/255755661512"
+   ],
+   [
+    "Collapse all days",
+    "BUTTON"
+   ],
+   [
+    "Day 1Arusha to Tarangire",
+    "SUMMARY"
+   ],
+   [
+    "Day 2Into Ngorongoro Crater",
+    "SUMMARY"
+   ],
+   [
+    "",
+    "slide"
+   ],
+   [
+    "",
+    "slide"
+   ],
+   [
+    "Day 3Return to Arusha",
+    "SUMMARY"
    ],
    [
     "Request a quote",
@@ -34757,11 +34801,11 @@
     null
    ],
    [
-    "/media/8fe5d1074fce30cd-v2.webp",
+    "/media/e01ef75ee752c0b5-v2.webp",
     null
    ],
    [
-    "/media/e01ef75ee752c0b5-v2.webp",
+    "/media/8fe5d1074fce30cd-v2.webp",
     null
    ],
    [
@@ -34782,6 +34826,42 @@
    ],
    [
     "/media/4641f56baa61d512.svg",
+    null
+   ],
+   [
+    "/itinerary-assets/itinerary-chevron.svg",
+    null
+   ],
+   [
+    "/media/2bc01cd1e580a6f8.webp",
+    null
+   ],
+   [
+    "/media/387f806cab2073a8.svg",
+    null
+   ],
+   [
+    "/itinerary-assets/itinerary-chevron.svg",
+    null
+   ],
+   [
+    "/media/8fe5d1074fce30cd-v2.webp",
+    null
+   ],
+   [
+    "/media/387f806cab2073a8.svg",
+    null
+   ],
+   [
+    "/media/10121b6ea89b6780.svg",
+    null
+   ],
+   [
+    "/media/f8b4b7cbdacd2499.svg",
+    null
+   ],
+   [
+    "/itinerary-assets/itinerary-chevron.svg",
     null
    ],
    [
@@ -40574,7 +40654,7 @@
    "Route lines show the order of mapped stops.",
    "Arusha National Park",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "1 days",
+   "1 day",
    "Leave your Arusha hotel early. Watch for giraffes in the clearings, then stop above Ngurdoto Crater and near the Momella Lakes for birdwatching. Break for a picnic and continue by vehicle before returning to your hotel.",
    "From $235 per person",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
@@ -41009,7 +41089,7 @@
    "Route lines show the order of mapped stops.",
    "Lake Manyara National Park",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "1 days",
+   "1 day",
    "Allow about two hours by road from Arusha. Look for blue monkeys and baboons in the forest, then watch for elephants, giraffes and zebra in the open. Leave time for waterbirds near the lake.",
    "From $480 per person",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
@@ -41452,7 +41532,7 @@
    "Route lines show the order of mapped stops.",
    "Lake Eyasi",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "1 days",
+   "1 day",
    "Leave Arusha early to meet your local guide. Depending on what hosts have arranged, learn about Hadzabe gathering traditions or Datoga metalwork. Leave time to see the seasonal lakeshore.",
    "From $290 per person",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
@@ -41848,10 +41928,10 @@
   "headings": [
    "Materuni Waterfalls",
    "1 day in Tanzania",
-   "Route overview",
-   "Places on this trip",
+   "Your day",
+   "Your route",
    "Make it yours",
-   "Ask for the itinerary",
+   "Materuni village and the waterfall",
    "What’s in the price",
    "You might also like",
    "Arusha National Park",
@@ -41871,9 +41951,12 @@
    "5.0",
    "28 reviews on Tripadvisor",
    "Visit the Materuni waterfall on the Mware River in Uru Mashariki, in the Kilimanjaro foothills near Moshi.",
+   "Tell us whether you’re starting from Arusha or Moshi.",
+   "Suggested day plan. The team will confirm pickup, trail conditions, lunch and whether a coffee farm visit fits.",
    "Materuni",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "Tell us whether you’re starting from Arusha or Moshi. Ask about the trail on your dates, transport, lunch and whether a coffee farm visit can fit.",
+   "1 day",
+   "Head to Materuni village in the foothills above Moshi and walk to the falls on the Mware River. If a coffee farm visit has been arranged, meet a local grower before the drive back.",
    "Ask for a price",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
    "From $235 per person",
@@ -41964,7 +42047,7 @@
     "#overview"
    ],
    [
-    "Route",
+    "Your day",
     "#route"
    ],
    [
@@ -41996,6 +42079,10 @@
     "BUTTON"
    ],
    [
+    "Day 1",
+    "BUTTON"
+   ],
+   [
     "Close map",
     "BUTTON"
    ],
@@ -42006,6 +42093,14 @@
    [
     "Or chat with us on WhatsApp",
     "https://wa.me/255755661512"
+   ],
+   [
+    "Collapse all days",
+    "BUTTON"
+   ],
+   [
+    "Day 1Materuni village and the waterfall",
+    "SUMMARY"
    ],
    [
     "Request a quote",
@@ -42174,6 +42269,18 @@
     null
    ],
    [
+    "/itinerary-assets/itinerary-chevron.svg",
+    null
+   ],
+   [
+    "/media/2d6e0c24769db2c2-v2.webp",
+    null
+   ],
+   [
+    "/media/387f806cab2073a8.svg",
+    null
+   ],
+   [
     "/media/61230c57a66dd2de.svg",
     null
    ],
@@ -42244,10 +42351,10 @@
   "headings": [
    "Ngorongoro Crater",
    "1 day in Tanzania",
-   "Route overview",
-   "Places on this trip",
+   "Your day",
+   "Your route",
    "Make it yours",
-   "Ask for the itinerary",
+   "Game drive on the crater floor",
    "What’s in the price",
    "You might also like",
    "Arusha National Park",
@@ -42267,9 +42374,12 @@
    "5.0",
    "28 reviews on Tripadvisor",
    "Descend the rim of Ngorongoro for a game drive across a caldera floor of grassland, wetlands and pockets of forest.",
+   "Share your starting point and party size when you enquire.",
+   "Suggested day plan. Your quote confirms the departure time, return transfer, meals and crater fees.",
    "Ngorongoro Crater",
    "Tell our team in Arusha when you want to go and who’s coming.",
-   "Share your starting point and party size. Ask when you’ll need to leave and which crater fees, transfers and meals your quote covers.",
+   "1 day",
+   "Leave early for the drive to the crater rim. Descend for a game drive through open grassland and patches of woodland. Look for grazing herds and elephants near Lerai Forest, then climb back to the rim for the return drive.",
    "Ask for a price",
    "Ask us to confirm the current rate and what it covers for your dates and group size.",
    "From $235 per person",
@@ -42360,7 +42470,7 @@
     "#overview"
    ],
    [
-    "Route",
+    "Your day",
     "#route"
    ],
    [
@@ -42392,6 +42502,10 @@
     "BUTTON"
    ],
    [
+    "Day 1",
+    "BUTTON"
+   ],
+   [
     "Close map",
     "BUTTON"
    ],
@@ -42402,6 +42516,22 @@
    [
     "Or chat with us on WhatsApp",
     "https://wa.me/255755661512"
+   ],
+   [
+    "Collapse all days",
+    "BUTTON"
+   ],
+   [
+    "Day 1Game drive on the crater floor",
+    "SUMMARY"
+   ],
+   [
+    "",
+    "slide"
+   ],
+   [
+    "",
+    "slide"
    ],
    [
     "Request a quote",
@@ -42571,6 +42701,26 @@
    ],
    [
     "/media/4641f56baa61d512.svg",
+    null
+   ],
+   [
+    "/itinerary-assets/itinerary-chevron.svg",
+    null
+   ],
+   [
+    "/media/8fe5d1074fce30cd-v2.webp",
+    null
+   ],
+   [
+    "/media/387f806cab2073a8.svg",
+    null
+   ],
+   [
+    "/media/10121b6ea89b6780.svg",
+    null
+   ],
+   [
+    "/media/f8b4b7cbdacd2499.svg",
     null
    ],
    [

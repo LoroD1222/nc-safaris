@@ -9,8 +9,22 @@
     "usd": 563,
     "image": "2bc01cd1e580a6f8.webp",
     "description": "Pair a drive on the Ngorongoro Crater floor with time in Tarangire, where baobabs rise above the river valley.",
-    "note": "Ask which park comes first, where you’ll sleep between drives and which meals and park fees your quote covers.",
-    "days": []
+    "note": "Karatu is a practical base for an early start at the crater.",
+    "routeIntro": "Suggested three-day route from Arusha. Your quote confirms the park order, overnight stays, meals and park fees.",
+    "days": [
+      {
+        "title": "Arusha to Tarangire",
+        "body": "Drive from Arusha to Tarangire for a game drive among the baobabs. Look for elephants and grazing herds around the Tarangire River, then continue towards Karatu in the highlands."
+      },
+      {
+        "title": "Into Ngorongoro Crater",
+        "body": "Start early and descend from the rim for a game drive on the crater floor. Look for grazing herds across the grassland and elephants around Lerai Forest before returning to the highlands."
+      },
+      {
+        "title": "Return to Arusha",
+        "body": "Travel back through the Rift Valley towards Arusha. Share your onward plans when you enquire so the team can arrange a drop-off that fits your schedule."
+      }
+    ]
   },
   {
     "path": "/tanzania-safari-itineraries/3-day-serengeti-adventure",
@@ -720,8 +734,14 @@
     "usd": null,
     "image": "2d6e0c24769db2c2-v2.webp",
     "description": "Visit the Materuni waterfall on the Mware River in Uru Mashariki, in the Kilimanjaro foothills near Moshi.",
-    "note": "Tell us whether you’re starting from Arusha or Moshi. Ask about the trail on your dates, transport, lunch and whether a coffee farm visit can fit.",
-    "days": []
+    "note": "Tell us whether you’re starting from Arusha or Moshi.",
+    "routeIntro": "Suggested day plan. The team will confirm pickup, trail conditions, lunch and whether a coffee farm visit fits.",
+    "days": [
+      {
+        "title": "Materuni village and the waterfall",
+        "body": "Head to Materuni village in the foothills above Moshi and walk to the falls on the Mware River. If a coffee farm visit has been arranged, meet a local grower before the drive back."
+      }
+    ]
   },
   {
     "path": "/day-trips/ngorongoro-crater",
@@ -733,7 +753,13 @@
     "usd": null,
     "image": "0bc71e6b5ff76321.webp",
     "description": "Descend the rim of Ngorongoro for a game drive across a caldera floor of grassland, wetlands and pockets of forest.",
-    "note": "Share your starting point and party size. Ask when you’ll need to leave and which crater fees, transfers and meals your quote covers.",
-    "days": []
+    "note": "Share your starting point and party size when you enquire.",
+    "routeIntro": "Suggested day plan. Your quote confirms the departure time, return transfer, meals and crater fees.",
+    "days": [
+      {
+        "title": "Game drive on the crater floor",
+        "body": "Leave early for the drive to the crater rim. Descend for a game drive through open grassland and patches of woodland. Look for grazing herds and elephants near Lerai Forest, then climb back to the rim for the return drive."
+      }
+    ]
   }
 ]

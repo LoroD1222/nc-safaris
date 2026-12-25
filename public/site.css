@@ -2334,6 +2334,9 @@ form [role='status'] {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+#s88-242 [data-name='Request details'] {
+  text-decoration: none;
+}
 .copy[data-name='TATO member'] {
   width: 180px !important;
 }
@@ -2516,18 +2519,25 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 @media (prefers-reduced-motion:reduce) {
   .hero-film { transition:none }
 }
-:is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art)::before {
+:is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art, #s114-656 > .art)::before,
+.adventure-itinerary .journey-hero::after {
   content:'';
   position:absolute;
   z-index:1;
   inset:0;
+  pointer-events:none;
   background:radial-gradient(ellipse 390px 175px at 120px 36px,#fff7eec7,transparent);
 }
-#s93-260 > .art {
+:is(#s93-260, #s114-656) > .art {
   isolation: isolate;
 }
+.adventure-itinerary .journey-hero::after {
+  z-index: -1;
+  border-radius: 26px;
+}
 @media(max-width: 699px) {
-  :is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art)::before {
+  :is([data-page='/'] [data-name='Hero'] > .art:has(.hero-film.started), #s93-260 > .art, #s114-656 > .art)::before,
+  .adventure-itinerary .journey-hero::after {
     background:radial-gradient(ellipse 210px 100px at 65px 38px,#fff7eeb3,transparent);
   }
   [data-page='/'] [data-name='Hero'] > .art {background:#231d14}
