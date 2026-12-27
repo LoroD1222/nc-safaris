@@ -1,13 +1,13 @@
 import descriptions from '../../data/descriptions.json'
 import homePreviews from '../../data/home-previews.json'
-import sizes from '../../data/sizes.json'
+import { cardPhotoSizes, photoSource, photoSources, widePhotoSizes } from '../../data/photo-sources'
 import fs from 'node:fs'
 import { notFound } from 'next/navigation'
 import { draftMode } from 'next/headers'
 import { createElement, CSSProperties, ReactNode } from 'react'
 import pages from '../../data/pages.json'
 import { library, libraryFor, LibraryPage, tripFor, ExploreLinks, planner, relatedTripsFor, ItineraryRouteSection, ItineraryPrice, duration, durationWithNights, dollars, lowestRate, price } from '../library'
-import { getTrips, hasSanity, photoSource, bundledTrips, type Trip } from '../../sanity/itineraries'
+import { getTrips, hasSanity, bundledTrips, type Trip } from '../../sanity/itineraries'
 import { framedPath } from '../../sanity/itinerary-model.mjs'
 import { base } from '../config'
 import { HeroOpening } from '../home-hero'
@@ -55,7 +55,7 @@ export async function generateMetadata(props: Props) {
   const p = await content(props),
     title = (p.trip?.cms?.seoTitle ?? ((p.trip?.cms?.title ?? p.title) + (p.path.startsWith('/day-trips/') ? ' day trip' : ''))) + ' | NC Safaris'
   const description = p.trip?.cms?.seoDescription ?? p.trip?.cms?.description ?? p.description
-  const shareImage = p.trip?.cms ? photoSource(p.trip.cms.cover) : '/media/' + p.image
+  const shareImage = photoSource(p.trip?.cms?.cover ?? p.image)
   const absoluteImage = new URL(shareImage, base).href
   return {
     title,
@@ -396,23 +396,19 @@ export default async function Page(props: Props) {
       const cmsPhoto = n.id === '114:656' ? framed?.cover
         : frameImageIndex !== -1 ? framed?.gallery[frameImageIndex] : (trip?.cms?.cover.url ? trip.cms.cover : undefined)
       const changedPhoto = cmsPhoto && (cmsPhoto.url || cmsPhoto.localFile !== n.file)
-      const original = (sizes as Record<string, number>)[n.file]
-      const preview = page.path === '/' && (homePreviews as Record<string, string>)[n.file]
+      const twende = name === 'CTA' && (
+        n.file === 'bcce619f0d112733.webp' ||
+        n.file === 'a3889b88253a8304.webp' ||
+        n.file === 'b2d033791c19f3fb-v2.webp'
+      )
+      const file = twende ? 'serengeti-dawn.webp' : n.file
+      const preview = page.path === '/' && !twende && (homePreviews as Record<string, string>)[n.file]
       const slot = Math.ceil(n.w * Math.max(1, parseFloat(String(n.crop?.width || 100)) / 100))
-      const responsive =
-        original && !n.photos && !changedPhoto
-          ? {
-              srcSet: [480, 800, original]
-                .map((w) => '/media/' + (w === original ? '' : w + '/') + n.file + ' ' + w + 'w')
-                .join(', '),
-              sizes:
-                '(max-width: 600px) ' +
-                (name === 'Hero' || name === 'CTA' ? '790px' : '460px') +
-                ', (width < 1024px) 800px, ' +
-                (page.path === '/' ? `(max-width: 1512px) ${Math.ceil(slot * 100 / 1512)}vw, ` : '') +
-                slot + 'px',
-            }
-          : {}
+      const imageSizes = name === 'Hero' || name === 'CTA' ? widePhotoSizes
+        : /^(Trip|Route|Park) \/ /.test(name) ? cardPhotoSizes
+          : `(max-width: 600px) ${Math.min(slot, n.h > 320 ? 560 : 440)}px, (max-width: 1023px) ${Math.min(slot, 800)}px, ${slot}px`
+      const responsive = n.photos ? { src: photoSource(file) }
+        : photoSources(changedPhoto ? cmsPhoto : file, imageSizes, name === 'Photo B' ? 'panorama' : undefined)
       const alt = n.svg
         ? ''
         : name === 'Logo'
@@ -428,16 +424,15 @@ export default async function Page(props: Props) {
                 : descriptions[n.file] || ''
       const homeHero = top && name === 'Hero' && page.path === '/'
       children.push(
-        <span className="art" key="art" style={preview ? {
+        <span className={twende ? 'art twende-photo' : 'art'} key="art" style={preview ? {
           '--placeholder': `url(data:image/webp;base64,${preview})`,
         } as CSSProperties : undefined}>
           <img
             {...responsive}
-            alt={changedPhoto ? cmsPhoto.alt : alt}
-            src={changedPhoto ? photoSource(cmsPhoto) : '/media/' + n.file}
+            alt={twende ? '' : changedPhoto ? cmsPhoto.alt : alt}
             width={Math.round(n.w)}
             height={Math.round(n.h)}
-            style={changedPhoto ? undefined : n.crop}
+            style={twende || changedPhoto ? undefined : n.crop}
             loading={
               area === 'Hero' || name === 'Logo' || (n.y < 400 && area === 'Photos band') ||
               (page.path === '/' && n.svg && !variant) ? 'eager' : 'lazy'
@@ -563,7 +558,7 @@ export default async function Page(props: Props) {
         'data-section': top ? name : undefined,
         'data-action': action || undefined,
         'data-value': value || undefined,
-        'data-photos': n.photos?.join(','),
+        'data-photos': n.photos?.map(photoSource).join(','),
         'data-descriptions': n.photos && JSON.stringify(n.photos.map(file=>descriptions[file] || '')),
         'aria-label': aria || undefined,
         role: testimonialRail || wildlifeRail ? 'region' : undefined,

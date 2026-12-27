@@ -587,6 +587,7 @@ function advance(el, step) {
   const img = $('img', box),
     at = set.indexOf(img.getAttribute('src'))
   const next = (at + step + set.length) % set.length
+  if (box.dataset.photoSrcsets) img.srcset = JSON.parse(box.dataset.photoSrcsets)[next] || ''
   img.src = set[next]
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
     img.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })

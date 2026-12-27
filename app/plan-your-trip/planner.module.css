@@ -70,7 +70,7 @@ main:has(> .header) {
 .choice:has(:focus-visible) { outline: 2px solid var(--espresso); outline-offset: 3px; }
 .choice:has(:disabled) { cursor: default; opacity: .55; }
 .photo { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--sand); }
-.photo img { object-fit: cover; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .photos .choice { justify-content: flex-start; }
 .choiceLabel { display: block; padding: .9rem .5rem; font-weight: 600; line-height: 1.3; }
 .choiceDescription { display: block; margin-top: .35rem; color: var(--ink-body); font-size: .875rem; line-height: 1.5; }

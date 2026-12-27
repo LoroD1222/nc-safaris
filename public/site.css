@@ -85,6 +85,9 @@ main {
   /* The placeholder shares the final image's crop and position. */
   background: var(--placeholder) center / cover no-repeat;
 }
+.twende-photo > img {
+  object-position: 47% 63%;
+}
 [data-name^='Brush edge'] {
   pointer-events: none;
 }

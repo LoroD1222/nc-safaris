@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { photoSources } from '../data/photo-sources'
 import './serengeti-gallery.css'
 
 const photos = [
@@ -20,7 +21,7 @@ export function SerengetiGallery(){
     }
   }}>
     <div className="park-view">
-      {photos.map(([file,label],i)=><img key={file} src={'/media/serengeti-gallery-'+file+'.webp'} alt={label}
+      {photos.map(([file,label],i)=><img key={file} {...photoSources('serengeti-gallery-'+file+'.webp', '(max-width: 699px) 94vw, 724px')} alt={label}
         aria-hidden={i!==index} loading="lazy" width={724} height={434}/>)}
       <div aria-live="polite" aria-atomic="true">
         <strong>{photos[index][1]}</strong>

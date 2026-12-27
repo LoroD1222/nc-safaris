@@ -1,6 +1,7 @@
 import trips from '../data/trips.json'
 import descriptions from '../data/descriptions.json'
-import { photoSource, type Trip } from '../sanity/itineraries'
+import { type Trip } from '../sanity/itineraries'
+import { cardPhotoSizes, photoSources } from '../data/photo-sources'
 
 const summaries: Record<string, string> = {
   'Marangu route': 'Stay in mountain huts',
@@ -22,7 +23,7 @@ export function ExtraClimbs({ trips }: { trips: Trip[] }) {
     return <a key={trip.path} className="layer picture card extra-climb"
       data-name={'Trip / ' + original.title} href={trip.path + '/'} hidden>
       <span className="art">
-        <img src={cms ? photoSource(cms.cover) : '/media/' + trip.image}
+        <img {...photoSources(cms?.cover ?? trip.image, cardPhotoSizes)}
           alt={cms?.cover.alt ?? descriptions[trip.image] ?? ''} loading="lazy" />
         <span />
       </span>

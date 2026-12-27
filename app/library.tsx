@@ -5,11 +5,11 @@ import { routeFor } from './itinerary-routes'
 import { whatsappUrl } from './whatsapp-widget'
 import plannerStyles from './plan-your-trip/planner.module.css'
 import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
-import { bundledTrips, photoSource, type Trip, type TripPhoto } from '../sanity/itineraries'
+import { bundledTrips, type Trip, type TripPhoto } from '../sanity/itineraries'
 import guides from '../data/guides.json'
 import media from '../data/recovered-media.json'
 import descriptions from '../data/descriptions.json'
-import sizes from '../data/sizes.json'
+import { cardPhotoSizes, photoSources, widePhotoSizes } from '../data/photo-sources'
 import pages from '../data/pages.json'
 import './library.css'
 import './itinerary-design.css'
@@ -71,7 +71,7 @@ const siteMap = {
   title: 'Explore NC Safaris',
   description:
     'Find itineraries, destinations, wildlife experiences and practical information for your trip to Tanzania.',
-  image: 'a2d51c716f9d4931.webp',
+  image: '2d6e0c24769db2c2-v2.webp',
 }
 type Entry = typeof directory
 type ItineraryDesign = { heroBadge: ReactNode; relatedCards: ReactNode[] }
@@ -79,16 +79,6 @@ const serengetiAdventurePath = '/tanzania-safari-itineraries/3-day-serengeti-adv
 const groupOf = (t: Trip) => groups.find((g) => g.path === '/' + t.category)!
 const photos = media.filter((m) => m.image)
 const alt = (image: string) => photos.find((m) => m.image === image)?.alt || descriptions[image] || ''
-function tripImageSources(image: string, slot: string) {
-  const original = (sizes as Record<string, number>)[image]
-  if (!original) return {}
-  return {
-    srcSet: [480, 800, original].map(width =>
-      '/media/' + (width === original ? '' : width + '/') + image + ' ' + width + 'w',
-    ).join(', '),
-    sizes: slot,
-  }
-}
 export const dollars = (n: number) => '$' + n.toLocaleString('en-US')
 export const duration = (t: Trip) => t.duration + (t.duration === '1' ? ' day' : ' days')
 export const durationWithNights = (t: Trip, nights?: number) => duration(t) + (nights
@@ -140,7 +130,7 @@ function Grid({ items, trips, variant }: {
         const trip = trips.find((t) => t.path === item.path)
         return (
           <a className="journey-card" key={item.path} href={item.path + '/'}>
-            <img src={trip?.cms ? photoSource(trip.cms.cover) : '/media/' + item.image} loading="lazy"
+            <img {...photoSources(trip?.cms?.cover ?? item.image, cardPhotoSizes)} loading="lazy"
               alt={trip?.cms?.cover.alt ?? alt(item.image)} />
             <div>
               {trip && <span>{duration(trip)}</span>}
@@ -189,22 +179,26 @@ function Rates({ trip }: { trip: Trip }) {
   )
 }
 type PhotoInput = string | TripPhoto
-const photoFile = (photo: PhotoInput) => typeof photo === 'string' ? '/media/' + photo : photoSource(photo)
 const photoAlt = (photo: PhotoInput) => typeof photo === 'string' ? alt(photo) : photo.alt
 
 function ItineraryPhotos({ files, label, day }: { files: PhotoInput[]; label: string; day?: number }) {
-  const sources = files.map(photoFile)
+  const sizes = day
+    ? '(max-width: 699px) 480px, (max-width: 1023px) 56vw, 490px'
+    : '(max-width: 699px) 390px, (max-width: 1023px) 46vw, 360px'
+  const sources = files.map(photo => photoSources(photo, sizes))
   return (
     <div className={files.length > 1 ? "adventure-slides slides" : "adventure-slides"} role="group" aria-label={label}
-      data-photos={sources.join(',')} data-descriptions={JSON.stringify(files.map(photoAlt))}>
-      <img className="adventure-slide-image" src={sources[0]} alt={photoAlt(files[0])} loading="lazy" />
+      data-photos={sources.map(photo => photo.src).join(',')}
+      data-photo-srcsets={JSON.stringify(sources.map(photo => photo.srcSet ?? ''))}
+      data-descriptions={JSON.stringify(files.map(photoAlt))}>
+      <img className="adventure-slide-image" {...sources[0]} sizes={sizes} alt={photoAlt(files[0])} loading="lazy" />
       {day && <div className="adventure-day-number">
         <img src="/media/387f806cab2073a8.svg" alt="" width="103" height="103" />
         <span>{day}</span>
       </div>}
       {files.length > 1 && <>
       <div className="adventure-slide-dots" aria-hidden="true">
-        {sources.map((file, i) => <i key={file} data-name={'Dot ' + (i + 1)} data-active={i === 0} />)}
+        {sources.map((photo, i) => <i key={photo.src} data-name={'Dot ' + (i + 1)} data-active={i === 0} />)}
       </div>
       <div className="adventure-slide-buttons">
         <button type="button" data-action="slide" data-value="-1" data-name="Previous" aria-label={'Previous ' + label}>
@@ -249,7 +243,7 @@ export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNot
   trip: Trip; days: ItineraryDay[]; intro?: string; quoteNote?: string; sectionId?: string; framed?: boolean
 }) {
   const trekking = trip.category === 'mt-kilimanjaro'
-  const quotePhoto = trekking ? '139e431a389a7344.webp' : '7ac4a7411832fc62-v2.webp'
+  const quotePhoto = trekking ? 'fe4e8edc5ea79969-v2.webp' : '7ac4a7411832fc62-v2.webp'
   const days = trip.cms?.days ?? bundledDays
   const description = trip.cms?.routeIntro ?? intro
   return (
@@ -285,7 +279,7 @@ export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNot
       }))} quote={
         <aside aria-label="Customize your trip">
           <div className="adventure-quote-photo">
-            <img src={'/media/' + quotePhoto} alt={trekking ? 'Snow on the summit' : 'NC Safaris guide with guests'} loading="lazy" width="380" height="330" />
+            <img {...photoSources(quotePhoto, '(max-width: 699px) 460px, 520px')} alt={trekking ? 'Snow on the summit' : 'NC Safaris guide with guests'} loading="lazy" width="380" height="330" />
           </div>
           <div className="adventure-quote-text">
             <h3>Make it <em>yours</em></h3>
@@ -415,8 +409,9 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
         </div>
         <div className="adventure-photos">
           {gallery.map((image, index) => (
-            <img key={index} src={photoSource(image)} alt={image.alt} loading="lazy" width="680" height="392"
-              {...(image.localFile && !('url' in image && image.url) ? tripImageSources(image.localFile, '(max-width: 1023px) 90vw, 680px') : {})} />
+            <img key={index} {...photoSources(image, index === 0
+              ? '(max-width: 1023px) 94vw, 680px'
+              : '(max-width: 1023px) 48vw, 350px')} alt={image.alt} loading="lazy" width="680" height="392" />
           ))}
           <a href="/gallery/" className="adventure-secondary">
             See all photos <span><img src="/media/4f2647c180be6a73.svg" alt="" width="16" height="16" /></span>
@@ -465,9 +460,8 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
   return (
     <article className={trip ? 'journeys adventure-itinerary' : entry === directory ? 'journeys journey-directory' : 'journeys'}>
       <header className="journey-hero" data-name={trip ? 'Hero' : undefined}>
-        <img src={trip?.cms ? photoSource(trip.cms.cover) : '/media/' + entry.image} fetchPriority="high"
-          alt={trip?.cms?.cover.alt ?? alt(entry.image)}
-          {...(trip && !trip.cms?.cover.url ? tripImageSources(entry.image, '(max-width: 1023px) calc(100vw - 20px), min(97vw, 1468px)') : {})} />
+        <img {...photoSources(trip?.cms?.cover ?? entry.image, widePhotoSizes)} fetchPriority="high"
+          alt={trip?.cms?.cover.alt ?? alt(entry.image)} />
         {nav}
         <div className="journey-heading">
           <a href="/">Home</a>
@@ -546,7 +540,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
           <section className="field-gallery">
             {photos.map((m) => (
               <button key={m.image} data-action="photo">
-                <img src={'/media/' + m.image} loading="lazy" alt={m.alt} />
+                <img {...photoSources(m.image, '(max-width: 699px) 50vw, 430px')} loading="lazy" alt={m.alt} />
               </button>
             ))}
           </section>

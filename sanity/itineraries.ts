@@ -36,10 +36,6 @@ function projectConfig() {
 
 export const hasSanity = Boolean(projectConfig())
 
-export function photoSource(photo: TripPhoto) {
-  return photo.url ? photo.url + (photo.url.includes('?') ? '&' : '?') + 'w=1600&fit=max&auto=format' : '/media/' + photo.localFile
-}
-
 function mergeItinerary(cms: EditorialItinerary, base?: Trip): Trip {
   const { path, title, duration, description, days, pricing } = cms
   return {

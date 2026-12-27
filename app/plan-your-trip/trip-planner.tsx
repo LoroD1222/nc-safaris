@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { photoSources } from '../../data/photo-sources';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { PhoneCountryPicker } from './phone-country-picker';
 import { whatsappUrl } from '../whatsapp-widget';
@@ -78,7 +78,7 @@ function Choices({ legend, name, choices, selected, onChange, multiple = false, 
               checked={typeof selected === 'string' ? selected === choice.value : selected.includes(choice.value)}
               onChange={() => onChange(choice.value)} />
             {choice.photo && <span className={styles.photo}>
-              <Image unoptimized src={choice.photo} alt="" fill sizes="(max-width: 600px) 45vw, 250px" />
+              <img {...photoSources(choice.photo.replace('/media/', ''), '(max-width: 600px) 45vw, 260px')} alt="" loading="lazy" />
             </span>}
             {choice.icon && <span className={styles.choiceIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
