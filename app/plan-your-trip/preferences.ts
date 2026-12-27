@@ -11,8 +11,8 @@ export type Experience = keyof typeof experiences;
 
 export const parties = [
   { value: 'solo', label: 'Solo', photo: '/media/f131cc24760bfd2f-v2.webp' },
-  { value: 'partner', label: 'With a partner', photo: '/media/7ac4a7411832fc62-v2.webp' },
-  { value: 'family', label: 'As a family', photo: '/media/planner-family-safari.webp' },
+  { value: 'partner', label: 'With a partner', photo: '/media/planner-partner-safari.webp' },
+  { value: 'family', label: 'As a family', photo: '/media/planner-family-safari-v2.webp' },
   { value: 'group', label: 'With a group', photo: '/media/ff4c20a3073ac726-v2.webp' },
 ] as const;
 
