@@ -6,7 +6,7 @@ import { launch } from './browser.mjs'
 const live = process.env.NC_LIVE === '1'
 const host = live ? { base: 'https://nc-safaris.vercel.app', browser: await chromium.launch() } : await launch()
 try {
-  for (const width of live ? [390, 1598] : [390, 1292, 320, 768, 1598]) {
+  for (const width of live ? [390, 886, 1598] : [390, 1292, 320, 768, 886, 1598]) {
     const page = await host.browser.newPage({
       viewport: { width, height: 844 }, hasTouch: width < 800,
       reducedMotion: width === 320 ? 'reduce' : 'no-preference',
@@ -34,6 +34,8 @@ try {
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
     const checkStep = async step => {
       assert.equal(await page.locator('nav.nav').count(), 0, 'site header on step ' + step)
+      assert.equal(await page.locator('main > nav.explore-links').count(), 0, 'explore links on step ' + step)
+      assert(await page.locator('main > footer').isVisible(), 'missing footer on step ' + step)
       assert.equal(await planner.locator('progress').getAttribute('value'), String(step))
       assert(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow on step ' + step)
     }
@@ -124,7 +126,7 @@ try {
     assert(file.toString('ascii', 0, 5) === '%PDF-' && file.includes('/Subtype /Image'))
     assert(!file.includes('Ekarua'))
     assert.deepEqual(errors, [])
-    console.log(width, 'photo card layout, 8 steps, saved progress, phone validation,', automatic ? 'mock retry' : 'draft', 'and PDF passed')
+    console.log(width, 'layout, footer, 8 steps, saved progress, phone validation,', automatic ? 'mock retry' : 'draft', 'and PDF passed')
     await page.close()
   }
 } finally {

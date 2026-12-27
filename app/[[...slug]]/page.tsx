@@ -625,7 +625,7 @@ export default async function Page(props: Props) {
           />
           {itineraryBanner ? render(itineraryBanner, '', 'CTA', false, 0, {
             top: 0, left: 0, marginLeft: itineraryBanner.x, marginTop: 80, marginBottom: 140,
-          }) : <ExploreLinks/>}
+          }) : page.entry !== planner && <ExploreLinks />}
           {render(sections.find(s=>s.name==='Footer')!, '', 'Footer', false, 0, {top:0,left:0})}
         </> : sections.map((n, i) =>
           render(n, '', n.name, false, 0, {
