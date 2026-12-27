@@ -39,7 +39,6 @@ if (opening) {
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
     hero.removeEventListener('pointerdown', skipForPointer)
-    opening.dispatchEvent(new Event('openingend'))
   }
   const skip = () => {
     opening.classList.add('skipped')
@@ -121,7 +120,7 @@ if (film && film.canPlayType('video/mp4')) {
       showPlayback(false, !requested || blocked)
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v2.mp4' : '/media/serengeti-wide-v3.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v2.mp4' : '/media/serengeti-wide-v4.mp4'
     if (film.getAttribute('src') !== src) {
       endWait()
       playAttempt = undefined
@@ -133,7 +132,7 @@ if (film && film.canPlayType('video/mp4')) {
     } else if (retry && film.error) {
       film.load()
     }
-    if (!retry && (blocked || playAttempt || !film.paused || (opening && !opening.hidden))) return
+    if (!retry && (blocked || playAttempt || !film.paused)) return
     watchForStall()
     const attempt = film.play()
     playAttempt = attempt
@@ -145,7 +144,6 @@ if (film && film.canPlayType('video/mp4')) {
       if (error.name !== 'AbortError') offerRetry()
     })
   }
-  opening?.addEventListener('openingend', () => updateFilm(), { once: true })
   film.onplaying = () => {
     if (film.paused) return
     endWait()
