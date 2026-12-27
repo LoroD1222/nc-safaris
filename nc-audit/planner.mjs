@@ -28,10 +28,12 @@ try {
     if (width < 700) await page.locator('.menu').click()
     await page.locator('nav.nav a[href="/plan-your-trip/"]:visible').click()
     await page.waitForURL('**/plan-your-trip/')
+    await page.waitForSelector('html[data-ready]')
     const planner = page.getByRole('region', { name: 'Trip planner', exact: true })
     const button = name => page.getByRole('button', { name, exact: true })
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
     const checkStep = async step => {
+      assert.equal(await page.locator('nav.nav').count(), 0, 'site header on step ' + step)
       assert.equal(await planner.locator('progress').getAttribute('value'), String(step))
       assert(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow on step ' + step)
     }

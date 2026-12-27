@@ -2,31 +2,32 @@ const $ = (s, root = document) => root.querySelector(s)
 const $$ = (s, root = document) => Array.from(root.querySelectorAll(s))
 const nav = $('.nav'),
   menu = $('.menu')
-function toggleMenu(open) {
-  nav.classList.toggle('open', open)
-  menu.setAttribute('aria-expanded', String(open))
-  menu.textContent = open ? '×' : '☰'
-}
-menu.onclick = (event) => {
-  const open = !nav.classList.contains('open')
-  toggleMenu(open)
-  if (open && !event.detail) nav.querySelector('[data-name="Links (glass)"] a')?.focus()
-}
-nav.addEventListener('focusout', e => {
-  if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggleMenu(false)
-})
-document.addEventListener('click', (e) => {
-  if (!menu.contains(e.target)) toggleMenu(false)
-})
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    toggleMenu(false)
-    menu.focus()
+if (nav && menu) {
+  function toggleMenu(open) {
+    nav.classList.toggle('open', open)
+    menu.setAttribute('aria-expanded', String(open))
+    menu.textContent = open ? '×' : '☰'
   }
-})
+  menu.onclick = (event) => {
+    const open = !nav.classList.contains('open')
+    toggleMenu(open)
+    if (open && !event.detail) nav.querySelector('[data-name="Links (glass)"] a')?.focus()
+  }
+  nav.addEventListener('focusout', e => {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) toggleMenu(false)
+  })
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) toggleMenu(false)
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      toggleMenu(false)
+      menu.focus()
+    }
+  })
+}
 
 const opening = $('.safari-opening')
-let dismissOpening
 if (opening) {
   const hero = opening.parentElement
   let posterTimeout, openingTimeout
@@ -38,22 +39,18 @@ if (opening) {
     opening.hidden = true
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
-    hero.removeEventListener('pointerdown', skipForPointer)
+    hero.removeEventListener('pointerdown', skip)
   }
   const skip = () => {
     opening.classList.add('skipped')
     finish()
   }
-  const skipForPointer = event => {
-    if (!event.target.closest('.film-surface')) skip()
-  }
-  dismissOpening = skip
   const entrance = opening.getAnimations()[0]
   if (!entrance || location.hash || window.scrollY || navigator.connection?.saveData) skip()
   else {
     window.addEventListener('scroll', skip, { passive: true })
     document.addEventListener('focusin', skip)
-    hero.addEventListener('pointerdown', skipForPointer)
+    hero.addEventListener('pointerdown', skip)
     entrance.finished.then(finish, skip)
     openingTimeout = setTimeout(skip, 4000)
     const poster = $('.opening-scene', opening)
@@ -72,67 +69,63 @@ if (opening) {
 
 const film = $('.hero-film')
 if (film && film.canPlayType('video/mp4')) {
-  const control = $('.film-surface')
   const portrait = matchMedia('(max-width: 699px)')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const visible = () => {
-    const { top, bottom, left, right } = film.getBoundingClientRect()
-    return top < innerHeight && bottom > 0 && left < innerWidth && right > 0
-  }
-  let requested = !motion.matches && !navigator.connection?.saveData
-  let inView = visible()
-  let playing = false
-  let blocked = false
+  const { top, bottom, left, right } = film.getBoundingClientRect()
+  let inView = top < innerHeight && bottom > 0 && left < innerWidth && right > 0
+  let autoplayBlocked = false
   let retriedSource = false
   let playAttempt
   let waitTimer
+  let retryTimer
+  const shouldPlay = () => inView && !document.hidden && !motion.matches && !navigator.connection?.saveData
   film.muted = true
-  control.hidden = false
-  function showPlayback(active, showPlay = false) {
-    playing = active
-    control.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' background video')
-    control.dataset.showPlay = String(showPlay)
-  }
   function endWait() {
     clearTimeout(waitTimer)
     waitTimer = undefined
   }
-  function watchForStall() {
-    if (waitTimer || !requested || document.hidden || !inView) return
-    waitTimer = setTimeout(() => {
-      waitTimer = undefined
-      film.classList.remove('started')
-      showPlayback(false, true)
-    }, 2500)
-  }
-  function offerRetry() {
+  function showPoster() {
     endWait()
-    playAttempt = undefined
-    blocked = true
     film.classList.remove('started')
-    showPlayback(false, true)
   }
-  function updateFilm(retry = false) {
-    if (!requested || document.hidden || !inView) {
-      endWait()
+  function watchForStall() {
+    if (!waitTimer && shouldPlay()) waitTimer = setTimeout(showPoster, 2500)
+  }
+  function retryFailedSource() {
+    if (retriedSource || retryTimer || !shouldPlay()) return
+    const failedSource = film.getAttribute('src')
+    retryTimer = setTimeout(() => {
+      retryTimer = undefined
+      if (!shouldPlay() || !film.error || film.getAttribute('src') !== failedSource) return
+      retriedSource = true
+      autoplayBlocked = false
+      film.load()
+      updateFilm()
+    }, 500)
+  }
+  function updateFilm() {
+    if (!shouldPlay()) {
+      showPoster()
       playAttempt = undefined
       film.pause()
-      showPlayback(false, !requested || blocked)
       return
     }
     const src = portrait.matches ? '/media/serengeti-mobile-v3.mp4' : '/media/serengeti-wide-v4.mp4'
     if (film.getAttribute('src') !== src) {
-      endWait()
+      showPoster()
+      clearTimeout(retryTimer)
+      retryTimer = undefined
       playAttempt = undefined
+      autoplayBlocked = false
       retriedSource = false
-      film.classList.remove('started')
-      showPlayback(false, blocked)
       film.preload = 'auto'
       film.src = src
-    } else if (retry && film.error) {
-      film.load()
     }
-    if (!retry && (blocked || playAttempt || !film.paused)) return
+    if (film.error) {
+      retryFailedSource()
+      return
+    }
+    if (autoplayBlocked || playAttempt || !film.paused) return
     watchForStall()
     const attempt = film.play()
     playAttempt = attempt
@@ -141,56 +134,33 @@ if (film && film.canPlayType('video/mp4')) {
     }, error => {
       if (playAttempt !== attempt) return
       playAttempt = undefined
-      if (error.name !== 'AbortError') offerRetry()
+      if (error.name !== 'AbortError') {
+        autoplayBlocked = true
+        showPoster()
+      }
     })
   }
   film.onplaying = () => {
     if (film.paused) return
     endWait()
-    blocked = false
     film.classList.add('started')
-    showPlayback(true)
   }
   film.onwaiting = watchForStall
-  film.onpause = () => showPlayback(false, !requested || blocked)
-  film.onerror = () => {
-    offerRetry()
-    if (retriedSource || !requested) return
-    // Give a transient media request failure one fresh attempt without making the visitor tap.
-    retriedSource = true
-    const failedSource = film.getAttribute('src')
-    setTimeout(() => {
-      if (!requested || !inView || document.hidden || !film.error || film.getAttribute('src') !== failedSource) return
-      blocked = false
-      film.load()
-      updateFilm()
-    }, 500)
+  film.onpause = () => {
+    if (film.paused) showPoster()
   }
-  control.onclick = () => {
-    if (playing && !film.paused) {
-      requested = false
-      updateFilm()
-      return
-    }
-    requested = true
-    blocked = false
-    inView = visible()
-    updateFilm(true)
-    dismissOpening?.()
+  film.onerror = () => {
+    playAttempt = undefined
+    showPoster()
+    retryFailedSource()
   }
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting
     updateFilm()
   }).observe(film)
-  motion.addEventListener('change', () => {
-    if (motion.matches) {
-      requested = false
-      film.classList.remove('started')
-      updateFilm()
-    }
-  })
-  portrait.addEventListener('change', () => updateFilm())
-  document.addEventListener('visibilitychange', () => updateFilm())
+  motion.addEventListener('change', updateFilm)
+  portrait.addEventListener('change', updateFilm)
+  document.addEventListener('visibilitychange', updateFilm)
   updateFilm()
 }
 
@@ -692,7 +662,7 @@ document.addEventListener('click', (e) => {
   switch (action) {
     case 'plan':
       // A collapsed contact link cannot receive the native dialog's return focus.
-      if (nav.contains(b) && menu.offsetWidth) menu.focus({ preventScroll: true })
+      if (nav?.contains(b) && menu?.offsetWidth) menu.focus({ preventScroll: true })
       plan(value)
       break
     case 'tab':

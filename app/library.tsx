@@ -3,7 +3,6 @@ import dynamic from 'next/dynamic'
 import { AdventureItinerary } from './adventure-route-map'
 import { routeFor } from './itinerary-routes'
 import { whatsappUrl } from './whatsapp-widget'
-import plannerStyles from './plan-your-trip/planner.module.css'
 import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
 import { bundledTrips, type Trip, type TripPhoto } from '../sanity/itineraries'
 import guides from '../data/guides.json'
@@ -441,7 +440,6 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
 }) {
   if (entry === planner) return (
     <>
-      <header className={plannerStyles.header}>{nav}</header>
       <TripPlanner />
       <noscript><p>Enable JavaScript to plan your trip or <a href="mailto:info@ncsafaris.com">email NC Safaris</a>.</p></noscript>
     </>

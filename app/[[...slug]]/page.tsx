@@ -439,18 +439,8 @@ export default async function Page(props: Props) {
             }
             fetchPriority={name === 'Hero' ? 'high' : 'auto'}
           />
-          {homeHero && <video className="hero-film" muted playsInline loop preload="none" aria-hidden="true" />}
+          {homeHero && <video className="hero-film" muted playsInline loop disablePictureInPicture disableRemotePlayback preload="none" aria-hidden="true" />}
           {n.overlay && <span style={{ background: n.overlay }} />}
-          {homeHero && (
-            <button className="film-surface" type="button" hidden aria-label="Play background video">
-              <span className="film-action" aria-hidden="true">
-                <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" focusable="false">
-                  <path d="M6 3.5a.75.75 0 0 1 1.16-.63l10 6.5a.75.75 0 0 1 0 1.26l-10 6.5A.75.75 0 0 1 6 16.5z" />
-                </svg>
-                Play video
-              </span>
-            </button>
-          )}
         </span>,
       )
       if (homeHero) children.push(<HeroOpening key="opening" />)
@@ -630,7 +620,7 @@ export default async function Page(props: Props) {
           <LibraryPage
             entry={page.entry}
             trips={trips}
-            nav={render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}
+            nav={page.entry !== planner && render(sections.find(s=>s.name==='Hero')!.children.find(c=>c.name==='Nav')!, 'Hero','Hero',false,1)}
             itineraryDesign={itineraryDesign}
           />
           {itineraryBanner ? render(itineraryBanner, '', 'CTA', false, 0, {

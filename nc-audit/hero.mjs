@@ -7,6 +7,10 @@ const host = remote ? { base: 'https://nc-safaris.vercel.app' } : await launch()
 let browser = host.browser
 const dir = 'results/hero' + (remote ? '-live' : '')
 fs.mkdirSync(dir, { recursive: true })
+async function checkControlFree(page) {
+  assert.equal(await page.locator('video[controls], .film-surface, .film-action, .film-control').count(), 0)
+  assert.equal(await page.getByRole('button', { name: /^(play|pause)( background)? video$/i }).count(), 0)
+}
 try {
   if (!browser) browser = await chromium.launch()
   const probe = await browser.newPage()
@@ -33,8 +37,7 @@ try {
     })
     await p.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
     await p.waitForSelector('html[data-ready]')
-    const video = p.locator('.hero-film'),
-      surface = p.locator('.film-surface')
+    const video = p.locator('.hero-film')
     console.log(width, await video.evaluate((v) => [v.canPlayType('video/mp4'), v.currentSrc]))
     await p.waitForFunction(() => {
       const v = document.querySelector('video')
@@ -65,13 +68,7 @@ try {
       assert(Math.abs(filmBounds.height - bounds.height) < 2)
       assert(headline.x < bounds.x + bounds.width * 0.1)
     }
-    assert.equal(await hero.locator('.film-control').count(), 0)
-    assert.equal(await surface.getAttribute('aria-label'), 'Pause background video')
-    const position = { x: bounds.width * .8, y: bounds.height * .25 }
-    if (width <= 768) await surface.tap({position})
-    else await surface.click({position})
-    await p.waitForFunction(() => document.querySelector('video').paused)
-    assert.equal(await surface.getAttribute('aria-label'), 'Play background video')
+    await checkControlFree(p)
     if (!remote) await ready(p)
     await p.screenshot({ path: dir + '/' + width + '.jpg', quality: 86 })
     if (!remote && [390, 1292].includes(width)) {
@@ -79,7 +76,7 @@ try {
         await video.evaluate(
           (v, t) =>
             new Promise((resolve) => {
-              v.onseeked = () => resolve()
+              v.addEventListener('seeked', resolve, { once: true })
               v.currentTime = t
             }),
           t,
@@ -87,8 +84,14 @@ try {
         await p.screenshot({ path: dir + '/' + width + '-' + t + '.jpg', quality: 80 })
       }
     }
-    await surface.press('Space')
-    await p.waitForFunction(() => !document.querySelector('video').paused)
+    await video.evaluate(v => new Promise(resolve => {
+      v.addEventListener('seeked', resolve, { once: true })
+      v.currentTime = v.duration - 0.5
+    }))
+    await p.waitForFunction(() => {
+      const v = document.querySelector('.hero-film')
+      return v.currentTime < 1 && !v.paused
+    })
     await p.evaluate(() => scrollTo(0, innerHeight * 1.5))
     await p.waitForFunction(() => document.querySelector('video').paused)
     await p.evaluate(() => scrollTo(0, 0))
@@ -104,7 +107,7 @@ try {
       assert.equal(await menu.getAttribute('aria-expanded'), 'false')
     }
     assert.deepEqual(errors, [])
-    console.log('Passed video, pause/resume, visibility, reduced motion and navigation', width)
+    console.log('Passed control-free autoplay, looping, visibility, reduced motion and navigation', width)
     await p.close()
   }
   const p = await browser.newPage({ reducedMotion: 'reduce' })
@@ -117,6 +120,7 @@ try {
   assert.equal(movieRequests.length, 0)
   assert.equal(await p.locator(".safari-opening").isVisible(), false)
   assert(await p.locator('.hero-film').evaluate((v) => v.paused && v.previousElementSibling.naturalWidth > 0))
+  await checkControlFree(p)
   console.log('Reduced motion default uses poster without downloading video')
   await p.close()
 
@@ -127,7 +131,6 @@ try {
       const film = document.querySelector('.hero-film')
       return !!film && !film.paused && film.currentTime > 0.2
     })
-    const playLabel = page => page.locator('.film-action')
     const open = async page => {
       await page.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
       await page.waitForSelector('html[data-ready]')
@@ -135,25 +138,21 @@ try {
 
     const blocked = await mobilePage()
     await blocked.addInitScript(() => {
-      let tapped = false
-      document.addEventListener('click', event => {
-        if (event.isTrusted && event.target.closest('.film-surface')) tapped = true
-      }, true)
       const play = HTMLMediaElement.prototype.play
       HTMLMediaElement.prototype.play = function () {
-        if (this.classList.contains('hero-film') && !tapped)
+        if (this.classList.contains('hero-film')) {
+          window.filmAutoplayWasDenied = true
           return Promise.reject(new DOMException('Play requires a gesture', 'NotAllowedError'))
+        }
         return play.call(this)
       }
     })
     await open(blocked)
-    await playLabel(blocked).waitFor({ state: 'visible' })
+    await blocked.waitForFunction(() => window.filmAutoplayWasDenied)
     assert(await blocked.locator('.hero-film').evaluate(video => video.paused && !video.classList.contains('started')))
-    await playLabel(blocked).tap()
-    await started(blocked)
-    await playLabel(blocked).waitFor({ state: 'hidden' })
+    await checkControlFree(blocked)
     await blocked.close()
-    console.log('Blocked autoplay recovered on the first tap')
+    console.log('Blocked autoplay kept the poster without controls')
 
     const interrupted = await mobilePage()
     let requests = 0
@@ -161,29 +160,31 @@ try {
     await open(interrupted)
     await started(interrupted)
     assert(requests > 1)
+    await checkControlFree(interrupted)
     await interrupted.close()
     console.log('One failed first media request recovered automatically')
 
     const slow = await mobilePage()
     let release
     const pending = new Promise(resolve => { release = resolve })
+    const requested = slow.waitForRequest(videoRequest)
     await slow.route(videoRequest, async route => {
       await pending
       await route.continue()
     })
     try {
       await open(slow)
-      await playLabel(slow).waitFor({ state: 'visible', timeout: 12000 })
+      await requested
+      await slow.waitForFunction(() => document.querySelector('.hero-film').previousElementSibling.naturalWidth > 0)
       assert(await slow.locator('.hero-film').evaluate(video => !video.classList.contains('started')))
-      await playLabel(slow).tap()
+      await checkControlFree(slow)
       release()
       await started(slow)
-      await playLabel(slow).waitFor({ state: 'hidden' })
     } finally {
       release()
       await slow.close()
     }
-    console.log('Slow first media response kept the poster and a visible play button')
+    console.log('Slow first media response kept the poster until playback began')
   }
 } finally {
   if (browser !== host.browser) await browser?.close()
