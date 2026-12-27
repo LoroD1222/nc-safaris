@@ -78,7 +78,8 @@ function Choices({ legend, name, choices, selected, onChange, multiple = false, 
               checked={typeof selected === 'string' ? selected === choice.value : selected.includes(choice.value)}
               onChange={() => onChange(choice.value)} />
             {choice.photo && <span className={styles.photo}>
-              <img {...photoSources(choice.photo.replace('/media/', ''), '(max-width: 600px) 45vw, 260px')} alt="" loading="lazy" />
+              <img {...photoSources(choice.photo.replace('/media/', ''), '(max-width: 680px) calc(50vw - 1.5rem), min(calc(24vw - .625rem), 15.25rem)')}
+                alt="" loading="lazy" />
             </span>}
             {choice.icon && <span className={styles.choiceIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
