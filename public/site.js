@@ -26,29 +26,37 @@ document.addEventListener('keydown', (e) => {
 })
 
 const opening = $('.safari-opening')
+let dismissOpening
 if (opening) {
-  let posterTimeout
+  const hero = opening.parentElement
+  let posterTimeout, openingTimeout
   const finish = () => {
     if (opening.hidden) return
     clearTimeout(posterTimeout)
+    clearTimeout(openingTimeout)
     opening.classList.remove('preparing')
     opening.hidden = true
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
-    opening.removeEventListener('pointerdown', skip)
+    hero.removeEventListener('pointerdown', skipForPointer)
     opening.dispatchEvent(new Event('openingend'))
   }
   const skip = () => {
     opening.classList.add('skipped')
     finish()
   }
+  const skipForPointer = event => {
+    if (!event.target.closest('.film-surface')) skip()
+  }
+  dismissOpening = skip
   const entrance = opening.getAnimations()[0]
   if (!entrance || location.hash || window.scrollY || navigator.connection?.saveData) skip()
   else {
     window.addEventListener('scroll', skip, { passive: true })
     document.addEventListener('focusin', skip)
-    opening.addEventListener('pointerdown', skip, { once: true })
+    hero.addEventListener('pointerdown', skipForPointer)
     entrance.finished.then(finish, skip)
+    openingTimeout = setTimeout(skip, 4000)
     const poster = $('.opening-scene', opening)
     if (!poster.complete) {
       opening.classList.add('preparing')
@@ -68,50 +76,109 @@ if (film && film.canPlayType('video/mp4')) {
   const control = $('.film-surface')
   const portrait = matchMedia('(max-width: 699px)')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const visible = () => {
+    const { top, bottom, left, right } = film.getBoundingClientRect()
+    return top < innerHeight && bottom > 0 && left < innerWidth && right > 0
+  }
   let requested = !motion.matches && !navigator.connection?.saveData
-  let inView = false
+  let inView = visible()
+  let playing = false
+  let blocked = false
+  let retriedSource = false
+  let playAttempt
+  let waitTimer
   film.muted = true
   control.hidden = false
-  function showPlayback(playing) {
+  function showPlayback(active, showPlay = false) {
+    playing = active
     control.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' background video')
+    control.dataset.showPlay = String(showPlay)
   }
-  function updateFilm() {
+  function endWait() {
+    clearTimeout(waitTimer)
+    waitTimer = undefined
+  }
+  function watchForStall() {
+    if (waitTimer || !requested || document.hidden || !inView) return
+    waitTimer = setTimeout(() => {
+      waitTimer = undefined
+      film.classList.remove('started')
+      showPlayback(false, true)
+    }, 2500)
+  }
+  function offerRetry() {
+    endWait()
+    playAttempt = undefined
+    blocked = true
+    film.classList.remove('started')
+    showPlayback(false, true)
+  }
+  function updateFilm(retry = false) {
     if (!requested || document.hidden || !inView) {
+      endWait()
+      playAttempt = undefined
       film.pause()
-      showPlayback(false)
+      showPlayback(false, !requested || blocked)
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v1.mp4' : '/media/serengeti-wide-v1.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v2.mp4' : '/media/serengeti-wide-v3.mp4'
     if (film.getAttribute('src') !== src) {
-      // Keep the portrait crop in place even if the video is still buffering.
-      if (portrait.matches) film.poster = '/media/serengeti-mobile-poster.webp'
-      else film.removeAttribute('poster')
-      film.classList.toggle('started', portrait.matches)
-      // Keep the first frame aligned with the opening still until the handoff.
+      endWait()
+      playAttempt = undefined
+      retriedSource = false
+      film.classList.remove('started')
+      showPlayback(false, blocked)
       film.preload = 'auto'
       film.src = src
+    } else if (retry && film.error) {
+      film.load()
     }
-    if (opening && !opening.hidden) return
-    film.play().catch(error => {
-      if (error.name !== 'AbortError') showPlayback(false)
+    if (!retry && (blocked || playAttempt || !film.paused || (opening && !opening.hidden))) return
+    watchForStall()
+    const attempt = film.play()
+    playAttempt = attempt
+    attempt.then(() => {
+      if (playAttempt === attempt) playAttempt = undefined
+    }, error => {
+      if (playAttempt !== attempt) return
+      playAttempt = undefined
+      if (error.name !== 'AbortError') offerRetry()
     })
   }
-  opening?.addEventListener('openingend', updateFilm, { once: true })
-  film.onloadeddata = () => {
-    if (requested) film.classList.add('started')
-  }
+  opening?.addEventListener('openingend', () => updateFilm(), { once: true })
   film.onplaying = () => {
+    if (film.paused) return
+    endWait()
+    blocked = false
     film.classList.add('started')
     showPlayback(true)
   }
-  film.onpause = () => showPlayback(false)
+  film.onwaiting = watchForStall
+  film.onpause = () => showPlayback(false, !requested || blocked)
   film.onerror = () => {
-    film.classList.remove('started')
-    control.hidden = true
+    offerRetry()
+    if (retriedSource || !requested) return
+    // Give a transient media request failure one fresh attempt without making the visitor tap.
+    retriedSource = true
+    const failedSource = film.getAttribute('src')
+    setTimeout(() => {
+      if (!requested || !inView || document.hidden || !film.error || film.getAttribute('src') !== failedSource) return
+      blocked = false
+      film.load()
+      updateFilm()
+    }, 500)
   }
   control.onclick = () => {
-    requested = film.paused
-    updateFilm()
+    if (playing && !film.paused) {
+      requested = false
+      updateFilm()
+      return
+    }
+    requested = true
+    blocked = false
+    inView = visible()
+    updateFilm(true)
+    dismissOpening?.()
   }
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting
@@ -124,8 +191,9 @@ if (film && film.canPlayType('video/mp4')) {
       updateFilm()
     }
   })
-  portrait.addEventListener('change', updateFilm)
-  document.addEventListener('visibilitychange', updateFilm)
+  portrait.addEventListener('change', () => updateFilm())
+  document.addEventListener('visibilitychange', () => updateFilm())
+  updateFilm()
 }
 
 const itineraryMenu = $('.sticky [data-name="Links"]')

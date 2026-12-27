@@ -2825,11 +2825,32 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   pointer-events: auto;
   border-radius: inherit;
 }
+.film-action {
+  display: none;
+  position: absolute;
+  top: clamp(88px, 21%, 152px);
+  left: 50%;
+  translate: -50% 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ffffff80;
+  border-radius: 24px;
+  background: #171717e6;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.film-surface[data-show-play='true'] .film-action {
+  display: inline-flex;
+}
 .film-surface:focus-visible {
   outline: 3px solid white;
   outline-offset: -6px;
 }
-.film-surface:focus-visible::after {
+.film-surface:not([data-show-play='true']):focus-visible::after {
   content: attr(aria-label);
   position: absolute;
   top: 20%;

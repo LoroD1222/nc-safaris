@@ -118,6 +118,72 @@ try {
   assert(await p.locator('.hero-film').evaluate((v) => v.paused && v.previousElementSibling.naturalWidth > 0))
   console.log('Reduced motion default uses poster without downloading video')
   await p.close()
+
+  if (!remote) {
+    const videoRequest = '**/media/serengeti-*.mp4'
+    const mobilePage = () => browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
+    const started = page => page.waitForFunction(() => {
+      const film = document.querySelector('.hero-film')
+      return !!film && !film.paused && film.currentTime > 0.2
+    })
+    const playLabel = page => page.locator('.film-action')
+    const open = async page => {
+      await page.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
+      await page.waitForSelector('html[data-ready]')
+    }
+
+    const blocked = await mobilePage()
+    await blocked.addInitScript(() => {
+      let tapped = false
+      document.addEventListener('click', event => {
+        if (event.isTrusted && event.target.closest('.film-surface')) tapped = true
+      }, true)
+      const play = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function () {
+        if (this.classList.contains('hero-film') && !tapped)
+          return Promise.reject(new DOMException('Play requires a gesture', 'NotAllowedError'))
+        return play.call(this)
+      }
+    })
+    await open(blocked)
+    await playLabel(blocked).waitFor({ state: 'visible' })
+    assert(await blocked.locator('.hero-film').evaluate(video => video.paused && !video.classList.contains('started')))
+    await playLabel(blocked).tap()
+    await started(blocked)
+    await playLabel(blocked).waitFor({ state: 'hidden' })
+    await blocked.close()
+    console.log('Blocked autoplay recovered on the first tap')
+
+    const interrupted = await mobilePage()
+    let requests = 0
+    await interrupted.route(videoRequest, route => ++requests === 1 ? route.abort() : route.continue())
+    await open(interrupted)
+    await started(interrupted)
+    assert(requests > 1)
+    await interrupted.close()
+    console.log('One failed first media request recovered automatically')
+
+    const slow = await mobilePage()
+    let release
+    const pending = new Promise(resolve => { release = resolve })
+    await slow.route(videoRequest, async route => {
+      await pending
+      await route.continue()
+    })
+    try {
+      await open(slow)
+      await playLabel(slow).waitFor({ state: 'visible', timeout: 12000 })
+      assert(await slow.locator('.hero-film').evaluate(video => !video.classList.contains('started')))
+      await playLabel(slow).tap()
+      release()
+      await started(slow)
+      await playLabel(slow).waitFor({ state: 'hidden' })
+    } finally {
+      release()
+      await slow.close()
+    }
+    console.log('Slow first media response kept the poster and a visible play button')
+  }
 } finally {
   if (browser !== host.browser) await browser?.close()
   await host.close?.()
