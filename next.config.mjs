@@ -25,6 +25,8 @@ export default {
       '/tours-safaris/':'/itineraries/',
       '/mt-kilimanjaro-trekking/':'/mt-kilimanjaro/',
       '/destination/':'/destinations/',
+      '/media/serengeti-mobile-v1.mp4':'/media/serengeti-mobile-v3.mp4',
+      '/media/serengeti-mobile-v2.mp4':'/media/serengeti-mobile-v3.mp4',
       '/sitemap_index.xml':'/sitemap.xml',
       '/wp-sitemap.xml':'/sitemap.xml',
     }).map(([source,destination])=>({source,destination,permanent:true}))

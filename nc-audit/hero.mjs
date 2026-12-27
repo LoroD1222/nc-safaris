@@ -48,8 +48,9 @@ try {
       src: v.currentSrc,
       seconds: v.duration,
     }))
-    assert(data.muted && data.loop && data.inline && data.seconds > 17 && data.seconds <= 18.1)
-    assert(data.src.includes(width < 700 ? 'mobile' : 'wide'))
+    assert(data.muted && data.loop && data.inline)
+    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v3.mp4' : '/serengeti-wide-v4.mp4'))
+    assert(Math.abs(data.seconds - (width < 700 ? 13.5 : 18)) < .15)
     const hero = p.locator('#s24-57')
     await hero.locator('.safari-opening').waitFor({ state: 'hidden' })
     assert.equal(await hero.locator('.aperture').count(), 3)
@@ -74,7 +75,7 @@ try {
     if (!remote) await ready(p)
     await p.screenshot({ path: dir + '/' + width + '.jpg', quality: 86 })
     if (!remote && [390, 1292].includes(width)) {
-      for (const t of [6.5, 11, 15.4]) {
+      for (const t of width < 700 ? [2, 6.5, 11] : [6.5, 11, 15.4]) {
         await video.evaluate(
           (v, t) =>
             new Promise((resolve) => {

@@ -6,7 +6,7 @@ import { launch } from './browser.mjs'
 const live = process.env.NC_LIVE === '1'
 const host = live ? { base: 'https://nc-safaris.vercel.app', browser: await chromium.launch() } : await launch()
 try {
-  for (const width of live ? [390, 1292] : [390, 1292, 320, 768]) {
+  for (const width of live ? [390, 1598] : [390, 1292, 320, 768, 1598]) {
     const page = await host.browser.newPage({
       viewport: { width, height: 844 }, hasTouch: width < 800,
       reducedMotion: width === 320 ? 'reduce' : 'no-preference',
@@ -31,15 +31,37 @@ try {
     const planner = page.getByRole('region', { name: 'Trip planner', exact: true })
     const button = name => page.getByRole('button', { name, exact: true })
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
-    const next = async step => {
+    const checkStep = async step => {
       assert.equal(await planner.locator('progress').getAttribute('value'), String(step))
       assert(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow on step ' + step)
+    }
+    const checkPhotoCards = async name => {
+      const cards = planner.getByRole('group', { name, exact: true }).locator('label img')
+      const photos = await cards.evaluateAll(async images => Promise.all(images.map(async image => {
+        image.loading = 'eager'
+        await image.decode()
+        const { width, height, bottom } = image.getBoundingClientRect()
+        const caption = image.parentElement.nextElementSibling.getBoundingClientRect()
+        const card = image.closest('label').getBoundingClientRect()
+        return { width, height, bottom, captionTop: caption.top, captionBottom: caption.bottom, cardBottom: card.bottom }
+      })))
+      assert.equal(photos.length, 4, name)
+      for (const photo of photos) {
+        assert(Math.abs(photo.height - photo.width * 3 / 4) < 1, name + ' photo is not 4:3')
+        assert(Math.abs(photo.captionTop - photo.bottom) < 1, name + ' has a gap after the photo')
+        assert(Math.abs(photo.cardBottom - photo.captionBottom - 1) < 1, name + ' has extra space after the caption')
+      }
+    }
+    const next = async step => {
+      await checkStep(step)
       await button('Next').click()
     }
     assert(await button('Next').isDisabled())
+    await checkPhotoCards('Experiences')
     await choose('experiences', 'safari')
     await choose('experiences', 'kilimanjaro')
     await next(1)
+    await checkPhotoCards('Travel companions')
     await choose('party', 'family')
     await button('Add children').click()
     await next(2)
@@ -61,6 +83,7 @@ try {
     await next(6)
     await planner.locator('textarea').fill('Birdwatching near the river')
     await next(7)
+    await checkStep(8)
     await planner.getByLabel('First name').fill('Sample')
     await planner.getByLabel('Country of residence').selectOption('GB')
     await planner.getByLabel('Email address').fill('sample@example.invalid')
@@ -99,7 +122,7 @@ try {
     assert(file.toString('ascii', 0, 5) === '%PDF-' && file.includes('/Subtype /Image'))
     assert(!file.includes('Ekarua'))
     assert.deepEqual(errors, [])
-    console.log(width, 'Reviews link, 8 steps, saved progress, phone validation,', automatic ? 'mock retry' : 'draft', 'and PDF passed')
+    console.log(width, 'photo card layout, 8 steps, saved progress, phone validation,', automatic ? 'mock retry' : 'draft', 'and PDF passed')
     await page.close()
   }
 } finally {

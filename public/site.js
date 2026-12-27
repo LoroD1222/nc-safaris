@@ -120,7 +120,7 @@ if (film && film.canPlayType('video/mp4')) {
       showPlayback(false, !requested || blocked)
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v2.mp4' : '/media/serengeti-wide-v4.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v3.mp4' : '/media/serengeti-wide-v4.mp4'
     if (film.getAttribute('src') !== src) {
       endWait()
       playAttempt = undefined
