@@ -17,7 +17,7 @@ const trip = 'Tanzania trip planner';
 const calendarIcon = 'd4f66d4f61b5f63d.svg';
 const mailIcon = '2cfb40e10eddd603.svg';
 const steps = [
-  { title: 'What would you like to experience?', icon: '6eae4bdc1e9812e4.svg' },
+  { title: 'What would you like to experience?' },
   { title: 'Who are you travelling with?', icon: '5b1953f250df9351.svg' },
   { title: 'When would you like to travel?', icon: calendarIcon },
   { title: 'How long would you like to stay?', icon: '4bc50fc70d5d67f5.svg' },
@@ -431,7 +431,7 @@ export function TripPlanner() {
       </div>
       <progress className={styles.progress} max={steps.length} value={step} aria-label="Trip planner progress" />
       <h1 ref={heading} className={styles.stepHeading} tabIndex={-1}>
-        <PlannerIcon icon={stepIcon} className={styles.stepIcon} />
+        {stepIcon && <PlannerIcon icon={stepIcon} className={styles.stepIcon} />}
         <span>{stepTitle}</span>
       </h1>
       <form onSubmit={submit} aria-busy={pending}>
