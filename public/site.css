@@ -395,6 +395,13 @@ main .section .carousel > div.departing {
 .carousel [data-name='Carousel'] { touch-action: pan-y pinch-zoom }
 .carousel .loading-photo { background: #694d36 center / cover no-repeat }
 .carousel .loading-photo > img { opacity: 0 }
+@media (min-width: 1024px) {
+  /* Let the button shadow and focus ring fit below the Serengeti slide's two-line caption. */
+  [data-section='Destinations'] > .carousel,
+  [data-section='Destinations'] .carousel [data-name^='Destination='] {
+    height: calc(var(--h) + 32px) !important;
+  }
+}
 [data-name='Hero'] > .art > img[src*='16d471'] {
   filter: contrast(1.025) saturate(1.07);
 }

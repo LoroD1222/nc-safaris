@@ -5,7 +5,7 @@ import { launch } from './browser.mjs'
 const live = process.env.NC_LIVE === '1'
 const host = live ? { base: 'https://nc-safaris.vercel.app', browser: await chromium.launch() } : await launch()
 try {
-  for (const width of live ? [1280, 390] : [1280, 390, 768, 1512, 320]) {
+  for (const width of live ? [1280, 390] : [1280, 390, 768, 1024, 1512, 320]) {
     const page = await host.browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 1101 })
     page.setDefaultTimeout(live ? 40000 : 7500)
     const errors = []
@@ -24,6 +24,21 @@ try {
       assert.equal(await visible.locator('[data-name="Location caption"] > *').first().textContent(), name)
       assert.equal(await visible.locator('[data-name*="(active)"]').getAttribute('href'),
         '/destinations/' + (name === 'Ngorongoro' ? 'ngorongoro-crater' : name.toLowerCase()))
+      const cta = visible.locator('[data-name="Active destination"] .pill')
+      assert.equal(await cta.getAttribute('href'),
+        '/destinations/' + (name === 'Ngorongoro' ? 'ngorongoro-crater' : name.toLowerCase()))
+      const clearance = await cta.evaluate(button => {
+        const bounds = button.getBoundingClientRect()
+        const scale = bounds.height / button.offsetHeight
+        let bottom = Infinity
+        for (let ancestor = button.parentElement; ancestor; ancestor = ancestor.parentElement) {
+          if (['clip', 'hidden', 'auto', 'scroll'].includes(getComputedStyle(ancestor).overflowY)) {
+            bottom = Math.min(bottom, (ancestor.getBoundingClientRect().bottom - bounds.bottom) / scale)
+          }
+        }
+        return { bottom, fits: bounds.left >= 0 && bounds.right <= innerWidth }
+      })
+      assert(clearance.fits && clearance.bottom >= 26, name + ' CTA needs space for its shadow and focus ring')
       assert.equal(await gallery.evaluate(el => el.getAnimations({subtree:true})
         .filter(a => !a.effect.target.closest('.loading-photo')).length), 0)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
@@ -94,7 +109,7 @@ try {
       console.log('Slow photo preview and full-size replacement passed')
     }
     assert.deepEqual(errors, [])
-    console.log(width, 'slide direction, arrows, preview or swipe, repeated keys, wraparound and reduced motion passed')
+    console.log(width, 'CTA clearance, slide direction, arrows, preview or swipe, repeated keys, wraparound and reduced motion passed')
     await page.close()
   }
 } finally {
