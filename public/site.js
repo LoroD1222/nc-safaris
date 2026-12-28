@@ -515,6 +515,11 @@ if (destinations) {
     }
     const active = center(to)
     const preview = side(from, step)
+    const caption = slide => $('[data-name="Active destination"] > .copy', slide)
+    const cta = slide => $('[data-name="Active destination"] > .pill', slide)
+    const button = cta(to)
+    const buttonBounds = button.getBoundingClientRect()
+    const buttonOffset = (cta(from).getBoundingClientRect().top - buttonBounds.top) / (buttonBounds.height / button.offsetHeight)
     const shift = x => ({ transform: 'translateX(' + x + 'px)' })
     const distance = preview.offsetWidth
       ? Math.abs(preview.offsetLeft + preview.offsetWidth / 2 - active.offsetLeft - active.offsetWidth / 2)
@@ -557,8 +562,9 @@ if (destinations) {
         else move(node, { opacity: 1 }, { opacity: 0 }, 135)
       }
     }
-    move($('[data-name="Active destination"]', from), { opacity: 1 }, { opacity: 0 }, 210)
-    move($('[data-name="Active destination"]', to), { opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }, 320, 185)
+    move(caption(from), { opacity: 1 }, { opacity: 0 }, 120)
+    move(caption(to), { opacity: 0 }, { opacity: 1 }, 220, 270)
+    move(button, { translate: '0 ' + buttonOffset + 'px' }, { translate: '0 0' }, 320)
     await Promise.allSettled(animations.map(animation => animation.finished))
     for (const animation of animations) animation.cancel()
   }

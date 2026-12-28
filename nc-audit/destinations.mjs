@@ -54,17 +54,25 @@ try {
       const old = el.querySelector('.departing')
       const active = el.querySelector(':scope > div:not([hidden],.departing)')
       const frame = part => part.querySelector('[data-name*="(active)"]').getBoundingClientRect()
-      const animations = el.querySelectorAll(':scope > div')
-      for (const slide of animations) for (const a of slide.getAnimations({subtree:true})) {
-        a.pause()
-        a.currentTime = 200
-      }
+      const animations = el.getAnimations({subtree: true})
+      for (const animation of animations) animation.pause()
+      const cta = active.querySelector('[data-name="Active destination"] .pill')
+      const oldCta = old.querySelector('[data-name="Active destination"] .pill')
+      const ctaFrames = [0, 80, 185, 350, 500].map(time => {
+        for (const animation of animations) animation.currentTime = time
+        return getComputedStyle(cta).visibility === 'visible' &&
+          getComputedStyle(cta).opacity === '1' &&
+          getComputedStyle(cta.parentElement).opacity === '1' &&
+          getComputedStyle(oldCta).visibility === 'hidden'
+      })
+      for (const animation of animations) animation.currentTime = 200
       const outgoing = frame(old), incoming = frame(active)
       const arrow = part => part.querySelector('[data-name=Next]').getBoundingClientRect().x
-      return [outgoing.x, incoming.x, arrow(old), arrow(active), old.inert]
+      return [outgoing.x, incoming.x, arrow(old), arrow(active), old.inert, ctaFrames]
     })
     assert(transition[0] < transition[1] && transition[4])
     assert(Math.abs(transition[2] - transition[3]) < 1)
+    assert(transition[5].every(Boolean), 'The incoming CTA must stay visible through the transition')
     await gallery.evaluate(el => el.getAnimations({subtree:true}).forEach(a => a.play()))
     await settle('Tarangire')
     if (width >= 1024) await gallery.locator('[data-name*="(next)"]:visible').click()
@@ -86,6 +94,18 @@ try {
     await settle('Ngorongoro')
     await next.click()
     await settle('Serengeti')
+    const serengetiButton = gallery.getByRole('link', { name: 'See Serengeti trips', exact: true })
+    if (width >= 1024) await serengetiButton.hover()
+    const styling = await serengetiButton.evaluate(button => {
+      const css = getComputedStyle(button)
+      const label = getComputedStyle(button.querySelector('[data-name="Label"]'))
+      const arrow = button.querySelector('[data-name="Arrow"]')
+      return [button.offsetWidth, button.offsetHeight, css.backgroundColor, css.borderRadius,
+        css.paddingLeft, css.paddingRight, css.gap, css.filter.startsWith('drop-shadow('),
+        css.boxShadow, label.fontSize, label.fontWeight, arrow.offsetWidth, arrow.querySelector('img').offsetWidth]
+    })
+    assert.deepEqual(styling, [232, 52, 'rgb(255, 255, 255)', '26px', '26px', '6px', '14px', true,
+      'none', '16px', '600', 40, 22], 'Serengeti CTA must match the Figma button')
     if (!live && width === 1280) {
       await page.emulateMedia({reducedMotion:'no-preference'})
       // Hold back the full-size image until the slide has finished moving.

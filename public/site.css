@@ -386,8 +386,24 @@ main .section .carousel > div.departing {
   inset: 0;
   pointer-events: none;
 }
-.carousel .departing :is([data-name='Previous'], [data-name='Next']) {
+.carousel .departing :is([data-name='Previous'], [data-name='Next']),
+.carousel .departing [data-name='Active destination'] > .pill {
   visibility: hidden;
+}
+.carousel [data-name='Active destination'] > .pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-inline: 26px 6px;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 7px #59331417);
+  translate: none;
+}
+.carousel [data-name='Active destination'] > .pill > .layer {
+  position: relative;
+  inset: auto !important;
+  flex: none;
 }
 .carousel [data-name='Carousel'] > [data-name*='(active)'] { z-index: 1 }
 .carousel :is([data-name='Location caption'], [data-name='Map corner'], [data-name='Tanzania map']) { z-index: 2 }
