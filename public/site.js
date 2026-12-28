@@ -827,8 +827,10 @@ if (!reduceMotion.matches) {
       // Stagger only siblings entering together, never queue a whole page of cards.
       const index = siblings.get(node.parentElement) || 0
       siblings.set(node.parentElement, index + 1)
-      if (index) node.style.setProperty('--stagger', Math.min(index, 3) * 55 + 'ms')
-      node.classList.add('reveal')
+      // Keep the destination link readable as the carousel photos enter the viewport.
+      const layer = node === destinations ? $(':scope > div:not([hidden]) [data-name="Carousel"]', node) : node
+      if (index) layer.style.setProperty('--stagger', Math.min(index, 3) * 55 + 'ms')
+      layer.classList.add('reveal')
     }
   })
   for (const node of $$(targets)) {

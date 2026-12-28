@@ -14,6 +14,23 @@ try {
     await page.waitForSelector('html[data-ready]')
     const gallery = page.locator('.carousel')
     await gallery.evaluate(el => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
+    const photoRail = gallery.locator('[data-name="Carousel"].reveal:visible')
+    await photoRail.waitFor()
+    const entrance = await photoRail.evaluate((rail, buttonSelector) => {
+      const animation = rail.getAnimations().find(animation => animation.animationName === 'scroll-rise')
+      if (animation) {
+        animation.pause()
+        animation.currentTime = 0
+      }
+      const button = rail.parentElement.querySelector(buttonSelector)
+      let opacity = 1
+      for (let layer = button; layer; layer = layer.parentElement) {
+        opacity *= Number(getComputedStyle(layer).opacity)
+      }
+      animation?.play()
+      return opacity
+    }, '[data-name="Active destination"] > .pill')
+    assert.equal(entrance, 1, 'The CTA must stay opaque while the photos enter the viewport')
     const next = gallery.locator('[data-name="Next"]:visible')
     const previous = gallery.locator('[data-name="Previous"]:visible')
     const settle = async name => {
