@@ -84,7 +84,8 @@ export const durationWithNights = (t: Trip, nights?: number) => duration(t) + (n
   ? ', ' + nights + (nights === 1 ? ' night' : ' nights') : '')
 export function lowestRate(t: Trip) {
   const rates = t.rates?.flat().filter(Boolean)
-  return t.cms?.pricing.startingPrice ?? (rates?.length ? Math.min(...rates) : t.usd)
+  return t.cms?.pricing.startingPrice ?? (!t.cms ? t.pricingDetails?.startingPrice : null)
+    ?? (rates?.length ? Math.min(...rates) : t.usd)
 }
 export function price(t: Trip) {
   const min = lowestRate(t)
@@ -301,8 +302,9 @@ export function ItineraryPrice({ trip, sectionId = 'price' }: { trip: Trip; sect
   const bundledInclusions = safari ? ['Driver-guide', 'Pop-up roof safari vehicle', 'Park entry'] : []
   if (trip.path === serengetiAdventurePath) bundledInclusions.push('Meals listed in the itinerary')
   if (trip.path === '/day-trips/1-day-trip-to-arusha-national-park') bundledInclusions.push('Private transport', 'Park entry', 'Picnic')
-  const included = trip.cms?.pricing.included ?? bundledInclusions
-  const extras = trip.cms?.pricing.extras ?? [
+  const pricing = trip.cms?.pricing ?? trip.pricingDetails
+  const included = pricing?.included ?? bundledInclusions
+  const extras = pricing?.extras ?? [
     ...(trip.extras ? [
       { label: 'Single room supplement', detail: 'from ' + dollars(Math.min(...trip.extras.singleRoom)) },
       { label: 'Optional balloon flight', detail: 'from ' + dollars(trip.extras.balloon[0]) },
@@ -312,14 +314,21 @@ export function ItineraryPrice({ trip, sectionId = 'price' }: { trip: Trip; sect
       { label: 'Nights outside the itinerary', detail: 'not included' },
     ] : []),
   ]
+  const hasDetails = included.length > 0 || extras.length > 0
+  const hasPanels = Boolean(trip.rates || hasDetails)
+  const rate = lowestRate(trip)
+  const quoteDetails = trip.category === 'mt-kilimanjaro'
+    ? 'We’ll confirm the price for your dates and group, along with transfers, park fees and what’s covered on the climb.'
+    : trip.category === 'day-trips'
+      ? 'We’ll confirm the price for your dates and group, plus pickup, entry fees and meals.'
+      : 'We’ll confirm the price for your dates and group, plus transport, park fees, meals and overnight stays.'
   return (
     <section id={sectionId} data-section={sectionId === 'price' ? undefined : 'Price'} className="adventure-price">
-      <h2>What’s in the <em>price</em></h2>
-      <p className="adventure-price-lead">{price(trip)}</p>
-      {(trip.rates || included.length > 0 || extras.length > 0) && (
+      <h2>{hasDetails ? <>What’s in the <em>price</em></> : <>Trip <em>pricing</em></>}</h2>
+      {hasPanels && (
         <div className="adventure-price-panels">
           {trip.rates && <div className="adventure-rate-panel"><Rates trip={trip} /></div>}
-          {(included.length > 0 || extras.length > 0) && <div className="adventure-price-details">
+          {hasDetails && <div className="adventure-price-details">
             {included.length > 0 && <div>
               <h3>Included</h3>
               <ul>{included.map(item => <li key={item}>
@@ -335,8 +344,13 @@ export function ItineraryPrice({ trip, sectionId = 'price' }: { trip: Trip; sect
           </div>}
         </div>
       )}
-      <p>Ask us to confirm the current rate and what it covers for your dates and group size.</p>
-      <TripQuote trip={trip} label="Request a quote" />
+      <div className={'adventure-price-quote' + (hasPanels ? '' : ' adventure-price-quote-standalone')}>
+        <div>
+          <h3>{trip.rates ? 'Get a quote for your dates' : rate ? <>From <strong>{dollars(rate)}</strong> per person</> : 'Price on request'}</h3>
+          <p>{hasDetails ? 'Share your dates and group size to confirm your total.' : quoteDetails}</p>
+        </div>
+        <TripQuote trip={trip} label="Request a quote" />
+      </div>
     </section>
   )
 }

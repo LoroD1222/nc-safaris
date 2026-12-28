@@ -46,10 +46,11 @@ const pricing = trip => {
   if (trip.path.endsWith('3-day-serengeti-adventure')) included.push('Meals listed in the itinerary')
   if (trip.path.endsWith('1-day-trip-to-arusha-national-park')) included.push('Private transport', 'Park entry', 'Picnic')
   return {
-    ...(trip.usd ? { startingPrice: trip.usd } : {}),
+    ...(trip.usd ? { startingPrice: trip.pricingDetails?.startingPrice ?? trip.usd } : {}),
     seasonal: trip.rates?.[0].length === 2,
     rates: arrayKeys((trip.rates ?? []).map(([high, low]) => ({ _type: 'rate', ...(high ? { high } : {}), ...(low ? { low } : {}) }))),
-    included, extras: arrayKeys(extras.map(item => ({ _type: 'charge', ...item }))),
+    included: trip.pricingDetails?.included ?? included,
+    extras: arrayKeys((trip.pricingDetails?.extras ?? extras).map(item => ({ _type: 'charge', ...item }))),
   }
 }
 const rotate = (list, start) => list.map((_, index) => list[(start + index) % list.length])

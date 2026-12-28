@@ -1,7 +1,7 @@
 [
   {
     "path": "/tanzania-safari-itineraries/ngorongoro-and-tarangire",
-    "source": "https://ncsafaris.com/tanzania-safari-itineraries/",
+    "source": "https://ncsafaris.com/tanzania-safari-itineraries/ngorongoro-crater-and-tarangire-safaris/",
     "coverage": "listing",
     "category": "tanzania-safari-itineraries",
     "title": "Ngorongoro and Tarangire",
@@ -11,6 +11,24 @@
     "description": "Pair a drive on the Ngorongoro Crater floor with time in Tarangire, where baobabs rise above the river valley.",
     "note": "Karatu is a practical base for an early start at the crater.",
     "routeIntro": "Suggested three-day route from Arusha. Your quote confirms the park order, overnight stays, meals and park fees.",
+    "rates": [[1577, 1535], [993, 941], [803, 754], [670, 632], [621, 582], [563, 529]],
+    "pricingDetails": {
+      "startingPrice": 563,
+      "included": [
+        "Pop-up-roof vehicle for game drives",
+        "English-speaking driver-guide",
+        "Entry fees for Tarangire and Ngorongoro",
+        "Two overnight stays during the safari",
+        "Itinerary meals and drinks at lunch",
+        "Government taxes"
+      ],
+      "extras": [
+        { "label": "Single room supplement", "detail": "$80–$90 per person" },
+        { "label": "Optional balloon safari", "detail": "$540 per person" },
+        { "label": "Dinner drinks, guide tips and personal expenses", "detail": "Not included" },
+        { "label": "Stays before or after the safari", "detail": "Not included" }
+      ]
+    },
     "days": [
       {
         "title": "Arusha to Tarangire",

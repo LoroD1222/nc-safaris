@@ -20,6 +20,7 @@ export type Trip = {
   days: { title: string; body: string }[]
   rates?: (number | null)[][]
   extras?: { singleRoom: number[]; balloon: number[] }
+  pricingDetails?: Pick<EditorialItinerary['pricing'], 'startingPrice' | 'included' | 'extras'>
   heroDescription?: string
   routeIntro?: string
   cms?: EditorialItinerary
