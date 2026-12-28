@@ -56,11 +56,13 @@ export async function exercise(page,p,width,row,capture,only){
     await page.goBack({waitUntil:'domcontentloaded'})
     await page.waitForSelector('html[data-ready]')
     if(p.route==='/about/'){
-      const form=at('#s126-2793 [data-action="plan"]')
+      const form=page.getByRole('link',{name:/^Fill in the form/})
+      assert.equal(await form.getAttribute('href'),'/plan-your-trip/')
       await press(form)
-      assert(await at('#planner').isVisible(),'About trip-planning button opens enquiry')
-      await escape()
-      assert(await focus(form),'About enquiry returns focus to the trip-planning button')
+      await page.waitForURL('**/plan-your-trip/')
+      await planner.locator('progress[value="1"]').waitFor()
+      await page.goBack({waitUntil:'domcontentloaded'})
+      await page.waitForSelector('html[data-ready]')
       for(const [name,protocol] of [['Chat on WhatsApp','https://wa.me/'],['Send an email','mailto:']]){
         const method=at('#s126-2793 a[data-name="'+name+'"]')
         assert((await method.getAttribute('href')).startsWith(protocol),name+' link')

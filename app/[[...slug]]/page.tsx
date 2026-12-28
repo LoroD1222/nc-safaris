@@ -319,10 +319,11 @@ export default async function Page(props: Props) {
     }
     if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
-    if (name.startsWith('Button /') && label(n) === 'Plan my safari') href = planner.path + '/'
+    if (name === 'Fill in the form' || (name.startsWith('Button /') && label(n) === 'Plan my safari'))
+      href = planner.path + '/'
     else if (name.startsWith('Button /') && area === 'Hero' && heroTripLink && label(n) === 'See the trips')
       href = heroTripLink.href
-    else if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
+    else if (name.startsWith('Button /') && !href) action = 'plan'
     const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name, trips) : undefined
     if (trip) href = trip.path + '/'
     else if ((name.startsWith('Trip /') && !href) || name.startsWith('Route /')) {

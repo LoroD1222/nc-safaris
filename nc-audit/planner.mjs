@@ -33,6 +33,19 @@ try {
     await page.waitForURL('**/plan-your-trip/')
     await page.waitForSelector('html[data-ready]')
     const planner = page.getByRole('region', { name: 'Trip planner', exact: true })
+    if (width === 390 || width === 1598) {
+      for (const path of ['/about/', '/destinations/', '/safaris/']) {
+        await page.goto(host.base + path)
+        await page.waitForSelector('html[data-ready]')
+        const formLink = page.getByRole('link', { name: /^Fill in the form/ })
+        assert.equal(await formLink.getAttribute('href'), '/plan-your-trip/', path)
+        await formLink.click()
+        await page.waitForURL('**/plan-your-trip/')
+        await planner.locator('progress[value="1"]').waitFor()
+        assert.equal(await page.locator('#planner[open]').count(), 0, path)
+      }
+      console.log(width, 'Fill in the form opens the planner from About, Destinations and Safaris')
+    }
     const footer = page.locator('main > footer')
     const contactHelp = planner.getByText('Prefer to talk?', { exact: false })
     assert.equal(await footer.locator('[data-name^="Brush edge"]').count(), 0)
