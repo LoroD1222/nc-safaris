@@ -11,7 +11,9 @@ fs.mkdirSync('results/sitewide', { recursive: true })
 try {
   const xml = await (await fetch(host.base + '/sitemap.xml')).text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
-  if (paths.length !== 58 || !paths.includes('/plan-your-trip/') || new Set(paths).size !== paths.length) throw Error('Unexpected sitemap')
+  const requiredPaths = ['/plan-your-trip/', '/privacy-policy/', '/terms-and-conditions/']
+  if (paths.length !== 59 || requiredPaths.some(path => !paths.includes(path)) || new Set(paths).size !== paths.length)
+    throw Error('Unexpected sitemap')
   const queue = Array.from(paths)
   async function worker() {
     const ctx = await host.browser.newContext({

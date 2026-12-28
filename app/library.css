@@ -513,3 +513,55 @@
     object-position: 75% center;
   }
 }
+
+.policy-page .journey-hero {
+  min-height: 340px;
+  padding-bottom: 38px;
+}
+.policy-page .journey-hero h1 {
+  font-size: clamp(36px, 5.1vw, 70px);
+}
+.policy-copy {
+  max-width: 760px;
+  margin-block-start: clamp(40px, 5vw, 64px);
+  line-height: 1.6;
+}
+.policy-copy > section {
+  margin-top: 32px;
+}
+.policy-copy > section:first-child {
+  margin-top: 0;
+}
+.policy-copy h2 {
+  margin-bottom: 12px;
+  font-size: clamp(25px, 3.2vw, 34px);
+}
+.policy-copy :is(p, li, table) {
+  font-size: clamp(17px, 2vw, 20px);
+}
+.policy-copy ul {
+  margin: 12px 0;
+  padding-inline-start: 1.4em;
+}
+.policy-copy a {
+  color: #8c4016;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.policy-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  text-align: start;
+}
+.policy-table :is(th, td) {
+  padding: 10px clamp(8px, 2vw, 16px);
+  border-bottom: 1px solid #ecdccc;
+  vertical-align: top;
+}
+.policy-table thead {
+  background: #f6c79c;
+}
+.policy-table tbody tr:nth-child(even) {
+  background: #fff7f0;
+}

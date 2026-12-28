@@ -70,6 +70,15 @@ try {
         ) {
           await page.screenshot({ path: out + '/' + path.split('/').pop() + width + '.png' })
         }
+        if (path === '/terms-and-conditions') {
+          assert.equal(await page.locator('.policy-copy h2').count(), 13)
+          assert.deepEqual(await page.locator('.policy-table tbody tr td:last-child').allTextContents(),
+            ['50% of total trip cost', '75% of total trip cost', '100% of total trip cost', '100% of total trip cost'])
+        }
+        if (path === '/privacy-policy') {
+          assert.equal(await page.locator('.policy-copy a[href="mailto:info@ncsafaris.com"]').count(), 1)
+          assert.match(await page.locator('.policy-copy').innerText(), /browser’s session storage/)
+        }
         if (path === '/itineraries') {
           assert.equal(await page.locator('.journey-card').count(), trips.length)
           if (width === 390) {
@@ -137,6 +146,10 @@ try {
         assert(!/Ask for price/.test(await page.locator('main').innerText()))
     }
     await page.goto(host.base + '/')
+    const footer = page.locator('main > footer')
+    for (const [name, path] of [['Privacy policy', '/privacy-policy/'], ['Terms and conditions', '/terms-and-conditions/']]) {
+      assert.equal(await footer.getByRole('link', { name, exact: true }).getAttribute('href'), path)
+    }
     const detailLinks = page.locator('#s88-242 a[data-name="Request details"]')
     assert.equal(await detailLinks.count(), 2)
     for (const link of await detailLinks.all()) {

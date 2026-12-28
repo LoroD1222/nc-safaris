@@ -15,6 +15,7 @@ import { SerengetiGallery } from '../serengeti-gallery'
 import { CatalogPagination, catalogPageSize, catalogTripCount, ExtraClimbs } from '../safari-catalog'
 import { whatsappUrl as wa } from '../whatsapp-widget'
 import { planningLabel } from '../planning-cta'
+import { bookingTerms, privacyPolicy } from '../policies'
 
 type Layer = {
   name: string
@@ -84,6 +85,8 @@ const links: Record<string, string> = {
   'Tripadvisor rating': tripadvisor,
   'Fact / 5.0': tripadvisor,
   Questions: '/#s35-359',
+  'Privacy policy': privacyPolicy.path + '/',
+  'Terms and conditions': bookingTerms.path + '/',
   'Email link': email,
   'WhatsApp link': wa,
   'Send an email': email,
@@ -312,10 +315,6 @@ export default async function Page(props: Props) {
       }
       if (name === 'Day trips') href = '/day-trips/'
       if (page.entry && name === 'Safaris') href = '/safaris/'
-      if (name === 'Privacy policy' || name === 'Terms and conditions') {
-        href = email + '?subject=' + encodeURIComponent('Request for ' + name.toLowerCase())
-        aria = 'Request ' + name.toLowerCase() + ' by email'
-      }
     }
     if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined

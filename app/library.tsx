@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic'
 import { AdventureItinerary } from './adventure-route-map'
 import { routeFor } from './itinerary-routes'
 import { planningLabel } from './planning-cta'
+import { BookingTerms, PrivacyPolicy, bookingTerms, privacyPolicy } from './policies'
 import { whatsappUrl } from './whatsapp-widget'
 import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
 import { bundledTrips, type Trip, type TripPhoto } from '../sanity/itineraries'
@@ -98,6 +99,8 @@ const libraryPages: Entry[] = [
   experiences,
   field,
   siteMap,
+  privacyPolicy,
+  bookingTerms,
   ...groups,
   ...guides,
 ]
@@ -459,17 +462,18 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
   )
   const trip = trips.find((t) => t.path === entry.path)
   const guide = guides.find((g) => g.path === entry.path)
+  const isPolicy = entry === privacyPolicy || entry === bookingTerms
   const isExperience = entry.path.startsWith(experiences.path + '/')
   const parent = trip
     ? groupOf(trip)
     : isExperience
       ? experiences
-      : entry === directory || guide || entry === siteMap || entry === field || entry === experiences
+      : entry === directory || guide || isPolicy || entry === siteMap || entry === field || entry === experiences
         ? null
         : directory
   const related = guide && [...pages, ...library].find((p) => p.path === guide.related)
   return (
-    <article className={trip ? 'journeys adventure-itinerary' : entry === directory ? 'journeys journey-directory' : 'journeys'}>
+    <article className={trip ? 'journeys adventure-itinerary' : entry === directory ? 'journeys journey-directory' : isPolicy ? 'journeys policy-page' : 'journeys'}>
       <header className="journey-hero" data-name={trip ? 'Hero' : undefined}>
         <img {...photoSources(trip?.cms?.cover ?? entry.image, widePhotoSizes)} fetchPriority="high"
           alt={trip?.cms?.cover.alt ?? alt(entry.image)} />
@@ -516,11 +520,16 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
             <Grid items={guides.filter((g) => g.path.startsWith(entry.path + '/'))} trips={trips} />
           </section>
         )}
+        {isPolicy && (
+          <div className="journey-guide policy-copy">
+            {entry === privacyPolicy ? <PrivacyPolicy /> : <BookingTerms />}
+          </div>
+        )}
         {guide && (
           <section className="journey-guide">
             <h2>{guide.heading}</h2>
             <p>{guide.body}</p>
-            {['/contact-us', '/payment-cancellation'].includes(entry.path) && (
+            {entry.path === '/contact-us' && (
               <address>
                 <a href="mailto:info@ncsafaris.com">info@ncsafaris.com</a>
                 <a href={whatsappUrl}>WhatsApp +255 755 661 512</a>

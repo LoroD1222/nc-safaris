@@ -18,6 +18,7 @@ export default {
   async redirects() {
     const routeRedirects = Object.entries({
       '/about-us/':'/about/',
+      '/payment-cancellation/':'/terms-and-conditions/',
       '/destinations/serengeti-national-park/':'/destinations/serengeti/',
       '/destinations/tarangire-national-park/':'/destinations/tarangire/',
       '/destinations/lake-manyara-national-park/':'/destinations/lake-manyara/',
