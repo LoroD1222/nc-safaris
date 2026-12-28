@@ -17,7 +17,7 @@ export type Trip = {
   image: string
   description: string
   note: string
-  days: { title: string; body: string }[]
+  days: { title: string; body: string; photos?: (string | TripPhoto)[] }[]
   rates?: (number | null)[][]
   extras?: { singleRoom: number[]; balloon: number[] }
   pricingDetails?: Pick<EditorialItinerary['pricing'], 'startingPrice' | 'included' | 'extras'>

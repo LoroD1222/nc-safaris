@@ -1793,8 +1793,24 @@ form [role='status'] {
     position: relative;
     inset: auto !important;
   }
+  #s93-319 > [data-name='Trips'],
+  main[data-page^='/destinations/'] [data-name='Trip cards'] {
+    display: grid;
+    grid-template-columns: repeat(3, 420px);
+    justify-content: center;
+    align-content: start;
+    gap: 32px;
+  }
+  #s93-319 > [data-name='Trips'] > .card,
+  main[data-page^='/destinations/'] [data-name='Trip cards'] > .card {
+    position: relative;
+    inset: auto !important;
+  }
+  #s93-319:not(.filtered),
+  #s93-319:not(.filtered) > [data-name='Trips'] {
+    height: calc(var(--h) - 32px) !important;
+  }
   #s93-319.filtered .listing {
-    gap: 48px;
     padding-top: 134px;
   }
   #s121-1460.filtered .listing {
@@ -1833,6 +1849,12 @@ form [role='status'] {
     position: absolute;
     top: 125px;
     width: 100%;
+  }
+}
+@media (width < 1024px) {
+  main #s93-319 > [data-name='Trips'],
+  main[data-page^='/destinations/'] .section [data-name='Trip cards'] {
+    gap: 16px;
   }
 }
 @media (520px <= width < 1024px) {

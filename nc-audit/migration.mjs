@@ -8,9 +8,9 @@ const read = (name) => JSON.parse(fs.readFileSync('../data/' + name + '.json'))
 const trips = read('trips'),
   pages = read('pages'),
   media = read('recovered-media')
-assert.equal(trips.length, 17)
-assert.equal(new Set(trips.map((t) => t.path)).size, 17)
-assert.equal(trips.filter((t) => t.rates).length, 7)
+assert.equal(trips.length, 18)
+assert.equal(new Set(trips.map((t) => t.path)).size, trips.length)
+assert.equal(trips.filter((t) => t.rates).length, 8)
 for (const trip of trips) {
   const [shortest, longest = shortest] = trip.duration.split('–').map(Number)
   assert(trip.days.length >= shortest && trip.days.length <= longest, trip.path + ' has an incomplete day plan')
@@ -71,7 +71,7 @@ try {
           await page.screenshot({ path: out + '/' + path.split('/').pop() + width + '.png' })
         }
         if (path === '/itineraries') {
-          assert.equal(await page.locator('.journey-card').count(), 17)
+          assert.equal(await page.locator('.journey-card').count(), trips.length)
           if (width === 390) {
             await page.locator('.menu').click()
             await page.locator('.nav a[href="/safaris/"]').waitFor()

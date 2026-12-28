@@ -380,8 +380,8 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
   const gallery = trip.cms ? (trip.cms.gallery.length ? trip.cms.gallery : [trip.cms.cover]) : bundledGallery.map(([localFile, alt]) => ({ localFile, alt }))
   const days: ItineraryDay[] = trip.days.map((day, i) => ({
     ...day,
-    photos: adventure ? adventurePhotos[i] : parkPhotos[route.stops[route.dayStops[i]]?.name]
-      ?? (i === 0 ? [trip.image] : undefined),
+    photos: day.photos ?? (adventure ? adventurePhotos[i] : parkPhotos[route.stops[route.dayStops[i]]?.name]
+      ?? (i === 0 ? [trip.image] : undefined)),
     meals: adventure ? ['Lunch and dinner', 'Breakfast, lunch and dinner', 'Breakfast and lunch'][i] : undefined,
     stay: adventure && i < 2 ? {
       name: 'Lodge or tented camp',

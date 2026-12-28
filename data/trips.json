@@ -315,6 +315,56 @@
     }
   },
   {
+    "path": "/tanzania-safari-itineraries/safari-and-zanzibar",
+    "source": "https://nc-safaris.vercel.app/safaris/",
+    "coverage": "outline",
+    "category": "tanzania-safari-itineraries",
+    "title": "Safari and Zanzibar",
+    "duration": "7",
+    "usd": 2100,
+    "image": "321cb03056309b27-v2.webp",
+    "description": "Spend four days in Tarangire, Lake Manyara, Ngorongoro and the Serengeti, then slow down on the Zanzibar coast.",
+    "note": "The team will confirm your mainland-to-island flight, beach base, overnight stays, meals and park fees in your quote.",
+    "routeIntro": "A suggested seven-day route from Arusha to Zanzibar. The park order and island transfer depend on your dates and flight availability.",
+    "days": [
+      {
+        "title": "Arusha to Tarangire",
+        "body": "Leave Arusha for a first game drive through Tarangire. Follow the river valley past baobabs and watch for elephants before heading to your overnight stop.",
+        "photos": ["d724cee5c1aef56c-v2.webp"]
+      },
+      {
+        "title": "Lake Manyara",
+        "body": "Drive through the forest at Lake Manyara and look for birds where the road opens onto the lake. Continue toward the Ngorongoro highlands after the drive.",
+        "photos": ["7fdbe3c77844cc62-v2.webp"]
+      },
+      {
+        "title": "Ngorongoro Crater to the Serengeti",
+        "body": "Head down to the crater floor for a game drive. After climbing back to the rim, take the road across the highlands toward the Serengeti.",
+        "photos": ["8fe5d1074fce30cd-v2.webp"]
+      },
+      {
+        "title": "Game drives in the Serengeti",
+        "body": "Spend a day on the plains. Your guide can choose where to drive based on recent sightings, whether that means looking for cats near the kopjes or following herds out on the grassland.",
+        "photos": ["a05b64830bd5ce42-v2.webp"]
+      },
+      {
+        "title": "Onward to Zanzibar",
+        "body": "Travel to the airstrip or airport for your onward flight to Zanzibar, then head to the coast. NC Safaris will confirm the connection and transfer for your dates.",
+        "photos": ["21424ff2e028d791-v2.webp"]
+      },
+      {
+        "title": "A day on Zanzibar",
+        "body": "Leave the day open for the beach, or ask about spending part of it in Stone Town. The best plan depends on where you stay and how much time you want by the water.",
+        "photos": ["321cb03056309b27-v2.webp", "58672c568da2c909-v2.webp"]
+      },
+      {
+        "title": "Depart Zanzibar",
+        "body": "Spend any spare time by the coast before your onward journey. Share your departure details so the team can time the transfer.",
+        "photos": ["21424ff2e028d791-v2.webp"]
+      }
+    ]
+  },
+  {
     "path": "/tanzania-safari-itineraries/11-day-tanzania-adventure",
     "source": "https://ncsafaris.com/tanzania-safari-itineraries/11-day-tanzania-adventure/",
     "coverage": "detail",

@@ -85,7 +85,7 @@ function baselineDays(trip) {
     const name = route.stops[route.dayStops[index]]?.name
     return {
       ...day,
-      photos: photos(adventure ? adventurePhotos[index] : (parkPhotos[name] ?? (index === 0 ? [trip.image] : []))),
+      photos: photos(day.photos ?? (adventure ? adventurePhotos[index] : parkPhotos[name] ?? (index === 0 ? [trip.image] : []))),
       stops: arrayKeys(stops(ordered.days[index] ?? [])),
       ...(adventure ? { meals: ['Lunch and dinner', 'Breakfast, lunch and dinner', 'Breakfast and lunch'][index] } : {}),
       ...(adventure && index < 2 ? { stay: { name: 'Lodge or tented camp', example: true, photos: photos(rotate(campPhotos, index)) } } : {}),
