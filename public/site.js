@@ -88,6 +88,23 @@ if (film && film.canPlayType('video/mp4')) {
     endWait()
     film.classList.remove('started')
   }
+  function showBufferedFilm() {
+    if (film.classList.contains('started') || !shouldPlay() || film.paused ||
+        film.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return
+    // Let autoplay start fetching and decoding while the still covers the initial buffer.
+    const time = film.currentTime
+    const target = Math.min(time + 1, film.duration)
+    const ranges = film.buffered
+    for (let i = 0; i < ranges.length; i++) {
+      if (ranges.start(i) <= time + .05 && ranges.end(i) + .05 >= target) {
+        film.classList.add('started')
+        return
+      }
+    }
+    if (!ranges.length && film.readyState === HTMLMediaElement.HAVE_ENOUGH_DATA) {
+      film.classList.add('started')
+    }
+  }
   function watchForStall() {
     if (!waitTimer && shouldPlay()) waitTimer = setTimeout(showPoster, 2500)
   }
@@ -110,7 +127,7 @@ if (film && film.canPlayType('video/mp4')) {
       film.pause()
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v3.mp4' : '/media/serengeti-wide-v4.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v4.mp4' : '/media/serengeti-wide-v5.mp4'
     if (film.getAttribute('src') !== src) {
       showPoster()
       clearTimeout(retryTimer)
@@ -143,8 +160,10 @@ if (film && film.canPlayType('video/mp4')) {
   film.onplaying = () => {
     if (film.paused) return
     endWait()
-    film.classList.add('started')
+    showBufferedFilm()
   }
+  film.onprogress = showBufferedFilm
+  film.ontimeupdate = showBufferedFilm
   film.onwaiting = watchForStall
   film.onpause = () => {
     if (film.paused) showPoster()

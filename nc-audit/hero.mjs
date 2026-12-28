@@ -41,7 +41,7 @@ try {
     console.log(width, await video.evaluate((v) => [v.canPlayType('video/mp4'), v.currentSrc]))
     await p.waitForFunction(() => {
       const v = document.querySelector('video')
-      return v.currentTime > 0.2 && v.videoWidth && !v.paused
+      return v.currentTime > 0.2 && v.videoWidth && !v.paused && v.classList.contains('started')
     })
     const data = await video.evaluate((v) => ({
       width: v.videoWidth,
@@ -52,8 +52,8 @@ try {
       seconds: v.duration,
     }))
     assert(data.muted && data.loop && data.inline)
-    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v3.mp4' : '/serengeti-wide-v4.mp4'))
-    assert(Math.abs(data.seconds - (width < 700 ? 13.5 : 18)) < .15)
+    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v4.mp4' : '/serengeti-wide-v5.mp4'))
+    assert(Math.abs(data.seconds - (width < 700 ? 308 / 24 : 416 / 24)) < .05)
     const hero = p.locator('#s24-57')
     await hero.locator('.safari-opening').waitFor({ state: 'hidden' })
     assert.equal(await hero.locator('.aperture').count(), 3)
@@ -129,7 +129,7 @@ try {
     const mobilePage = () => browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
     const started = page => page.waitForFunction(() => {
       const film = document.querySelector('.hero-film')
-      return !!film && !film.paused && film.currentTime > 0.2
+      return !!film && !film.paused && film.currentTime > 0.2 && film.classList.contains('started')
     })
     const open = async page => {
       await page.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
@@ -163,6 +163,28 @@ try {
     await checkControlFree(interrupted)
     await interrupted.close()
     console.log('One failed first media request recovered automatically')
+
+    const shallow = await mobilePage()
+    await shallow.addInitScript(() => {
+      window.limitHeroBuffer = true
+      const getBuffered = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'buffered').get
+      Object.defineProperty(HTMLMediaElement.prototype, 'buffered', {
+        get() {
+          if (window.limitHeroBuffer && this.classList.contains('hero-film')) {
+            return { length: 1, start: () => 0, end: () => this.currentTime + .25 }
+          }
+          return getBuffered.call(this)
+        },
+      })
+    })
+    await open(shallow)
+    await shallow.waitForFunction(() => document.querySelector('.hero-film').currentTime > .25)
+    assert(!(await shallow.locator('.hero-film').evaluate(video => video.classList.contains('started'))))
+    await shallow.evaluate(() => { window.limitHeroBuffer = false })
+    await started(shallow)
+    await checkControlFree(shallow)
+    await shallow.close()
+    console.log('The poster stays visible until autoplay buffers enough to start smoothly')
 
     const slow = await mobilePage()
     let release
