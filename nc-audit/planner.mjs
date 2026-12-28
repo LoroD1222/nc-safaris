@@ -47,7 +47,7 @@ try {
       console.log(width, 'Fill in the form opens the planner from About, Destinations and Safaris')
     }
     const footer = page.locator('main > footer')
-    const contactHelp = planner.getByText('Prefer to talk?', { exact: false })
+    const contactHelp = planner.locator('p').filter({ hasText: /^Prefer to talk\?/ })
     assert.equal(await footer.locator('[data-name^="Brush edge"]').count(), 0)
     const button = name => page.getByRole('button', { name, exact: true })
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
@@ -94,6 +94,30 @@ try {
     await choose('experiences', 'kilimanjaro')
     await next(1)
     await checkPhotoCards('Travel companions')
+    await choose('party', 'group')
+    const counters = planner.getByRole('group', { name: 'How many people are travelling?' })
+    const controlLayout = await counters.locator('button, output').evaluateAll(controls => controls.map(control => {
+      const range = document.createRange()
+      range.selectNodeContents(control)
+      const content = range.getBoundingClientRect()
+      const bounds = control.getBoundingClientRect()
+      return {
+        centerOffset: Math.abs(content.left + content.width / 2 - bounds.left - bounds.width / 2),
+        tapSize: control.matches('button') ? Math.min(bounds.width, bounds.height) : null,
+      }
+    }))
+    assert.equal(controlLayout.length, 9)
+    for (const control of controlLayout) {
+      assert(control.centerOffset < 1, 'Counter numbers and symbols must be centered')
+      if (width < 800 && control.tapSize !== null) assert(control.tapSize >= 44, 'Counter buttons need a 44 px touch target')
+    }
+    if (width <= 460) {
+      const [back, forward] = await Promise.all([button('Back').boundingBox(), button('Next').boundingBox()])
+      assert(Math.abs((back.x + forward.x + forward.width) / 2 - width / 2) < 1, 'Mobile navigation is centered')
+      const links = await contactHelp.getByRole('link').evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
+      assert.equal(links.length, 2)
+      assert(Math.abs(links[0] - links[1]) < 1, 'Mobile contact links should share a row')
+    }
     await choose('party', 'family')
     await button('Add children').click()
     await next(2)

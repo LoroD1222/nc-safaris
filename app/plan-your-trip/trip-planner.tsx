@@ -442,7 +442,7 @@ export function TripPlanner() {
             <p role="alert">{error}</p>
           </div>}
           {step === 8 && automatic === false && <p className={styles.help}>Review your trip, then send it using your email app or WhatsApp.</p>}
-          <div className={styles.actions}>
+          <div className={styles.actions} data-paging={step < steps.length || undefined}>
             {step > 1 && <button type="button" className={styles.secondary} onClick={() => goTo(step - 1)}>Back</button>}
             <button type="submit" className={styles.primary} disabled={!today || !validStep(step, values, today) || (step === 8 && automatic === null)}>
               {pending ? 'Sending…' : step < 8 ? 'Next' : automatic === null ? 'Checking…' : automatic ? 'Send my trip request' : 'Prepare my draft'}
@@ -451,7 +451,13 @@ export function TripPlanner() {
           </div>
         </fieldset>
       </form>
-      <p className={styles.help}>Prefer to talk? <a href={whatsappUrl}>Chat on WhatsApp</a> or <a href={`mailto:${email}`}>email our team</a>.</p>
+      <p className={styles.help}>
+        <span className={styles.contactPrompt}>Prefer to talk?</span>{' '}
+        <span className={styles.contactOptions}>
+          <a href={whatsappUrl}>Chat on WhatsApp</a><span className={styles.contactConnector}> or </span>
+          <a href={`mailto:${email}`}>email our team</a><span className={styles.contactConnector}>.</span>
+        </span>
+      </p>
     </section>
   );
 }
