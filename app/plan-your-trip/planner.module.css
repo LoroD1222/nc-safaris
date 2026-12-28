@@ -37,7 +37,7 @@
 .formContents, .fieldset { min-width: 0; }
 .fieldset { margin-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
 .fieldset legend:not(.srOnly) { float: left; width: 100%; margin-bottom: .75rem; text-align: center; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; }
-.photos, .details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.8vw, 1.25rem); clear: both; }
+.photos, .details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, var(--card-gap)); clear: both; }
 .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; clear: both; }
 .choice {
   position: relative;

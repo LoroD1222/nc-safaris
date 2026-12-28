@@ -89,6 +89,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+.journey-grid,
+.journey-index {
+  gap: var(--card-gap);
+}
+.field-gallery {
+  gap: var(--photo-card-gap);
+}
 .journey-card {
   display: grid;
   position: relative;
@@ -169,7 +176,7 @@
   text-decoration: none;
 }
 .safari-card-grid {
-  gap: clamp(18px, 3.17vw, 48px);
+  gap: var(--trip-card-gap);
 }
 .safari-card-grid .journey-card {
   --card-action-size: clamp(46px, 5vw, 72px);
@@ -407,7 +414,6 @@
   .field-gallery,
   .journey-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
   }
   .journey-layout {
     display: block;

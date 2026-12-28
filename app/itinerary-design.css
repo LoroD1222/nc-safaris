@@ -171,7 +171,7 @@
   display: grid;
   position: relative;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--photo-card-gap);
 }
 .adventure-photos > img {
   display: block;
@@ -273,7 +273,7 @@
   grid-column: 1;
   display: grid;
   align-content: start;
-  gap: 20px;
+  gap: var(--card-gap);
   position: sticky;
   top: min(112px, var(--itinerary-sidebar-fit-top, 112px));
 }
@@ -623,7 +623,7 @@ body:has(.adventure-map-dialog[open]) {
 .adventure-day-list {
   grid-column: 2;
   display: grid;
-  gap: 16px;
+  gap: var(--card-stack-gap);
   min-width: 0;
 }
 .adventure-day-toolbar {
@@ -895,8 +895,8 @@ body:has(.adventure-map-dialog[open]) {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: start;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
 }
 .adventure-price-panels:has(> :only-child) {
   grid-template-columns: minmax(0, 1fr);
@@ -934,7 +934,7 @@ body:has(.adventure-map-dialog[open]) {
 .adventure-price-details {
   display: grid;
   align-content: start;
-  gap: 20px;
+  gap: var(--card-gap);
 }
 .adventure-price-details h3 {
   margin-bottom: 16px;
@@ -996,7 +996,7 @@ body:has(.adventure-map-dialog[open]) {
   margin: 0;
 }
 .adventure-related-grid {
-  gap: 48px;
+  gap: var(--trip-card-gap);
 }
 .adventure-card-slot {
   container-type: inline-size;
@@ -1112,6 +1112,8 @@ body:has(.adventure-map-dialog[open]) {
   .adventure-overview,
   .adventure-price-panels {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .adventure-overview {
     gap: 24px;
   }
   .adventure-route::before {
@@ -1166,7 +1168,7 @@ body:has(.adventure-map-dialog[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .adventure-related-grid {
-    gap: 16px;
+    gap: var(--trip-card-gap);
   }
   main[data-page='/tanzania-safari-itineraries/3-day-serengeti-adventure'] > #s114-1145.section {
     width: calc(100% - 20px) !important;

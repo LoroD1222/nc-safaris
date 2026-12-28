@@ -95,6 +95,8 @@ const links: Record<string, string> = {
 }
 const label = (n: Layer): string =>
   n.runs ? n.runs.map((r) => r.text).join('') : n.children.map(label).join(' ').trim()
+const cardRows = new Set(['Guide cards', 'Seasons', 'Sleep and pack', 'Photo collage', 'Animal guide', 'Animals'])
+const cardStacks = new Set(['Parks', 'Months', 'Options', 'Place cards'])
 const fields: Record<string, string[]> = {
   'Trip type': ['All trips', 'Safaris', 'Great Migration', 'Kilimanjaro', 'Safari and beach'],
   Place: ['Everywhere', 'Serengeti', 'Ngorongoro', 'Tarangire', 'Kilimanjaro', 'Zanzibar'],
@@ -252,6 +254,22 @@ export default async function Page(props: Props) {
     const classes = ['layer']
     const testimonialRail = name === 'Reviews' && area === 'Testimonials'
     const wildlifeRail = name === 'Animals' || name === 'Animal guide'
+    if (testimonialRail || cardRows.has(name) ||
+        (name === 'Cards' && (area === 'Things to do' || area === 'Price')) ||
+        (name === 'Reasons' && area === 'Why us') ||
+        (name === 'Row' && parent === 'Place cards') ||
+        (name === 'Photos' && kids.some(child => child.name === 'Photo A'))) classes.push('card-row')
+    if (!isText && (cardStacks.has(name) || (name === 'Routes' && area === 'Wildlife'))) classes.push('card-stack')
+    if (area === 'Photos band' && parent === 'Photos' && name.startsWith('Photo /')) {
+      // The desktop mosaic uses 324 × 300 tiles with 20 px gaps in the source frame.
+      style = {
+        ...style,
+        '--photo-column': Math.round(n.x / 344) + 1,
+        '--photo-row': Math.round(n.y / 320) + 1,
+        '--photo-columns': Math.round(n.w / 344),
+        '--photo-rows': Math.round(n.h / 320),
+      } as CSSProperties
+    }
     if (testimonialRail) {
       classes.push('testimonial-rail')
       aria = 'Guest reviews'

@@ -25,6 +25,22 @@ body {
   font-optical-sizing: none;
   font-variation-settings: 'opsz' 14;
 }
+main {
+  --trip-card-gap: 32px;
+  --card-gap: 18px;
+  --photo-card-gap: 14px;
+  --card-stack-gap: 12px;
+  --wildlife-card-gap: 12px;
+}
+@media (width < 1024px) {
+  main {
+    --trip-card-gap: 16px;
+    --card-gap: 12px;
+    --photo-card-gap: 8px;
+    --card-stack-gap: 10px;
+    --wildlife-card-gap: 10px;
+  }
+}
 a,
 button {
   color: inherit;
@@ -121,6 +137,9 @@ details {
   border-radius: 26px;
   padding: 20px 20px 20px 32px;
   margin-bottom: 16px;
+}
+.questions > details {
+  margin-bottom: var(--card-stack-gap);
 }
 summary {
   display: flex;
@@ -647,7 +666,7 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--card-gap);
   align-content: start;
 }
 .review-grid > .card {
@@ -1003,6 +1022,9 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
     gap: 14px;
     height: auto !important;
   }
+  main :is([data-name='Animal guide'], [data-name='Animals']) {
+    gap: var(--wildlife-card-gap);
+  }
   main [data-name='Animal guide'] > *,
   main [data-name='Animals'] > *,
   main [data-name='Links'] > *,
@@ -1037,7 +1059,7 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
   }
   main [data-name='Track'] {
     display: flex;
-    gap: 18px;
+    gap: var(--card-gap);
     width: auto !important;
     height: auto !important;
     overflow: visible !important;
@@ -1141,7 +1163,7 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     height: auto !important;
-    gap: 10px;
+    gap: var(--photo-card-gap);
     grid-auto-flow: dense;
   }
   .mosaic .picture {
@@ -1780,7 +1802,7 @@ form [role='status'] {
     flex-wrap: wrap;
     position: relative;
     top: 0 !important;
-    gap: 24px;
+    gap: var(--card-gap);
     height: auto !important;
     margin: 0;
     min-height: 120px;
@@ -1794,21 +1816,23 @@ form [role='status'] {
     inset: auto !important;
   }
   #s93-319 > [data-name='Trips'],
-  main[data-page^='/destinations/'] [data-name='Trip cards'] {
+  main [data-name='Trip cards'],
+  #s114-1064 > [data-name='Trips'] {
     display: grid;
     grid-template-columns: repeat(3, 420px);
     justify-content: center;
     align-content: start;
-    gap: 32px;
+    gap: var(--trip-card-gap);
   }
   #s93-319 > [data-name='Trips'] > .card,
-  main[data-page^='/destinations/'] [data-name='Trip cards'] > .card {
+  main [data-name='Trip cards'] > .card,
+  #s114-1064 > [data-name='Trips'] > .card {
     position: relative;
     inset: auto !important;
   }
   #s93-319:not(.filtered),
   #s93-319:not(.filtered) > [data-name='Trips'] {
-    height: calc(var(--h) - 32px) !important;
+    height: calc(var(--h) - 2 * (48px - var(--trip-card-gap))) !important;
   }
   #s93-319.filtered .listing {
     padding-top: 134px;
@@ -1850,11 +1874,91 @@ form [role='status'] {
     top: 125px;
     width: 100%;
   }
+  main .card-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--card-gap);
+  }
+  main .card-row > .layer:not([data-name='Cut-out circle'], [data-name='NC Safaris logo badge']) {
+    position: relative;
+    left: auto !important;
+    flex: none;
+  }
+  main .card-row:is([data-name='Animal guide'], [data-name='Animals']) {
+    gap: var(--wildlife-card-gap);
+  }
+  main .card-row:is([data-name='Photo collage'], [data-name='Photos']) {
+    gap: var(--photo-card-gap);
+  }
+  main .card-stack:not(.listing) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-stack-gap);
+  }
+  main .card-stack:not(.listing) > .layer {
+    position: relative;
+    inset: auto !important;
+    flex: none;
+  }
+  main [data-name='Place cards'].card-stack:not(.listing) {
+    gap: var(--card-gap);
+  }
+  main [data-name='Track'] {
+    display: flex;
+    width: max-content !important;
+    padding-inline: 78px;
+    gap: var(--card-gap);
+  }
+  main [data-name='Track'] > .card {
+    position: relative;
+    inset: auto !important;
+    flex: none;
+  }
+  main [data-name='Carousel'] > [data-name*='(previous)'] {
+    margin-left: 6px;
+  }
+  main [data-name='Carousel'] > [data-name*='(next)'] {
+    margin-left: -6px;
+  }
+  main .mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: var(--photo-card-gap);
+  }
+  main .mosaic > .card {
+    position: relative;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    grid-column: var(--photo-column) / span var(--photo-columns);
+    grid-row: var(--photo-row) / span var(--photo-rows);
+  }
+  main[data-page='/safaris/northern-serengeti-river-crossing'] [data-section='Overview'] > [data-name='Photos'] > .layer:not(:first-child),
+  [data-section='Stay'] [data-name='Photos'] > :is([data-name='Photo / Tented camp'], [data-name='Photo / Sunset from the deck']) {
+    margin-top: calc(var(--photo-card-gap) - 20px);
+  }
+  main[data-page='/safaris/northern-serengeti-river-crossing'] [data-section='Overview'] [data-name='Photo / Lioness'],
+  [data-section='Stay'] [data-name='Photo / Sunset from the deck'] {
+    margin-left: calc(var(--photo-card-gap) - 20px);
+  }
 }
 @media (width < 1024px) {
   main #s93-319 > [data-name='Trips'],
-  main[data-page^='/destinations/'] .section [data-name='Trip cards'] {
-    gap: 16px;
+  main .section [data-name='Trip cards'] {
+    gap: var(--trip-card-gap);
+  }
+  main .section :is(.card-row, .card-stack) {
+    gap: var(--card-gap);
+  }
+  main .section :is(.card-row[data-name='Photos'], .card-row[data-name='Photo collage']) {
+    gap: var(--photo-card-gap);
+  }
+  main .section .card-row:is([data-name='Animal guide'], [data-name='Animals']) {
+    gap: var(--wildlife-card-gap);
+  }
+  main .section .card-stack:not([data-name='Place cards']) {
+    gap: var(--card-stack-gap);
   }
 }
 @media (520px <= width < 1024px) {
@@ -1934,7 +2038,7 @@ form [role='status'] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-    gap: 20px;
+    gap: var(--card-gap);
   }
   #s121-1355 .review-grid > .card {
     display: flex;
@@ -2278,7 +2382,7 @@ form [role='status'] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-    gap: 18px;
+    gap: var(--card-gap);
   }
   #s126-2712 [data-name='Reasons'] > .layer,
   #s126-2749 [data-name='Guide cards'] > .layer {
@@ -3053,7 +3157,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: min(87%, 410px);
-    gap: 14px;
+    gap: var(--card-gap);
     justify-content: start;
     align-items: stretch;
     overflow-x: auto !important;
@@ -3210,7 +3314,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
 
 @media (620px <= width < 1024px) {
   main [data-section='Testimonials'] > .testimonial-rail {
-    grid-auto-columns: calc((100% - 14px) / 2);
+    grid-auto-columns: calc((100% - var(--card-gap)) / 2);
   }
 }
 
