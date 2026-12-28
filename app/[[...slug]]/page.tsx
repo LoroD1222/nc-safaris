@@ -539,7 +539,7 @@ export default async function Page(props: Props) {
           No matches. <button data-action="reset">Clear filters</button>
         </span>,
       )
-    if (top)
+    if (top && !(name === 'Footer' && page.entry === planner))
       for (const b of brushes.filter((b) => b.name.startsWith('Brush edge / ' + name + ' ')))
         children.push(render(b, name, area, false, 1, { left: b.x - n.x, top: b.y - n.y }))
     return createElement(

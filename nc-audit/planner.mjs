@@ -30,12 +30,18 @@ try {
     await page.waitForURL('**/plan-your-trip/')
     await page.waitForSelector('html[data-ready]')
     const planner = page.getByRole('region', { name: 'Trip planner', exact: true })
+    const footer = page.locator('main > footer')
+    const contactHelp = planner.getByText('Prefer to talk?', { exact: false })
+    assert.equal(await footer.locator('[data-name^="Brush edge"]').count(), 0)
     const button = name => page.getByRole('button', { name, exact: true })
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
     const checkStep = async step => {
       assert.equal(await page.locator('nav.nav').count(), 0, 'site header on step ' + step)
       assert.equal(await page.locator('main > nav.explore-links').count(), 0, 'explore links on step ' + step)
-      assert(await page.locator('main > footer').isVisible(), 'missing footer on step ' + step)
+      const contactBounds = await contactHelp.boundingBox()
+      const footerBounds = await footer.boundingBox()
+      assert(contactBounds && footerBounds && contactBounds.y + contactBounds.height <= footerBounds.y,
+        'contact links must sit above the footer on step ' + step)
       assert.equal(await planner.locator('progress').getAttribute('value'), String(step))
       assert(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow on step ' + step)
     }
