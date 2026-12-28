@@ -40,6 +40,7 @@ if (opening) {
     window.removeEventListener('scroll', skip)
     document.removeEventListener('focusin', skip)
     hero.removeEventListener('pointerdown', skip)
+    opening.dispatchEvent(new Event('openingend'))
   }
   const skip = () => {
     opening.classList.add('skipped')
@@ -110,7 +111,7 @@ if (film && film.canPlayType('video/mp4')) {
       film.pause()
       return
     }
-    const src = portrait.matches ? '/media/serengeti-mobile-v3.mp4' : '/media/serengeti-wide-v4.mp4'
+    const src = portrait.matches ? '/media/serengeti-mobile-v3.mp4' : '/media/serengeti-wide-v1.mp4'
     if (film.getAttribute('src') !== src) {
       showPoster()
       clearTimeout(retryTimer)
@@ -125,6 +126,8 @@ if (film && film.canPlayType('video/mp4')) {
       retryFailedSource()
       return
     }
+    // Preload the desktop clip during the intro and start it at the handoff.
+    if (!portrait.matches && opening && !opening.hidden) return
     if (autoplayBlocked || playAttempt || !film.paused) return
     watchForStall()
     const attempt = film.play()
@@ -140,6 +143,12 @@ if (film && film.canPlayType('video/mp4')) {
       }
     })
   }
+  film.onloadeddata = () => {
+    if (!portrait.matches && opening && !opening.hidden && shouldPlay()) film.classList.add('started')
+  }
+  opening?.addEventListener('openingend', () => {
+    if (!portrait.matches) updateFilm()
+  }, { once: true })
   film.onplaying = () => {
     if (film.paused) return
     endWait()

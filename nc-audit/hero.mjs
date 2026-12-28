@@ -23,7 +23,7 @@ try {
     await browser.close()
     browser = await chromium.launch({ channel: 'chrome' })
   }
-  for (const width of remote ? [390, 1292] : [390, 1080, 1292, 320, 768, 1512]) {
+  for (const width of remote ? [390, 1292, 1920] : [390, 1080, 1292, 320, 768, 1512, 1920]) {
     const p = await browser.newPage({
       viewport: { width, height: 1000 },
       reducedMotion: 'no-preference',
@@ -34,6 +34,16 @@ try {
     p.on('pageerror', (e) => errors.push(e.message))
     p.on('response', (r) => {
       if (r.status() >= 400) errors.push([r.status(), r.url()])
+    })
+    await p.addInitScript(() => {
+      document.addEventListener('playing', event => {
+        if (event.target.matches('.hero-film') && !window.firstHeroPlayback) {
+          window.firstHeroPlayback = {
+            introHidden: document.querySelector('.safari-opening').hidden,
+            time: event.target.currentTime,
+          }
+        }
+      }, true)
     })
     await p.goto(host.base + '/', { waitUntil: 'domcontentloaded' })
     await p.waitForSelector('html[data-ready]')
@@ -52,7 +62,12 @@ try {
       seconds: v.duration,
     }))
     assert(data.muted && data.loop && data.inline)
-    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v3.mp4' : '/serengeti-wide-v4.mp4'))
+    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v3.mp4' : '/serengeti-wide-v1.mp4'))
+    if (width >= 700) {
+      assert.equal(data.width, 1376, 'Use the original desktop video resolution')
+      const first = await p.evaluate(() => window.firstHeroPlayback)
+      assert(first?.introHidden && first.time < .15, 'Start desktop playback from the beginning as the intro ends')
+    }
     assert(Math.abs(data.seconds - (width < 700 ? 13.5 : 18)) < .15)
     const hero = p.locator('#s24-57')
     await hero.locator('.safari-opening').waitFor({ state: 'hidden' })
