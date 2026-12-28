@@ -41,13 +41,20 @@ export async function exercise(page,p,width,row,capture,only){
     assert(await focus(menu)&&await menu.getAttribute('aria-expanded')==='false','menu Escape return')
   })
   await run('enquiry',async()=>{
+    const planner=page.getByRole('region',{name:'Trip planner',exact:true})
+    if(p.route==='/plan-your-trip/'){
+      await planner.waitFor()
+      await snap('enquiry')
+      return
+    }
     if(compact&&!(await contact.isVisible()))await menu.tap()
+    assert.equal(await contact.getAttribute('href'),'/plan-your-trip/')
     await contact.press('Enter')
-    assert(await at('#planner').isVisible(),'contact opens')
-    assert(await at('#planner [name=trip]').inputValue(),'trip prefilled')
+    await page.waitForURL('**/plan-your-trip/')
+    await planner.waitFor()
     await snap('enquiry')
-    await escape()
-    assert(await focus(compact?menu:contact),'contact Escape return')
+    await page.goBack({waitUntil:'domcontentloaded'})
+    await page.waitForSelector('html[data-ready]')
     if(p.route==='/about/'){
       const form=at('#s126-2793 [data-action="plan"]')
       await press(form)

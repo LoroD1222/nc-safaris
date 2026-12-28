@@ -18,8 +18,7 @@ try {
     await sample('Menu','.nav > [data-name="Links (glass)"]',280)
     await page.keyboard.press('Escape')
     await page.locator('.nav > [data-name="Links (glass)"]').waitFor({state:'hidden',timeout:4000})
-    await page.locator('.menu').click()
-    await page.locator('.nav [data-name="Contact"]').click()
+    await page.locator('footer [data-name="Contact"][data-action="plan"]').click()
     await sample('Dialog','#planner[open]',230,'animationDuration')
     await page.keyboard.press('Escape')
     const reveal = async (name, selector, duration = 600) => {

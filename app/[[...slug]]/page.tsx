@@ -280,13 +280,13 @@ export default async function Page(props: Props) {
       if (tag === 'h2' && area === 'Destinations' && variant) tag = 'h3'
       if (label(n).includes('info@ncsafaris.com')) href = email
       if (label(n).startsWith('+255')) href = wa
-      if (name === 'Contact') action = 'plan'
+      if (name === 'Contact') {
+        if (parent === 'Links (glass)') href = planner.path + '/'
+        else if (page.entry && area === 'Footer') href = '/contact-us/'
+        else action = 'plan'
+      }
       if (name === 'Day trips') href = '/day-trips/'
       if (page.entry && name === 'Safaris') href = '/safaris/'
-      if (page.entry && name === 'Contact' && area === 'Footer') {
-        href = '/contact-us/'
-        action = ''
-      }
       if (name === 'Privacy policy' || name === 'Terms and conditions') {
         href = email + '?subject=' + encodeURIComponent('Request for ' + name.toLowerCase())
         aria = 'Request ' + name.toLowerCase() + ' by email'
