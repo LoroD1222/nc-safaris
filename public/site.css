@@ -3008,11 +3008,7 @@ form [role=status]:not(:empty) {padding:8px 0;line-height:1.4}
   }
   [data-page='/'] [data-name='Hero'] > .art {background:#231d14}
   .hero-film { height:min(100%, 143vw); mask-image:linear-gradient(black 68%,transparent) }
-  [data-page='/'] [data-name='Hero'] > .art > img {transition:opacity .35s ease}
-  [data-page='/'] [data-name='Hero'] > .art:has(> .hero-film.started) > img {opacity:0;transition-delay:.2s}
-}
-@media (max-width:699px) and (prefers-reduced-motion:reduce) {
-  [data-page='/'] [data-name='Hero'] > .art > img {transition:none}
+  .art:has(> .hero-film.started) > img {opacity:0}
 }
 
 /* Keep horizontal navigation available without a native scrollbar. */
