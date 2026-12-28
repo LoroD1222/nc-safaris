@@ -220,7 +220,7 @@ type ItineraryDay = {
   body: string
   photos?: PhotoInput[]
   meals?: string
-  stay?: { name: string; detail?: string; photos: PhotoInput[]; example?: boolean }
+  stay?: { name: string; detail?: string; photos: PhotoInput[] }
 }
 
 function tripRoute(trip: Trip) {
@@ -266,7 +266,6 @@ export function ItineraryRouteSection({ trip, days: bundledDays, intro, quoteNot
             </div>
             {day.stay && <div className="adventure-accommodation">
               {day.stay.photos.length > 0 && <ItineraryPhotos files={day.stay.photos} label={'Night ' + (i + 1) + ' accommodation photo'} />}
-              {day.stay.example && <span className="adventure-stay-caption">Example stay</span>}
               <div className="adventure-stay-details">
                 <span><img src="/media/d6410c308f6966c5.svg" alt="" width="24" height="24" /></span>
                 <div>
@@ -386,7 +385,6 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
     meals: adventure ? ['Lunch and dinner', 'Breakfast, lunch and dinner', 'Breakfast and lunch'][i] : undefined,
     stay: adventure && i < 2 ? {
       name: 'Lodge or tented camp',
-      example: true,
       photos: campPhotos.map((_, offset) => campPhotos[(i + offset) % campPhotos.length]),
     } : undefined,
   }))

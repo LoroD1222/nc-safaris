@@ -818,17 +818,6 @@ body:has(.adventure-map-dialog[open]) {
   flex: 0 0 186px;
   border-radius: 0;
 }
-.adventure-stay-caption {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  max-width: calc(100% - 20px);
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: #fff;
-  font-size: 12px;
-  font-weight: 700;
-}
 .adventure-stay-details {
   display: flex;
   flex: 1;
