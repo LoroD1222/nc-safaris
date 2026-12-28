@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { AdventureItinerary } from './adventure-route-map'
 import { routeFor } from './itinerary-routes'
+import { planningLabel } from './planning-cta'
 import { whatsappUrl } from './whatsapp-widget'
 import { adventurePhotos, campPhotos, parkPhotos } from '../sanity/itinerary-assets.mjs'
 import { bundledTrips, type Trip, type TripPhoto } from '../sanity/itineraries'
@@ -400,7 +401,7 @@ function TripPage({ trip, trips, relatedCards }: { trip: Trip; trips: Trip[]; re
         </div>
         <div className="adventure-book">
           {rate ? <span>From <strong>{dollars(rate)}</strong> per person</span> : null}
-          <TripQuote trip={trip} label={trip.category === 'mt-kilimanjaro' ? 'Plan my climb' : 'Plan my safari'} />
+          <TripQuote trip={trip} label={planningLabel(trip.path)} />
         </div>
       </nav>
       <section id="overview" className="adventure-overview">
@@ -529,7 +530,7 @@ export function LibraryPage({ entry, nav, trips, itineraryDesign }: {
               </address>
             )}
             <a className="journey-cta" href={planner.path + '/'}>
-              Plan my trip <b aria-hidden>↗</b>
+              {planningLabel(entry.path)} <b aria-hidden>↗</b>
             </a>
             {related && <a href={related.path + '/'}>{related.title} ↗</a>}
           </section>

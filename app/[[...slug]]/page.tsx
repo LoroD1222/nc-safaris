@@ -14,6 +14,7 @@ import { HeroOpening } from '../home-hero'
 import { SerengetiGallery } from '../serengeti-gallery'
 import { CatalogPagination, catalogPageSize, catalogTripCount, ExtraClimbs } from '../safari-catalog'
 import { whatsappUrl as wa } from '../whatsapp-widget'
+import { planningLabel } from '../planning-cta'
 
 type Layer = {
   name: string
@@ -165,6 +166,7 @@ export default async function Page(props: Props) {
   const page = await content(props)
   const { trip: pageTrip, trips } = page
   const { root } = page
+  const planLabel = planningLabel(page.path)
   const framed = page.path === framedPath ? pageTrip?.cms : undefined
   const frameCopy = framed ? new Map<string, string>([
     ['114:671', framed.title],
@@ -187,6 +189,11 @@ export default async function Page(props: Props) {
   ]) : undefined
   const sections = root.children.filter((c) => !c.name.startsWith('Brush')).sort((a, b) => a.y - b.y)
   const brushes = root.children.filter((c) => c.name.startsWith('Brush'))
+  const heroTripLink = page.path === '/destinations/kilimanjaro'
+    ? { label: 'Climb routes', href: '/mt-kilimanjaro/' }
+    : page.path === '/destinations/zanzibar'
+      ? { label: 'Zanzibar trips', href: '#' + slug(sections.find(section => section.name === 'Trips')!.id) }
+      : undefined
   let h1 = !!page.entry
   function render(
     n: Layer,
@@ -295,6 +302,8 @@ export default async function Page(props: Props) {
     if (!href && (!isText || area === 'Footer') && !(name === 'Questions' && !isText)) href = links[name]
     if (name === 'Logo' && parent !== 'Brand' && parent !== 'Left') href = undefined
     if (name.startsWith('Button /') && label(n) === 'Plan my safari') href = planner.path + '/'
+    else if (name.startsWith('Button /') && area === 'Hero' && heroTripLink && label(n) === 'See the trips')
+      href = heroTripLink.href
     else if ((name.startsWith('Button /') && !href) || name === 'Fill in the form') action = 'plan'
     const trip = /^(Trip|Route) \/ /.test(name) ? tripFor(name, trips) : undefined
     if (trip) href = trip.path + '/'
@@ -465,6 +474,8 @@ export default async function Page(props: Props) {
         if (route && label(n)==='Ask for price' && route.usd) body = 'From $'+route.usd.toLocaleString('en-US')
       }
       const copy = label(n)
+      if (copy === 'Plan my safari') body = planLabel
+      if (copy === 'See the trips' && area === 'Hero' && heroTripLink) body = heroTripLink.label
       const edited = frameCopy?.get(n.id)
       if (edited !== undefined && edited !== copy) body = edited
       if (cardTrip?.cms) {
@@ -511,7 +522,7 @@ export default async function Page(props: Props) {
       )
     }
     if (name === 'Links (glass)')
-      children.push(<a key="mobile-plan" className="mobile-plan" href={planner.path + '/'}>Plan my safari</a>)
+      children.push(<a key="mobile-plan" className="mobile-plan" href={planner.path + '/'}>{planLabel}</a>)
     if (name === 'Nav')
       children.push(
         <button key="menu" className="menu" aria-label="Navigation menu" aria-expanded="false">
@@ -571,7 +582,10 @@ export default async function Page(props: Props) {
   const itineraryReference: Layer | undefined = page.entry && pageTrip
     ? JSON.parse(fs.readFileSync('data/114-655.json', 'utf8'))
     : undefined
-  const itineraryBanner = itineraryReference?.children.find(n => n.name === 'CTA')
+  const climbBanner = itineraryReference && pageTrip?.category === 'mt-kilimanjaro'
+    ? (JSON.parse(fs.readFileSync('data/124-3998.json', 'utf8')) as Layer).children.find(n => n.name === 'CTA')
+    : undefined
+  const itineraryBanner = climbBanner ?? itineraryReference?.children.find(n => n.name === 'CTA')
   const itineraryCards = itineraryReference
     ? sections.find(n => n.name === 'Safaris')!.children.find(n => n.name === 'Trips')!.children
     : []
