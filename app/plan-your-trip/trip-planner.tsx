@@ -14,10 +14,17 @@ import styles from './planner.module.css';
 
 const email = 'info@ncsafaris.com';
 const trip = 'Tanzania trip planner';
-const stepTitles = [
-  'What would you like to experience?', 'Who are you travelling with?', 'When would you like to travel?',
-  'How long would you like to stay?', 'A few more details', 'What’s your budget per person?',
-  'Tell us about your ideal trip', 'How can we reach you?',
+const calendarIcon = 'd4f66d4f61b5f63d.svg';
+const mailIcon = '2cfb40e10eddd603.svg';
+const steps = [
+  { title: 'What would you like to experience?', icon: '6eae4bdc1e9812e4.svg' },
+  { title: 'Who are you travelling with?', icon: '5b1953f250df9351.svg' },
+  { title: 'When would you like to travel?', icon: calendarIcon },
+  { title: 'How long would you like to stay?', icon: '4bc50fc70d5d67f5.svg' },
+  { title: 'A few more details', icon: 'd6410c308f6966c5.svg' },
+  { title: 'What’s your budget per person?', icon: 'd7689d0927bda096.svg' },
+  { title: 'Tell us about your ideal trip', icon: '8d2c2ba517331087.svg' },
+  { title: 'How can we reach you?', icon: mailIcon },
 ];
 const draftKey = 'nc-safaris-trip-planner-v1';
 const contactDefaults = { firstName: '', country: '', email: '', phoneCountry: '', phone: '', method: 'Email' };
@@ -42,6 +49,8 @@ const climbIcons: Record<(typeof climbChoices)[number], ReactNode> = {
   'Not sure yet': accommodationIcons['Not sure yet'],
 };
 
+const contactIcons = { Email: mailIcon, WhatsApp: '44737c8a0412e515.svg' };
+
 function localDate() {
   const today = new Date();
   return [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
@@ -64,6 +73,15 @@ function restoreDraft(today: string) {
 
 type Choice = { value: string; label: string; photo?: string; icon?: ReactNode; description?: string; disabled?: boolean };
 
+function PlannerIcon({ icon, className }: { icon: ReactNode; className: string }) {
+  return <span className={className} aria-hidden="true">
+    {typeof icon === 'string' ? <img src={'/media/' + icon} width="24" height="24" alt="" />
+      : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+        {icon}
+      </svg>}
+  </span>;
+}
+
 function Choices({ legend, name, choices, selected, onChange, multiple = false, layout = 'pills', hideLegend = false }: {
   legend: string; name: string; choices: readonly Choice[]; selected: string | readonly string[];
   onChange: (value: string) => void; multiple?: boolean; layout?: 'pills' | 'photos' | 'details'; hideLegend?: boolean;
@@ -81,11 +99,7 @@ function Choices({ legend, name, choices, selected, onChange, multiple = false, 
               <img {...photoSources(choice.photo.replace('/media/', ''), '(max-width: 680px) calc(50vw - 1.5rem), min(calc(24vw - .625rem), 15.25rem)')}
                 alt="" loading="lazy" />
             </span>}
-            {choice.icon && <span className={styles.choiceIcon} aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-                {choice.icon}
-              </svg>
-            </span>}
+            {choice.icon && <PlannerIcon icon={choice.icon} className={styles.choiceIcon} />}
             <span className={styles.choiceLabel}>{choice.label}</span>
             {choice.description && <span className={styles.choiceDescription}>{choice.description}</span>}
             {layout !== 'pills' && <span className={styles.tick} aria-hidden="true">✓</span>}
@@ -316,7 +330,11 @@ export function TripPlanner() {
       </>;
       case 3: return <>
         <Choices name="dateMode" legend="Travel date options" hideLegend selected={values.dateMode} onChange={selectDateMode}
-          choices={[{ value: 'specific', label: 'Specific dates' }, ...labeled([0, 1, 2].map(offset => String(currentYear + offset))), { value: 'flexible', label: 'I’m flexible' }]} />
+          choices={[
+            { value: 'specific', label: 'Specific dates', icon: calendarIcon },
+            ...labeled([0, 1, 2].map(offset => String(currentYear + offset))),
+            { value: 'flexible', label: 'I’m flexible', icon: <path d="M5 7h14m-4-4 4 4-4 4m4 6H5m4-4-4 4 4 4" /> },
+          ]} />
         {values.dateMode === 'specific' && <>
           <div className={styles.fields}>
             <label>Trip start<input type="date" value={values.start} min={today} required onChange={event => update('start', event.target.value)} /></label>
@@ -371,7 +389,8 @@ export function TripPlanner() {
             </div>
           </div>
         </fieldset>
-        <Choices name="method" legend="How should we get in touch?" choices={labeled(contactOptions)} selected={contact.method}
+        <Choices name="method" legend="How should we get in touch?" selected={contact.method}
+          choices={contactOptions.map(value => ({ value, label: value, icon: contactIcons[value] }))}
           onChange={method => updateContact('method', method)} />
       </>;
     }
@@ -403,14 +422,18 @@ export function TripPlanner() {
     </section>
   );
 
+  const { title: stepTitle, icon: stepIcon } = steps[step - 1];
   return (
     <section className={styles.planner} aria-label="Trip planner">
       <div className={styles.progressLabel}>
         <p className={styles.kicker}>Plan my safari</p>
-        <p>Step {step} of {stepTitles.length}</p>
+        <p>Step {step} of {steps.length}</p>
       </div>
-      <progress className={styles.progress} max={stepTitles.length} value={step} aria-label="Trip planner progress" />
-      <h1 ref={heading} tabIndex={-1}>{stepTitles[step - 1]}</h1>
+      <progress className={styles.progress} max={steps.length} value={step} aria-label="Trip planner progress" />
+      <h1 ref={heading} className={styles.stepHeading} tabIndex={-1}>
+        <PlannerIcon icon={stepIcon} className={styles.stepIcon} />
+        <span>{stepTitle}</span>
+      </h1>
       <form onSubmit={submit} aria-busy={pending}>
         <fieldset key={step} className={styles.formContents} disabled={pending}>
           {renderStep()}

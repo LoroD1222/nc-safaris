@@ -35,6 +35,7 @@ try {
     assert.equal(await footer.locator('[data-name^="Brush edge"]').count(), 0)
     const button = name => page.getByRole('button', { name, exact: true })
     const choose = (name, value) => planner.locator('input[name="' + name + '"][value="' + value + '"]').check()
+    const stepIcons = new Set()
     const checkStep = async step => {
       assert.equal(await page.locator('nav.nav').count(), 0, 'site header on step ' + step)
       assert.equal(await page.locator('main > nav.explore-links').count(), 0, 'explore links on step ' + step)
@@ -43,6 +44,11 @@ try {
       assert(contactBounds && footerBounds && contactBounds.y + contactBounds.height <= footerBounds.y,
         'contact links must sit above the footer on step ' + step)
       assert.equal(await planner.locator('progress').getAttribute('value'), String(step))
+      const icon = await planner.getByRole('heading', { level: 1 }).locator('span[aria-hidden="true"] img').evaluate(async img => {
+        await img.decode()
+        return img.getAttribute('src')
+      })
+      stepIcons.add(icon)
       assert(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'overflow on step ' + step)
     }
     const checkPhotoCards = async name => {
@@ -94,6 +100,7 @@ try {
     await planner.locator('textarea').fill('Birdwatching near the river')
     await next(7)
     await checkStep(8)
+    assert.equal(stepIcons.size, 8)
     await planner.getByLabel('First name').fill('Sample')
     await planner.getByLabel('Country of residence').selectOption('GB')
     await planner.getByLabel('Email address').fill('sample@example.invalid')
