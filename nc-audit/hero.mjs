@@ -62,9 +62,9 @@ try {
       seconds: v.duration,
     }))
     assert(data.muted && data.loop && data.inline)
-    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v3.mp4' : '/serengeti-wide-v1.mp4'))
+    assert(data.src.endsWith(width < 700 ? '/serengeti-mobile-v5.mp4' : '/serengeti-wide-v6.mp4'))
+    assert.equal(data.width, width < 700 ? 720 : 1920, 'Use the higher-resolution film for the viewport')
     if (width >= 700) {
-      assert.equal(data.width, 1376, 'Use the original desktop video resolution')
       const first = await p.evaluate(() => window.firstHeroPlayback)
       assert(first?.introHidden && first.time < .15, 'Start desktop playback from the beginning as the intro ends')
     }
