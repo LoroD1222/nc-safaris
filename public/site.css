@@ -534,6 +534,52 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
     16%, 86% { visibility: visible; opacity: 1; translate: none; }
   }
 }
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #4d443d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.footer-credit img {
+  display: block;
+  width: 23px;
+  height: auto;
+}
+@media (width >= 1024px) {
+  .footer-credit {
+    position: absolute;
+    inset-inline-start: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+@media (width < 1024px) {
+  .footer-credit {
+    min-height: 44px;
+  }
+}
+@media (hover: hover) {
+  .footer-credit:hover {
+    background-color: #f9e5d4;
+    color: #914210;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-credit {
+    transition: background-color 200ms ease, color 200ms ease, translate 200ms ease;
+  }
+  .footer-credit:hover {
+    translate: 0 -2px;
+  }
+}
 @media (hover: hover) {
   footer .copy:is(a, button):hover {
     color: #914210 !important;

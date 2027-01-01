@@ -562,6 +562,20 @@ export default async function Page(props: Props) {
           </button>
         </div>,
       )
+    if (name === 'Legal' && area === 'Footer')
+      children.push(
+        <a
+          key="website-credit"
+          className="footer-credit"
+          href="https://www.safaridigital.co.tz/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Website by Safari Digital"
+        >
+          <span>Website by</span>
+          <img src="/safari-digital-elephant.svg" alt="" width={317} height={248} />
+        </a>,
+      )
     if (name === 'Tabs')
       children.push(
         <span key="empty" className="empty" role="status" hidden>
