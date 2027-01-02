@@ -48,6 +48,8 @@ Copy `.env.example` to `.env.local` for local testing. Set values separately in 
 | UPSTASH_REDIS_REST_URL | HTTPS endpoint of the team's Upstash Redis database |
 | UPSTASH_REDIS_REST_TOKEN | Server-side token with permission to run the rate limiter |
 
+A Vercel Marketplace connection for Upstash supplies `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically. For a direct Upstash connection, use both `UPSTASH_REDIS_REST_*` variables from the table above.
+
 The route enforces same-origin JSON requests, bounded request and field lengths, plain text messages and a hidden bot trap. The provider receives the visitor address as Reply-To. The atomic Redis limit is ten attempts per source address and four per email in ten-minute windows. Keys are HMACs and expire automatically. Only the Vercel proxy supplies the trusted network address. Local runs share one network bucket. A missing or failed limiter prevents automatic sending. Identical email payloads reuse the same Resend idempotency key. The server does not log message bodies or provider responses.
 
 Before enabling delivery, use a controlled test mailbox and synthetic details on a preview. Check the inbox, reply target, duplicate handling and failure state. Review data retention and the privacy notice with the business. See [Resend email API](https://resend.com/docs/api-reference/emails/send-email) and [Upstash REST API](https://upstash.com/docs/redis/features/restapi).

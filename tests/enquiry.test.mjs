@@ -10,6 +10,34 @@ test('delivery disabled unless all server configuration is available',async()=>{
   for(const key of Object.keys(env)) assert.equal(configured({...env,[key]:''}),false)
   assert.equal((await call(valid,assert.fail,{})).status,503)
 })
+test('Vercel Upstash variables enable delivery without mixing credentials', async () => {
+  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, ...sender } = env
+  const marketplace = {
+    ...sender,
+    KV_REST_API_URL: 'https://marketplace-test.upstash.io',
+    KV_REST_API_TOKEN: 'marketplace-test-token',
+  }
+
+  assert.equal(configured(marketplace), true)
+  assert.equal(configured({ ...marketplace, UPSTASH_REDIS_REST_URL }), false)
+  assert.equal(configured({ ...marketplace, UPSTASH_REDIS_REST_TOKEN }), false)
+  assert.equal(configured({ ...marketplace, KV_REST_API_URL: 'https://example.invalid' }), false)
+
+  const calls = []
+  const response = await call(valid, async (url, options) => {
+    calls.push(url)
+    if (url === marketplace.KV_REST_API_URL) {
+      assert.equal(options.headers.Authorization, 'Bearer ' + marketplace.KV_REST_API_TOKEN)
+      return Response.json({ result: 1 })
+    }
+    assert.equal(url, 'https://api.resend.com/emails')
+    return Response.json({ id: 'mock-id' })
+  }, marketplace)
+
+  assert.equal(response.status, 202)
+  assert.deepEqual(calls, [marketplace.KV_REST_API_URL, 'https://api.resend.com/emails'])
+})
+
 test('same origin, JSON, length, required fields, spam and header injection',async()=>{
   let calls=0
   for(const change of [{email:'nope'},{email:'a@a.a\nBcc:x'},{guest:' '},{plans:'x'.repeat(601)},{trip:'a\rb'},{website:'spam'},{to:valid.email},{plans:[]},{guest:'https://example.invalid'},{trip:'x'.repeat(9000)}]){

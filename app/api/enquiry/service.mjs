@@ -3,9 +3,16 @@ const email = /^[^\s@<>;,:"\\]+@[^\s@<>;,:"\\]+\.[^\s@<>;,:"\\]+$/u
 const controls = /[\u0000-\u001f\u007f]/
 const max = { trip:120, guest:80, email:180, plans:600 }
 const validEmail = v => typeof v === 'string' && !controls.test(v) && email.test(v)
+function deliveryConnection(env) {
+  const hasDirectRedisConfig = env.UPSTASH_REDIS_REST_URL || env.UPSTASH_REDIS_REST_TOKEN
+  const redisUrl = hasDirectRedisConfig ? env.UPSTASH_REDIS_REST_URL : env.KV_REST_API_URL
+  const redisToken = hasDirectRedisConfig ? env.UPSTASH_REDIS_REST_TOKEN : env.KV_REST_API_TOKEN
+  if (!env.RESEND_API_KEY || !validEmail(env.ENQUIRY_FROM) || !validEmail(env.ENQUIRY_TO) ||
+    !redisToken || !/^https:\/\/[a-z0-9.-]+\.upstash\.io\/?$/i.test(redisUrl)) return null
+  return { redisUrl, redisToken }
+}
 export function configured(env) {
-  return Boolean(env.RESEND_API_KEY && validEmail(env.ENQUIRY_FROM) && validEmail(env.ENQUIRY_TO) &&
-    env.UPSTASH_REDIS_REST_TOKEN && /^https:\/\/[a-z0-9.-]+\.upstash\.io\/?$/i.test(env.UPSTASH_REDIS_REST_URL))
+  return deliveryConnection(env) !== null
 }
 function reply(status,code) {
   const headers = {'Cache-Control':'no-store'}
@@ -60,13 +67,15 @@ export async function submit(req,env,send) {
   }
   const {trip,guest,email:address,plans}=values
   if(!validEmail(address)||/https?:\/\/|www\./i.test(guest+' '+trip))return reply(400,'invalid')
-  if(!configured(env))return reply(503,'disabled')
-  const digest = s=>createHmac('sha256',env.UPSTASH_REDIS_REST_TOKEN).update(s).digest('hex')
+  const connection = deliveryConnection(env)
+  if (!connection) return reply(503, 'disabled')
+  const { redisUrl, redisToken } = connection
+  const digest = s => createHmac('sha256', redisToken).update(s).digest('hex')
   const ip=env.VERCEL==='1' ? req.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() : 'local'
   const bucket='nc:enquiry:'+(env.VERCEL_ENV||'local')+':'
   try{
-    const quota=await send(env.UPSTASH_REDIS_REST_URL,{
-      method:'POST',headers:{Authorization:'Bearer '+env.UPSTASH_REDIS_REST_TOKEN,'Content-Type':'application/json'},
+    const quota=await send(redisUrl,{
+      method:'POST',headers:{Authorization:'Bearer '+redisToken,'Content-Type':'application/json'},
       cache:'no-store',redirect:'error',signal:AbortSignal.timeout(3500),
       body:JSON.stringify(['EVAL',limiter,2,bucket+digest('ip:'+(ip||'unknown')),bucket+digest('address:'+address.toLowerCase()),10,4])
     })
