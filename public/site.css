@@ -747,10 +747,30 @@ body:has(dialog[open], .nav.open) .whatsapp-widget {
 #s121-1355 [data-name='More reviews'] .copy {
   text-rendering: geometricPrecision;
 }
-.pill:hover,
+.pill:not(:where([data-name='Button / Secondary'])):hover,
 .card:hover {
   filter: brightness(0.97);
   translate: 0 -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill[data-name='Button / Secondary']:hover {
+    background-color: #ffeede !important;
+    box-shadow: inset 0 0 0 1px #e9bb97 !important;
+  }
+  .pill[data-name='Button / Secondary']:hover > [data-name='Arrow'] {
+    background-color: #eeac74 !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pill[data-name='Button / Secondary'] > [data-name='Arrow'] {
+    transition: background-color 0.2s ease-out;
+  }
+  .pill[data-name='Button / Secondary'] > [data-name='Arrow'] > [data-name='Icon'] {
+    transition: translate 0.2s ease-out;
+  }
+  .pill[data-name='Button / Secondary']:hover > [data-name='Arrow'] > [data-name='Icon'] {
+    translate: 2px -2px;
+  }
 }
 .card [data-name='Open'] {
   outline: 2px solid #fff;
@@ -2598,7 +2618,7 @@ form [role='status'] {
       filter 0.2s,
       box-shadow 0.2s;
   }
-  .pill:hover,
+  .pill:not(:where([data-name='Button / Secondary'])):hover,
   .submit:hover {
     box-shadow: 0 6px 20px #5d320e30 !important;
   }
